@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
-<style>.day{border-top:1px solid #c9d2dc;padding:1rem 0}.when{font-size:.9rem;opacity:.8;margin:0}.day h2{margin:.3rem 0 .5rem}.act{margin:1.5rem 0 .3rem;font-size:1.15rem}.story{font-style:italic}.idea{font-size:.9rem;opacity:.85}.act-fig{margin:.5rem 0}.act-fig svg{width:100%;height:auto;max-width:640px}.act-fig figcaption{font-size:.85rem;opacity:.8}</style>
 <meta name="robots" content="noindex, nofollow">
+<style>.day{border-top:1px solid #c9d2dc;padding:1rem 0}.when{font-size:.9rem;opacity:.8;margin:0}.day h2{margin:.3rem 0 .5rem}.act{margin:1.5rem 0 .3rem;font-size:1.15rem}.story{font-style:italic}.idea{font-size:.9rem;opacity:.85}.act-fig{margin:.5rem 0}.act-fig svg{width:100%;height:auto;max-width:640px}.act-fig figcaption{font-size:.85rem;opacity:.8}.doors{display:none;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:.6rem;margin:1rem 0}.js .doors{display:grid}.door{aspect-ratio:1;border:2px solid #1f3a5f;background:#1f3a5f;color:#fff;border-radius:8px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .2s}.door .n{font-size:1.4rem;font-weight:700}.door .sm{font-size:.7rem;opacity:.9}.door.locked{background:#c5d0dc;border-color:#c5d0dc;color:#4a5a6c;cursor:not-allowed}.door.current{outline:3px solid #f2b705}.door:not(.locked):hover{transform:perspective(200px) rotateY(-12deg)}.door:focus-visible,.nav button:focus-visible{outline:3px solid #f2b705}.jsonly{display:none}.js .jsonly{display:block}.doormsg{min-height:1.5em}.preview{background:#fff4cc;padding:.4rem .6rem;border-radius:6px}@media (prefers-reduced-motion:reduce){.door{transition:none}.door:hover{transform:none}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,9 +44,28 @@
 <p><strong>The story is fiction.</strong> Harlow (a cold store), Northgate Doors (the door maker), Tern (the AI supplier), the worker and the insurer are all made up, and no real incident or company is meant. The legal points are real.</p>
 <p>Four ideas run through every day. <strong>Integrity:</strong> were recorded entries changed? <strong>Completeness:</strong> were the relevant events captured? <strong>Independence:</strong> can someone outside the system corroborate? <strong>Scope:</strong> what is the record meant to cover?</p>
 <p>This is information, not legal advice. AI law varies by country and keeps changing, and the Directive's text is only part of the picture. Where a day raises an open legal point, it is written as a question, not a claim.</p>
+<p>Open one door a day. Each door unlocks on its date, UK time. Click today's door to read the day.</p>
+<p class="preview" id="previewnote" hidden>Preview mode: doors are open for review.</p>
+<div class="doors" id="doors"><button type="button" class="door" data-day="10" data-label="Thu 10 December" aria-label="Day 1, Thu 10 December"><span class="n">10</span><span class="sm">Thu</span></button>
+<button type="button" class="door" data-day="11" data-label="Fri 11 December" aria-label="Day 2, Fri 11 December"><span class="n">11</span><span class="sm">Fri</span></button>
+<button type="button" class="door" data-day="12" data-label="Sat 12 December" aria-label="Day 3, Sat 12 December"><span class="n">12</span><span class="sm">Sat</span></button>
+<button type="button" class="door" data-day="13" data-label="Sun 13 December" aria-label="Day 4, Sun 13 December"><span class="n">13</span><span class="sm">Sun</span></button>
+<button type="button" class="door" data-day="14" data-label="Mon 14 December" aria-label="Day 5, Mon 14 December"><span class="n">14</span><span class="sm">Mon</span></button>
+<button type="button" class="door" data-day="15" data-label="Tue 15 December" aria-label="Day 6, Tue 15 December"><span class="n">15</span><span class="sm">Tue</span></button>
+<button type="button" class="door" data-day="16" data-label="Wed 16 December" aria-label="Day 7, Wed 16 December"><span class="n">16</span><span class="sm">Wed</span></button>
+<button type="button" class="door" data-day="17" data-label="Thu 17 December" aria-label="Day 8, Thu 17 December"><span class="n">17</span><span class="sm">Thu</span></button>
+<button type="button" class="door" data-day="18" data-label="Fri 18 December" aria-label="Day 9, Fri 18 December"><span class="n">18</span><span class="sm">Fri</span></button>
+<button type="button" class="door" data-day="19" data-label="Sat 19 December" aria-label="Day 10, Sat 19 December"><span class="n">19</span><span class="sm">Sat</span></button>
+<button type="button" class="door" data-day="20" data-label="Sun 20 December" aria-label="Day 11, Sun 20 December"><span class="n">20</span><span class="sm">Sun</span></button>
+<button type="button" class="door" data-day="21" data-label="Mon 21 December" aria-label="Day 12, Mon 21 December"><span class="n">21</span><span class="sm">Mon</span></button>
+<button type="button" class="door" data-day="22" data-label="Tue 22 December" aria-label="Day 13, Tue 22 December"><span class="n">22</span><span class="sm">Tue</span></button>
+<button type="button" class="door" data-day="23" data-label="Wed 23 December" aria-label="Day 14, Wed 23 December"><span class="n">23</span><span class="sm">Wed</span></button>
+<button type="button" class="door" data-day="24" data-label="Thu 24 December" aria-label="Day 15, Thu 24 December"><span class="n">24</span><span class="sm">Thu</span></button>
+<button type="button" class="door" data-day="25" data-label="Fri 25 December" aria-label="Day 16, Fri 25 December"><span class="n">25</span><span class="sm">Fri</span></button></div>
+<p class="doormsg" id="doormsg" role="status"></p>
+<section class="day" id="d10">
 <h3 class="act">Act I: The night</h3>
 <figure class="act-fig"><svg viewBox="0 0 640 200" role="img" aria-label="Simplified drawing of an automatic industrial door half closed beside a figure standing in the doorway" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="200" fill="#e8eef5"/><rect x="0" y="170" width="640" height="30" fill="#c5d0dc"/><rect x="330" y="20" width="14" height="150" fill="#1f3a5f"/><rect x="470" y="20" width="14" height="150" fill="#1f3a5f"/><rect x="344" y="20" width="126" height="90" fill="#7d93ad"/><path d="M344 110h126v14H344z" fill="#f2b705"/><path d="M350 124l14-14m16 14l14-14m16 14l14-14m16 14l14-14m16 14l14-14m16 14l14-14" stroke="#1f3a5f" stroke-width="5"/><circle cx="290" cy="112" r="14" fill="#1f3a5f"/><rect x="278" y="128" width="24" height="42" rx="6" fill="#1f3a5f"/><rect x="40" y="30" width="150" height="14" fill="#c0392b" opacity=".0"/></svg><figcaption>Diagram drawn for this page. The story is fiction.</figcaption></figure>
-<section class="day" id="d10">
 <p class="when">Day 1 &middot; Thu 10 December 2026 &middot; for: Anyone who makes or supplies products for the EU market, including software and AI-enabled ones</p>
 <h2>Have you checked which of your products are now covered by the revised rules?</h2>
 <p class="story"><em>The cast is made up. Harlow runs a cold store. Northgate Doors makes the automated door. Tern supplies the AI that controls it. On a night shift the door closes on a Harlow worker. She is not seriously hurt, but she is injured. Everyone says the same thing: the record will show what happened.</em></p>
@@ -56,6 +75,7 @@
 <p><strong>Your turn:</strong> Which of your products would you check first? Forward this day to the person who would know. <a href="mailto:?subject=Advent%20calendar%20day%201%3A%20Have%20you%20checked%20which%20of%20your%20products%20are%20now%20covered%20by%20the%20revised%20rules%3F&body=Have%20you%20checked%20which%20of%20your%20products%20are%20now%20covered%20by%20the%20revised%20rules%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d10">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> Know your date and your role before you worry about the detail.</p>
 <p><strong>Where to read more:</strong> <a href="../product-liability-directive-ai-records/">What the text says</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
 <section class="day" id="d11">
 <p class="when">Day 2 &middot; Fri 11 December 2026 &middot; for: Anyone who may face a claim</p>
@@ -67,6 +87,7 @@
 <p><strong>Your turn:</strong> Who in your organisation would get that request? Tell a colleague today. <a href="mailto:?subject=Advent%20calendar%20day%202%3A%20If%20you%20were%20asked%20for%20your%20AI%20records%20tomorrow%2C%20could%20you%20show%20they%20are%20whole%3F&body=If%20you%20were%20asked%20for%20your%20AI%20records%20tomorrow%2C%20could%20you%20show%20they%20are%20whole%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d11">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> Find your evidence owner before anyone asks.</p>
 <p><strong>Where to read more:</strong> <a href="../unaltered-vs-complete-ai-logs/">Unaltered is not the same as complete</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
 <section class="day" id="d12">
 <p class="when">Day 3 &middot; Sat 12 December 2026 &middot; for: Manufacturers and deployers</p>
@@ -78,6 +99,7 @@
 <p><strong>Your turn:</strong> What would your firm rebut with? Add your answer as a comment when you forward this. <a href="mailto:?subject=Advent%20calendar%20day%203%3A%20What%20follows%20if%20the%20evidence%20you%20are%20asked%20for%20is%20missing%3F&body=What%20follows%20if%20the%20evidence%20you%20are%20asked%20for%20is%20missing%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d12">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> A missing record is usually a decision someone made, or never made, earlier.</p>
 <p><strong>Where to read more:</strong> <a href="../product-liability-directive-ai-records/">What the Directive says about AI records</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
 <section class="day" id="d13">
 <p class="when">Day 4 &middot; Sun 13 December 2026 &middot; for: Insurers</p>
@@ -89,10 +111,11 @@
 <p><strong>Your turn:</strong> What question would you add to your form? Send it on with your own wording. <a href="mailto:?subject=Advent%20calendar%20day%204%3A%20When%20a%20customer%20says%20its%20AI%20log%20is%20complete%2C%20what%20do%20you%20ask%20to%20see%3F&body=When%20a%20customer%20says%20its%20AI%20log%20is%20complete%2C%20what%20do%20you%20ask%20to%20see%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d13">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> Ask what a seal does not tell you.</p>
 <p><strong>Where to read more:</strong> <a href="../check-ai-log-complete/">How can an outsider check that an AI log is complete?</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
+<section class="day" id="d14">
 <h3 class="act">Act II: The record</h3>
 <figure class="act-fig"><svg viewBox="0 0 640 200" role="img" aria-label="Boxes numbered 01, 02, 03, an empty dashed box, and 05, showing a gap in a record" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="200" fill="#e8eef5"/><g font-family="sans-serif" font-size="22" text-anchor="middle" fill="#fff"><rect x="40" y="60" width="90" height="80" rx="8" fill="#1f3a5f"/><text x="85" y="108">01</text><rect x="150" y="60" width="90" height="80" rx="8" fill="#1f3a5f"/><text x="195" y="108">02</text><rect x="260" y="60" width="90" height="80" rx="8" fill="#1f3a5f"/><text x="305" y="108">03</text><rect x="370" y="60" width="90" height="80" rx="8" fill="none" stroke="#c0392b" stroke-width="4" stroke-dasharray="8 6"/><text x="415" y="108" fill="#c0392b">?</text><rect x="480" y="60" width="90" height="80" rx="8" fill="#1f3a5f"/><text x="525" y="108">05</text></g></svg><figcaption>Diagram drawn for this page. The story is fiction.</figcaption></figure>
-<section class="day" id="d14">
 <p class="when">Day 5 &middot; Mon 14 December 2026 &middot; for: Engineers</p>
 <h2>What would show that an event which never reached the log is missing?</h2>
 <p class="story"><em>An engineer lists what else the door touches: the badge reader, the camera on the next bay, and the motor current that Harlow&#x27;s building system records separately from the door controller.</em></p>
@@ -102,6 +125,7 @@
 <p><strong>Your turn:</strong> Which action in your system leaves only one trace? Post it with a comment. <a href="mailto:?subject=Advent%20calendar%20day%205%3A%20What%20would%20show%20that%20an%20event%20which%20never%20reached%20the%20log%20is%20missing%3F&body=What%20would%20show%20that%20an%20event%20which%20never%20reached%20the%20log%20is%20missing%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d14">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> Count the witnesses before you trust the record.</p>
 <p><strong>Where to read more:</strong> <a href="http://ftg.o4m.ai" rel="noopener">Play Find the Gap (3 rounds)</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
 <section class="day" id="d15">
 <p class="when">Day 6 &middot; Tue 15 December 2026 &middot; for: Regulators and market-surveillance authorities</p>
@@ -113,6 +137,7 @@
 <p><strong>Your turn:</strong> Does your guidance answer that? Forward this to a colleague who would know. <a href="mailto:?subject=Advent%20calendar%20day%206%3A%20Does%20your%20guidance%20say%20who%20can%20verify%20a%20log%2C%20other%20than%20the%20company%20that%20wrote%20it%3F&body=Does%20your%20guidance%20say%20who%20can%20verify%20a%20log%2C%20other%20than%20the%20company%20that%20wrote%20it%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d15">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> Recording a record and being able to check it are two different jobs.</p>
 <p><strong>Where to read more:</strong> <a href="../eu-ai-act-article-12-record-keeping/">EU AI Act Article 12: what it requires and what it leaves open</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
 <section class="day" id="d16">
 <p class="when">Day 7 &middot; Wed 16 December 2026 &middot; for: Governments transposing the Directive</p>
@@ -124,6 +149,7 @@
 <p><strong>Your turn:</strong> Which team in your administration would own this question? Tell them. <a href="mailto:?subject=Advent%20calendar%20day%207%3A%20Which%20of%20your%20measures%20say%20what%20must%20be%20kept%2C%20not%20only%20what%20must%20be%20handed%20over%3F&body=Which%20of%20your%20measures%20say%20what%20must%20be%20kept%2C%20not%20only%20what%20must%20be%20handed%20over%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d16">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> Handing over and keeping are different duties. Check which one you are writing.</p>
 <p><strong>Where to read more:</strong> <a href="../product-liability-directive-ai-records/">What the Directive says about AI records</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
 <section class="day" id="d17">
 <p class="when">Day 8 &middot; Thu 17 December 2026 &middot; for: Standards bodies</p>
@@ -135,10 +161,11 @@
 <p><strong>Your turn:</strong> Which of C1 to C23 would you change? Send us your comment. <a href="mailto:?subject=Advent%20calendar%20day%208%3A%20Does%20the%20standard%20say%20what%20a%20complete%20record%20is%2C%20for%20what%20scope%2C%20and%20who%20can%20observe%20it%3F&body=Does%20the%20standard%20say%20what%20a%20complete%20record%20is%2C%20for%20what%20scope%2C%20and%20who%20can%20observe%20it%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d17">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> Define &#x27;complete&#x27; before you test for it.</p>
 <p><strong>Where to read more:</strong> <a href="../record-tests-2026/">The requirements in plain English</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
+<section class="day" id="d18">
 <h3 class="act">Act III: The claim</h3>
 <figure class="act-fig"><svg viewBox="0 0 640 200" role="img" aria-label="Three pages, the middle one drawn as a dashed outline to show a missing page" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="200" fill="#e8eef5"/><g fill="#fff" stroke="#1f3a5f" stroke-width="3"><rect x="120" y="30" width="120" height="150" rx="6"/><rect x="400" y="30" width="120" height="150" rx="6"/></g><rect x="260" y="30" width="120" height="150" rx="6" fill="none" stroke="#c0392b" stroke-width="4" stroke-dasharray="9 7"/><g stroke="#7d93ad" stroke-width="4"><path d="M140 60h80M140 80h80M140 100h60M420 60h80M420 80h80M420 100h60"/></g></svg><figcaption>Diagram drawn for this page. The story is fiction.</figcaption></figure>
-<section class="day" id="d18">
 <p class="when">Day 9 &middot; Fri 18 December 2026 &middot; for: Law firms advising on AI products</p>
 <h2>What do you ask a client about its AI logs before a dispute starts?</h2>
 <p class="story"><em>Northgate&#x27;s lawyers wish they had asked their client about its logs a year earlier, over coffee, and not under a disclosure request.</em></p>
@@ -148,6 +175,7 @@
 <p><strong>Your turn:</strong> What is the first question you would ask? Share it with a colleague. <a href="mailto:?subject=Advent%20calendar%20day%209%3A%20What%20do%20you%20ask%20a%20client%20about%20its%20AI%20logs%20before%20a%20dispute%20starts%3F&body=What%20do%20you%20ask%20a%20client%20about%20its%20AI%20logs%20before%20a%20dispute%20starts%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d18">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> The cheapest time to ask about records is before anyone is suing.</p>
 <p><strong>Where to read more:</strong> <a href="../what-is-o4m/">What is O4M?</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
 <section class="day" id="d19">
 <p class="when">Day 10 &middot; Sat 19 December 2026 &middot; for: Procurement teams</p>
@@ -159,6 +187,7 @@
 <p><strong>Your turn:</strong> What would you add to your contract template? Forward this to your buyer. <a href="mailto:?subject=Advent%20calendar%20day%2010%3A%20Does%20your%20contract%20make%20the%20supplier%20state%20the%20boundary%20its%20log%20is%20meant%20to%20cover%3F&body=Does%20your%20contract%20make%20the%20supplier%20state%20the%20boundary%20its%20log%20is%20meant%20to%20cover%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d19">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> A promise of a &#x27;complete log&#x27; means nothing until the scope is written down.</p>
 <p><strong>Where to read more:</strong> <a href="../glossary/">Glossary: declared scope, independent source, declared gap</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
 <section class="day" id="d20">
 <p class="when">Day 11 &middot; Sun 20 December 2026 &middot; for: Individuals and consumers</p>
@@ -170,6 +199,7 @@
 <p><strong>Your turn:</strong> What would you ask? Write it down and show someone you trust. <a href="mailto:?subject=Advent%20calendar%20day%2011%3A%20If%20an%20AI%20product%20harmed%20you%2C%20what%20would%20you%20ask%20the%20maker%20to%20show%3F&body=If%20an%20AI%20product%20harmed%20you%2C%20what%20would%20you%20ask%20the%20maker%20to%20show%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d20">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> You do not need to be an expert to ask how someone knows.</p>
 <p><strong>Where to read more:</strong> <a href="http://atr.o4m.ai" rel="noopener">Play Ask the Record</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
 <section class="day" id="d21">
 <p class="when">Day 12 &middot; Mon 21 December 2026 &middot; for: Auditors and assurers</p>
@@ -181,10 +211,11 @@
 <p><strong>Your turn:</strong> Does your last report do that? Forward this to a colleague. <a href="mailto:?subject=Advent%20calendar%20day%2012%3A%20Does%20your%20report%20say%20what%20you%20could%20not%20see%2C%20as%20well%20as%20what%20you%20checked%3F&body=Does%20your%20report%20say%20what%20you%20could%20not%20see%2C%20as%20well%20as%20what%20you%20checked%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d21">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> A named gap is more useful than a bare pass.</p>
 <p><strong>Where to read more:</strong> <a href="../check-ai-log-complete/">How can an outsider check that an AI log is complete?</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
+<section class="day" id="d22">
 <h3 class="act">Act IV: The questions</h3>
 <figure class="act-fig"><svg viewBox="0 0 640 200" role="img" aria-label="Two rows of marks. The top row, the log, has a gap at the fourth place. The bottom row, an independent trace, has all five marks" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="200" fill="#e8eef5"/><g fill="#1f3a5f"><circle cx="120" cy="70" r="14"/><circle cx="220" cy="70" r="14"/><circle cx="320" cy="70" r="14"/><circle cx="520" cy="70" r="14"/></g><circle cx="420" cy="70" r="14" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="5 4"/><g fill="#2e8b57"><circle cx="120" cy="140" r="14"/><circle cx="220" cy="140" r="14"/><circle cx="320" cy="140" r="14"/><circle cx="420" cy="140" r="14"/><circle cx="520" cy="140" r="14"/></g><path d="M420 40v130" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 4"/><g font-family="sans-serif" font-size="16" fill="#1f3a5f"><text x="20" y="76">log</text><text x="20" y="146">trace</text></g></svg><figcaption>Diagram drawn for this page. The story is fiction.</figcaption></figure>
-<section class="day" id="d22">
 <p class="when">Day 13 &middot; Tue 22 December 2026 &middot; for: Funders and investors</p>
 <h2>How would you tell a complete record from a tidy one?</h2>
 <p class="story"><em>The funder behind Tern asks the question nobody asked at the pitch.</em></p>
@@ -194,6 +225,7 @@
 <p><strong>Your turn:</strong> Which company would you ask first? Forward this to your investment team. <a href="mailto:?subject=Advent%20calendar%20day%2013%3A%20How%20would%20you%20tell%20a%20complete%20record%20from%20a%20tidy%20one%3F&body=How%20would%20you%20tell%20a%20complete%20record%20from%20a%20tidy%20one%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d22">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> Tidy is not the same as whole.</p>
 <p><strong>Where to read more:</strong> <a href="../unaltered-vs-complete-ai-logs/">Unaltered is not the same as complete</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
 <section class="day" id="d23">
 <p class="when">Day 14 &middot; Wed 23 December 2026 &middot; for: Anyone reading an AI incident report</p>
@@ -205,6 +237,7 @@
 <p><strong>Your turn:</strong> Where is the second record in the last incident report you read? Forward this to someone who reads them. <a href="mailto:?subject=Advent%20calendar%20day%2014%3A%20Who%20else%20holds%20a%20record%20of%20the%20same%20event%2C%20and%20has%20anyone%20compared%20them%3F&body=Who%20else%20holds%20a%20record%20of%20the%20same%20event%2C%20and%20has%20anyone%20compared%20them%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d23">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> Ask who else was watching.</p>
 <p><strong>Where to read more:</strong> <a href="../check-ai-log-complete/">How can an outsider check that an AI log is complete?</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
 <section class="day" id="d24">
 <p class="when">Day 15 &middot; Thu 24 December 2026 &middot; for: Everyone</p>
@@ -216,6 +249,7 @@
 <p><strong>Your turn:</strong> Which of the four ideas do you use least? Tell us, or tell a colleague. <a href="mailto:?subject=Advent%20calendar%20day%2015%3A%20Which%20of%20the%20questions%20so%20far%20would%20change%20what%20you%20do%20on%20Monday%3F&body=Which%20of%20the%20questions%20so%20far%20would%20change%20what%20you%20do%20on%20Monday%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d24">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> Say what it covers, check it is whole, ask who else saw it, and name what you could not see.</p>
 <p><strong>Where to read more:</strong> <a href="../exercises/">Ask the Record and Find the Gap</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
 <section class="day" id="d25">
 <p class="when">Day 16 &middot; Fri 25 December 2026 &middot; for: Everyone</p>
@@ -227,8 +261,9 @@
 <p><strong>Your turn:</strong> Forward the day that mattered most to you, with one line of your own. <a href="mailto:?subject=Advent%20calendar%20day%2016%3A%20What%20did%20we%20get%20wrong%20or%20leave%20out%3F&body=What%20did%20we%20get%20wrong%20or%20leave%20out%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d25">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> One lesson you act on beats sixteen you read.</p>
 <p><strong>Where to read more:</strong> <a href="../">StS Forensics and O4M</a></p>
+<p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
 </section>
-<h2>Your sixteen lessons</h2>
+<section id="lessons"><h2>Your sixteen lessons</h2>
 <ol><li>Day 1: Know your date and your role before you worry about the detail.</li>
 <li>Day 2: Find your evidence owner before anyone asks.</li>
 <li>Day 3: A missing record is usually a decision someone made, or never made, earlier.</li>
@@ -245,10 +280,76 @@
 <li>Day 14: Ask who else was watching.</li>
 <li>Day 15: Say what it covers, check it is whole, ask who else saw it, and name what you could not see.</li>
 <li>Day 16: One lesson you act on beats sixteen you read.</li></ol>
-<p>Pick one and do it this week. If you forward a day, add one line of your own. We read what you send at work@o4m.ai and ask before we share anything.</p>
+<p>Pick one and do it this week. If you forward a day, add one line of your own. We read what you send at work@o4m.ai and ask before we share anything.</p></section>
 <p>Page published by StS Forensics Ltd. Text CC BY 4.0. Diagrams drawn for this page. Not legal advice.</p>
 </article>
-</main>
+</main><script>
+(function(){
+var q=new URLSearchParams(location.search),prev=q.get('preview')==='all',sim=q.get('today');
+var today=sim||new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'});
+function pad(d){return d<10?'0'+d:''+d}
+function unlocked(d){return prev||today>='2026-12-'+pad(d)}
+var doors=[].slice.call(document.querySelectorAll('.door')),days=[].slice.call(document.querySelectorAll('section.day'));
+var msg=document.getElementById('doormsg'),lessons=document.getElementById('lessons');
+document.documentElement.classList.add('js');
+if(prev||sim)document.getElementById('previewnote').hidden=false;
+function label(d){var b=doors.filter(function(x){return +x.dataset.day===d})[0];return b?b.dataset.label:''}
+function show(d,scroll){
+ if(!unlocked(d)){msg.textContent='Door '+d+' opens on '+label(d)+'.';return}
+ days.forEach(function(s){s.hidden=s.id!=='d'+d});
+ doors.forEach(function(b){b.classList.toggle('current',+b.dataset.day===d)});
+ msg.textContent='';
+ try{history.replaceState(null,'',location.pathname+location.search+'#d'+d)}catch(e){}
+ if(scroll){document.getElementById('d'+d).scrollIntoView({behavior:'smooth',block:'start'})}
+}
+days.forEach(function(s){s.hidden=true});
+if(lessons)lessons.hidden=!unlocked(25);
+doors.forEach(function(b){var d=+b.dataset.day;
+ if(!unlocked(d)){b.classList.add('locked');b.setAttribute('aria-disabled','true');b.title='Opens on '+b.dataset.label}
+ b.addEventListener('click',function(){show(d,true)});});
+days.forEach(function(s){var d=+s.id.slice(1);
+ s.querySelectorAll('[data-go]').forEach(function(btn){btn.addEventListener('click',function(){
+  var n=d+(+btn.dataset.go);if(n>=10&&n<=25)show(n,true);});});});
+var h=location.hash.match(/^#d(\d+)$/),start=null;
+if(h&&unlocked(+h[1])&&document.getElementById('d'+h[1]))start=+h[1];
+else{for(var d=25;d>=10;d--){if(unlocked(d)){start=d;break}}}
+if(start)show(start,false);else msg.textContent='The first door opens on Thursday 10 December 2026.';
+})();
+</script>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),prev=q.get('preview')==='all',sim=q.get('today');
+var today=sim||new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'});
+function pad(d){return d<10?'0'+d:''+d}
+function unlocked(d){return prev||today>='2026-12-'+pad(d)}
+var doors=[].slice.call(document.querySelectorAll('.door')),days=[].slice.call(document.querySelectorAll('section.day'));
+var msg=document.getElementById('doormsg'),lessons=document.getElementById('lessons');
+document.documentElement.classList.add('js');
+if(prev||sim)document.getElementById('previewnote').hidden=false;
+function label(d){var b=doors.filter(function(x){return +x.dataset.day===d})[0];return b?b.dataset.label:''}
+function show(d,scroll){
+ if(!unlocked(d)){msg.textContent='Door '+d+' opens on '+label(d)+'.';return}
+ days.forEach(function(s){s.hidden=s.id!=='d'+d});
+ doors.forEach(function(b){b.classList.toggle('current',+b.dataset.day===d)});
+ msg.textContent='';
+ try{history.replaceState(null,'',location.pathname+location.search+'#d'+d)}catch(e){}
+ if(scroll){document.getElementById('d'+d).scrollIntoView({behavior:'smooth',block:'start'})}
+}
+days.forEach(function(s){s.hidden=true});
+if(lessons)lessons.hidden=!unlocked(25);
+doors.forEach(function(b){var d=+b.dataset.day;
+ if(!unlocked(d)){b.classList.add('locked');b.setAttribute('aria-disabled','true');b.title='Opens on '+b.dataset.label}
+ b.addEventListener('click',function(){show(d,true)});});
+days.forEach(function(s){var d=+s.id.slice(1);
+ s.querySelectorAll('[data-go]').forEach(function(btn){btn.addEventListener('click',function(){
+  var n=d+(+btn.dataset.go);if(n>=10&&n<=25)show(n,true);});});});
+var h=location.hash.match(/^#d(\d+)$/),start=null;
+if(h&&unlocked(+h[1])&&document.getElementById('d'+h[1]))start=+h[1];
+else{for(var d=25;d>=10;d--){if(unlocked(d)){start=d;break}}}
+if(start)show(start,false);else msg.textContent='The first door opens on Thursday 10 December 2026.';
+})();
+</script>
+
 <footer class="wrap"><p>StS Forensics Ltd. Registered in England and Wales, company number 17054694. Published research is CC BY 4.0 unless stated otherwise. The exercises are Apache-2.0.</p></footer>
 </body>
 </html>
