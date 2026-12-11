@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 14-Day Dry Run: a disclosure drill for your AI system's records</title>
+<meta name="claude:search" content="A free solo tabletop drill. Ten timed injects over 14 days after a claim about an AI system's action. For each, say whether you could hand the item over today. Ends with a hand-over list and a gap list you can copy. Runs in the browser, nothing is sent.">
+<meta name="description" content="A free 10 minute drill. A claim lands about something your AI system did. Ten requests arrive over 14 days. Could you answer each one from your records? Nothing is sent anywhere.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 14px 56px}
+h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.1rem;margin:1.2em 0 .4em}
+.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.day{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);font-weight:700}
+.from{color:var(--mute);font-size:.9rem}
+.ask{font-weight:600;margin:.4em 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button{color:#0c1512}button.ghost{color:var(--accent)}}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.track i{display:block;height:100%;background:var(--accent);width:0}
+.hidden{display:none}
+.row{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.row b{min-width:3.4em}
+.ok{color:var(--good)}.part{color:var(--warn)}.no{color:var(--bad)}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">This tool needs JavaScript to run. Nothing is sent anywhere either way.</p></noscript>
+<main>
+<p class="mute"><a href="index.html">All tools</a></p>
+<h1>The 14-Day Dry Run</h1>
+<p>A claim lands. Someone says your AI system did something on a date, and it caused harm. Ten requests arrive over the next 14 days. For each one, answer honestly: could you hand it over today, from records that exist now, without reconstructing anything after the fact?</p>
+<p class="mute">Pick one real system and one real date before you start. Ten minutes. No account, no tracking, nothing leaves this page. This is a thinking drill, not legal advice.</p>
+<div id="setup" class="card">
+  <label for="sys"><b>Which system and which date?</b> (stays on this page, used only in the summary you copy)</label><br>
+  <input id="sys" type="text" style="width:100%;margin-top:6px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit" placeholder="e.g. support chatbot, refund decision on 3 March">
+  <div class="btns"><button id="go">Start the clock</button></div>
+</div>
+<div id="play" class="hidden">
+  <div class="track" aria-hidden="true"><i id="prog"></i></div>
+  <p class="mute" id="count"></p>
+  <div class="card" aria-live="polite">
+    <div class="day" id="d"></div><div class="from" id="f"></div>
+    <p class="ask" id="a"></p><p class="mute" id="w"></p>
+    <div class="btns">
+      <button data-v="2">Yes, I could hand it over today</button>
+      <button class="ghost" data-v="1">Partly, or I would have to rebuild it</button>
+      <button class="ghost" data-v="0">No</button>
+    </div>
+  </div>
+</div>
+<div id="end" class="hidden" tabindex="-1" aria-live="polite">
+  <h2>Day 14: what you could hand over</h2>
+  <p class="band" id="verdict" style="font-weight:700;font-size:1.2rem"></p>
+  <div id="rows"></div>
+  <h2>Your first three fixes</h2>
+  <div id="fixes"></div>
+  <div class="btns"><button id="copy">Copy summary</button><button class="ghost" id="again">Run it again</button></div>
+  <pre id="sum" class="hidden"></pre>
+  <p class="mute">Want a second pair of eyes on one gap? Write to <b>hello@sts-forensics.com</b>. Send only a sanitised gap list, never confidential detail about a real incident and nothing that would reveal a security weakness or your architecture. It is a free read, no obligation. StS Forensics.</p>
+</div>
+<p class="mute" style="margin-top:28px">The drill is built around the idea that a record is only useful in a dispute if it is complete, unaltered and tied to the action, and that you can show all three. The Product Liability Directive (EU) 2024/2853 is one reason this is being asked more often: it applies to products, which it defines to include software, placed on the market or put into service after 8 December 2026 (the Official Journal first said 9 December and a corrigendum of 7 May 2026 corrected it; 9 December 2026 is the member state transposition date). It is EU law, not automatically UK law. Article 9 deals with court-ordered disclosure of relevant evidence, limited to what is necessary and proportionate, and Article 10(2) presumes defectiveness where a defendant fails to disclose such evidence, a presumption the defendant can rebut. Those articles were checked against the consolidated text on EUR-Lex (corrigendum of 7 May 2026 applied); the recitals were not read. This is information, not legal advice.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var INJ=[
+{day:"Day 0",from:"Your CEO",ask:"Which exact version of the model, prompt and settings was running when this happened?",why:"Without a version stamp on each action you may only be able to say what is running today."},
+{day:"Day 1",from:"Your insurer",ask:"Show the log of what the system actually did for this one customer on that date, in order.",why:"A log that mixes customers, or is summarised, is hard to hand over."},
+{day:"Day 2",from:"Your lawyer",ask:"Prove nobody has edited that log since the date.",why:"A hash chain or an outside timestamp can show that records were not edited after writing. A plain database, on its own, usually cannot. Neither shows that nothing is missing."},
+{day:"Day 3",from:"Your lawyer",ask:"Prove the log has every action from that day and nothing was left out.",why:"Completeness is the hard one. Editing can be detected; a missing record usually cannot, unless a second source is kept."},
+{day:"Day 4",from:"The claimant's side",ask:"Give us the inputs the system saw and the outputs it produced, not your summary of them.",why:"Raw inputs and outputs may hold personal data, so you need to know where they are and who may open them."},
+{day:"Day 6",from:"Your CTO",ask:"Who or what approved or overrode the decision, and where is that recorded?",why:"A human-review step that leaves no record cannot be shown to have happened."},
+{day:"Day 8",from:"Your supplier",ask:"What did your model or tool vendor log on their side for the same calls, and will they hand it over?",why:"Your record and theirs should agree. Check what your contract says about getting theirs."},
+{day:"Day 10",from:"Your regulator or auditor",ask:"Show your retention rule and show it was followed for this period.",why:"A retention policy that exists on paper but whose deletions are not logged is hard to defend."},
+{day:"Day 12",from:"An expert for the other side",ask:"Can an outsider re-check your log with their own tool, without your staff running anything?",why:"If only your own system can read and verify it, the other side will ask why they should trust it."},
+{day:"Day 14",from:"The court or your board",ask:"Hand over a single pack: log, version, approvals, evidence of integrity, and the best evidence you have that nothing is missing. Is it ready?",why:"This is the sum of the days above. Anything missing earlier is missing here."}
+];
+var FIX={0:"Stamp every action with model version, prompt version and settings at the moment it happens.",
+1:"Keep one ordered log per case or customer, written at the time, not rebuilt later.",
+2:"Add tamper evidence: a hash chain, or an outside timestamp on a regular head hash.",
+3:"Keep a second, independent record of the same actions (for example the vendor's or the agent runtime's own) and compare them on a schedule.",
+4:"Store raw inputs and outputs with access rules, and know who may open them.",
+5:"Record every approval and override as its own entry, with who or what did it.",
+6:"Ask each vendor in writing what they log and what you may receive.",
+7:"Log deletions as well as keeping retention rules, so a gap can be explained.",
+8:"Write down how an outsider re-checks the log, and test it once with someone outside the team.",
+9:"Assemble the pack once as a drill, then date it and keep the checklist."};
+var i=0,sc=[],sysname="";
+var $=function(id){return document.getElementById(id)};
+function show(){var n=INJ[i];$("d").textContent=n.day;$("f").textContent="From: "+n.from;$("a").textContent=n.ask;$("w").textContent="Why it is asked: "+n.why;
+ $("count").textContent="Request "+(i+1)+" of "+INJ.length;$("prog").style.width=(i/INJ.length*100)+"%";}
+$("go").onclick=function(){sysname=$("sys").value.trim();$("setup").classList.add("hidden");$("play").classList.remove("hidden");i=0;sc=[];show();};
+document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){sc.push(+b.getAttribute("data-v"));i++;if(i>=INJ.length)finish();else show();};});
+function finish(){
+ $("play").classList.add("hidden");$("end").classList.remove("hidden");$("end").focus();
+ var tot=sc.reduce(function(a,b){return a+b},0),yes=sc.filter(function(v){return v===2}).length;
+ $("verdict").textContent=yes+" of "+INJ.length+" ready to hand over today. "+(yes>=8?"Few gaps by your own account.":yes>=5?"Patchy: the gaps are fixable.":"Exposed: start with the first three fixes.");
+ var rows=$("rows");rows.textContent="";
+ sc.forEach(function(v,k){var r=document.createElement("div");r.className="row";var b=document.createElement("b");b.textContent=INJ[k].day;var t=document.createElement("span");t.className=v===2?"ok":v===1?"part":"no";t.textContent=(v===2?"Ready: ":v===1?"Partly: ":"Missing: ")+INJ[k].ask;r.appendChild(b);r.appendChild(t);rows.appendChild(r);});
+ var order=sc.map(function(v,k){return{v:v,k:k}}).filter(function(x){return x.v<2}).sort(function(a,b){return a.v-b.v||a.k-b.k}).slice(0,3);
+ var fx=$("fixes");fx.textContent="";
+ if(!order.length){fx.textContent="Nothing flagged. Run it again with a different system or date, and test one answer by really producing it.";}
+ order.forEach(function(x){var p=document.createElement("div");p.className="card";p.textContent=INJ[x.k].day+": "+FIX[x.k];fx.appendChild(p);});
+ var lines=["14-Day Dry Run"+(sysname?" for "+sysname:""),yes+" of "+INJ.length+" ready today",""];
+ sc.forEach(function(v,k){lines.push(INJ[k].day+" | "+(v===2?"ready":v===1?"partly":"missing")+" | "+INJ[k].ask);});
+ lines.push("","Self-assessed. Not legal advice.");$("sum").textContent=lines.join("\n");
+ $("prog").style.width="100%";
+}
+$("copy").onclick=function(){var pre=$("sum");pre.classList.remove("hidden");var t=pre.textContent;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$("copy").textContent="Copied"},function(){sel(pre)});}else sel(pre);};
+function sel(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);$("copy").textContent="Selected, press copy";}
+$("again").onclick=function(){$("end").classList.add("hidden");$("sum").classList.add("hidden");$("copy").textContent="Copy summary";$("setup").classList.remove("hidden");};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Record Check: could you show your AI system's record is complete?</title>
+<meta name="claude:search" content="A twelve question self-check with four answer buttons per question. It scores six areas, shows bars, the three biggest gaps with a free first step each, and a copyable summary. Runs in the browser, light and dark themes.">
+<meta name="description" content="A free 3 minute self-check. Twelve questions on whether the record of what your AI system did would stand up when someone challenges it. Runs in your browser. Nothing is sent anywhere.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 14px 56px}
+h1{font-size:1.5rem;margin:.3em 0}
+h2{font-size:1.1rem;margin:1.2em 0 .4em}
+.mute{color:var(--mute);font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.q .area{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.q p{margin:.3em 0 .6em;font-weight:600}
+.ans{display:flex;gap:6px;flex-wrap:wrap}
+.ans label{border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;background:var(--bg)}
+.ans input{position:absolute;opacity:0}
+.ans input:checked+span{font-weight:700}
+.ans label:has(input:checked){border-color:var(--accent);background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.ans label:has(input:checked){color:#0c1512}}
+.ans label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+button.btn,a.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block;margin:6px 6px 0 0}
+button.btn.ghost,a.btn.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button.btn,a.btn{color:#0c1512}button.btn.ghost,a.btn.ghost{color:var(--accent)}}
+button:disabled{opacity:.5;cursor:not-allowed}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.area-row{margin:10px 0}
+.area-row b{display:flex;justify-content:space-between;font-weight:600}
+.gap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:10px 12px;margin:8px 0}
+.gap small{display:block;color:var(--mute)}
+.hidden{display:none}
+.band{font-size:1.25rem;font-weight:700;margin:.2em 0}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem}
+footer{margin-top:28px;color:var(--mute);font-size:.85rem}
+@media print{button,a.btn,#form,.noprint{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">This tool needs JavaScript to show its questions. Nothing is sent anywhere either way.</p></noscript>
+<main>
+<h1>AI Record Check</h1>
+<p class="mute">Twelve questions, about three minutes. The question it asks: if someone challenged what your AI system did, could you show the record is complete and has not been changed? Answers stay in this page. Nothing is sent or stored.</p>
+
+<form id="form" autocomplete="off"></form>
+<button class="btn" id="go" type="button" disabled>Show my result</button>
+<span class="mute" id="left"></span>
+
+<section id="result" class="hidden" aria-live="polite">
+  <h2>Your result</h2>
+  <div class="band" id="band"></div>
+  <p class="mute" id="bandnote"></p>
+  <div id="areas"></div>
+  <h2>Your three biggest gaps, with a free first step for each</h2>
+  <div id="gaps"></div>
+  <h2>Copy or print</h2>
+  <pre id="summary"></pre>
+  <button class="btn ghost" id="copy" type="button">Copy summary</button>
+  <button class="btn ghost" id="print" type="button">Print</button>
+
+  <h2>What next</h2>
+  <p>This check is self-assessed. It cannot see your systems. If you want a second pair of eyes on one system, a short written diagnostic is being prepared and is not on sale yet. Tell us you are interested and we will write when it opens.</p>
+  <a class="btn" id="mail" href="#">Register interest by email</a>
+  <span class="mute" id="mailtxt"></span>
+  <a class="btn ghost" href="missing-log.html">Play today's puzzle</a>
+</section>
+
+<footer>
+  <p><b>What this is not.</b> It is not legal advice, a compliance test or an audit. A high score does not mean you meet any law or standard, and a low score does not mean you break one. It asks about records, not about the safety of your product.</p>
+  <p><b>Why these questions.</b> The EU Product Liability Directive (2024/2853) applies to products, which it defines to include software, placed on the market or put into service after 8 December 2026. The Official Journal first said 9 December and a corrigendum of 7 May 2026 corrected it; 9 December 2026 is the date by which member states must transpose it. It is EU law, not automatically UK law. Article 9 requires member states to let a claimant who shows a plausible claim ask a national court to order the defendant to disclose relevant evidence it holds, limited to what is necessary and proportionate, with protection for trade secrets. Under Article 10(2), defectiveness is presumed where the defendant fails to disclose such evidence, and the defendant can rebut that presumption (Article 10(5)). Article 2(2) leaves out free and open-source software developed or supplied outside the course of a commercial activity. Articles 2, 9, 10 and 22 were checked against the consolidated text on EUR-Lex (18 November 2024 version, corrigendum of 7 May 2026 applied). The recitals were not read, so how the Directive treats AI systems specifically is not covered here. This is information, not legal advice.</p>
+  <p>A free game by StS Forensics. Built 11 Dec 2026. Version 0.1, beta. Feedback is welcome.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var CONTACT_EMAIL="hello@sts-forensics.com";;
+
+var Q=[
+ {a:"Capture",t:"Does every action your AI system takes on someone's behalf, not just its answers, produce a record automatically?",
+  step:"List the actions the system can take (send, change, approve, pay, delete). For each one, find where the record is written. Any action with no record is your first fix."},
+ {a:"Capture",t:"Does each record say which model and version, which instructions or policy, and which tool or data were in use at the time?",
+  step:"Take one real record and check whether a stranger could tell which model version and which instructions were live then. Add the missing fields going forward."},
+ {a:"Completeness",t:"Can you show that no action is missing, for example by comparing your log with an independent record such as a provider bill, a platform audit trail or a transcript?",
+  step:"Pick one past session. Count the actions in your log and in an independent record. Write down any difference. That one comparison is the whole idea."},
+ {a:"Completeness",t:"If the logging component fails or is switched off, do you find out, and is the gap itself recorded?",
+  step:"Switch logging off in a test setting for one minute and see who or what notices. If nothing does, add a heartbeat record that must appear at fixed intervals."},
+ {a:"Integrity",t:"Are records protected so that editing or deleting one would be noticed, for example append-only storage, a hash chain or signed timestamps?",
+  step:"Ask who can edit or delete a record today and whether it would show. If it would not, switch on write-once or versioned storage for the log location."},
+ {a:"Integrity",t:"Is write access to the logs kept separate from the people who operate the agent?",
+  step:"List who can change the logs and who runs the agent. Where the lists overlap, move log write access to someone or something else."},
+ {a:"Independence",t:"Could an outside party check your records without relying on your own word or your own software?",
+  step:"Write the checking steps on one page so a competent outsider could repeat them with open tools. If you cannot, that is the gap."},
+ {a:"Independence",t:"Is a copy of the record, or of its latest fingerprint, held somewhere outside your own systems?",
+  step:"Once a day, send the latest log fingerprint (a hash) to a place you cannot edit, such as a third party's mailbox or a timestamping service."},
+ {a:"Retention",t:"Is there a written retention period for these records, chosen with the length of time a claim could be brought in mind?",
+  step:"Write down how long a claim about one of your AI actions could arise, then set the retention period to match. Ask your own advisers about the period that applies to you."},
+ {a:"Retention",t:"Could you produce the records for one specific incident within a few days, in a form a non-engineer can read?",
+  step:"Choose one past incident and time how long it takes to produce a readable account of it. The answer tells you what to simplify."},
+ {a:"Disclosure",t:"Do you know which records a court, regulator or insurer could ask for, and who in your organisation would handle the request?",
+  step:"Name one person. Write down the five record types they would pull first. Put both in a shared place."},
+ {a:"Disclosure",t:"Have you done a dry run of a disclosure request on one past incident?",
+  step:"Treat one old incident as a request from the other side: gather, check completeness, hand over. Note every place you got stuck."}
+];
+var OPT=[["Yes",2],["Partly",1],["No",0],["Not sure",0]];
+var AREAS=["Capture","Completeness","Integrity","Independence","Retention","Disclosure"];
+var form=document.getElementById("form"),go=document.getElementById("go"),left=document.getElementById("left");
+
+Q.forEach(function(q,i){
+  var d=document.createElement("fieldset");d.className="q";d.style.margin="10px 0";
+  var lg=document.createElement("legend");lg.className="area";lg.style.padding="0";lg.textContent=(i+1)+" of 12, "+q.a;d.appendChild(lg);
+  var p=document.createElement("p");p.id="q"+i;p.textContent=q.t;d.appendChild(p);
+  var row=document.createElement("div");row.className="ans";row.setAttribute("role","radiogroup");row.setAttribute("aria-labelledby","q"+i);
+  OPT.forEach(function(o){
+    var l=document.createElement("label");var r=document.createElement("input");r.type="radio";r.name="q"+i;r.value=o[1];r.dataset.label=o[0];
+    var s=document.createElement("span");s.textContent=o[0];l.appendChild(r);l.appendChild(s);row.appendChild(l);
+    r.addEventListener("change",update);
+  });
+  d.appendChild(row);form.appendChild(d);
+});
+function answered(){var n=0;for(var i=0;i<Q.length;i++){if(form.querySelector('input[name="q'+i+'"]:checked'))n++;}return n;}
+function update(){var n=answered();go.disabled=n<Q.length;left.textContent=n<Q.length?(Q.length-n)+" to go":"";}
+
+function compute(){
+  var res=[],byArea={};
+  AREAS.forEach(function(a){byArea[a]={sum:0,max:0};});
+  Q.forEach(function(q,i){
+    var c=form.querySelector('input[name="q'+i+'"]:checked');var v=parseInt(c.value,10);
+    res.push({q:q,v:v,label:c.dataset.label});
+    byArea[q.a].sum+=v;byArea[q.a].max+=2;
+  });
+  var total=res.reduce(function(s,r){return s+r.v;},0);
+  return {res:res,byArea:byArea,pct:Math.round(total/(Q.length*2)*100)};
+}
+function band(p){
+  if(p<35)return ["Thin","Most of the record would be hard to defend if challenged. Pick one gap below and close it this week."];
+  if(p<70)return ["Patchy","You have a base. The gaps below are where a challenge would find you."];
+  return ["Solid on paper","Your answers describe a strong position. Self-assessed, so test one claim from your own list with a real incident."];
+}
+function show(){
+  var r=compute(),b=band(r.pct);
+  document.getElementById("band").textContent=b[0]+" ("+r.pct+" out of 100, self-assessed)";
+  document.getElementById("bandnote").textContent=b[1];
+  var areas=document.getElementById("areas");areas.textContent="";
+  AREAS.forEach(function(a){
+    var s=r.byArea[a],pc=Math.round(s.sum/s.max*100);
+    var w=document.createElement("div");w.className="area-row";
+    var h=document.createElement("b");var n=document.createElement("span");n.textContent=a;var v=document.createElement("span");v.textContent=pc+"%";h.appendChild(n);h.appendChild(v);
+    var bar=document.createElement("div");bar.className="bar";var i=document.createElement("i");i.style.width=pc+"%";bar.appendChild(i);
+    w.appendChild(h);w.appendChild(bar);areas.appendChild(w);
+  });
+  var order=r.res.map(function(x,i){return {i:i,v:x.v,l:x.label,q:x.q};}).filter(function(x){return x.v<2;});
+  order.sort(function(a,b){return (a.v-b.v)||(a.i-b.i);});
+  // "Not sure" counts as a gap even though it scores like No; show it first among ties
+  order.sort(function(a,b){return (a.v-b.v)||((b.l==="Not sure")-(a.l==="Not sure"))||(a.i-b.i);});
+  var top=order.slice(0,3),gaps=document.getElementById("gaps");gaps.textContent="";
+  if(!top.length){var none=document.createElement("p");none.textContent="You answered Yes to everything. Test it: choose one past incident and try to prove the record is complete.";gaps.appendChild(none);}
+  top.forEach(function(x){
+    var g=document.createElement("div");g.className="gap";
+    var t=document.createElement("b");t.textContent=x.q.a+": "+x.l;g.appendChild(t);
+    var q=document.createElement("div");q.textContent=x.q.t;g.appendChild(q);
+    var s=document.createElement("small");s.textContent="Free first step: "+x.q.step;g.appendChild(s);
+    gaps.appendChild(g);
+  });
+  var lines=["AI Record Check, self-assessed, "+new Date().toISOString().slice(0,10),"Result: "+b[0]+" ("+r.pct+" out of 100)",""];
+  AREAS.forEach(function(a){var s=r.byArea[a];lines.push(a+": "+Math.round(s.sum/s.max*100)+"%");});
+  lines.push("");lines.push("Biggest gaps:");
+  top.forEach(function(x){lines.push("- "+x.q.a+" ("+x.l+"): "+x.q.step);});
+  lines.push("");lines.push("Self-assessed. Not legal advice, not an audit. From StS Forensics.");
+  var text=lines.join("\n");document.getElementById("summary").textContent=text;
+  document.getElementById("mailtxt").textContent="or write to "+CONTACT_EMAIL;
+  document.getElementById("mail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("AI Record Check diagnostic, register interest");
+  var sec=document.getElementById("result");sec.className="";sec.setAttribute("tabindex","-1");sec.scrollIntoView({behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});sec.focus({preventScroll:true});
+  document.getElementById("copy").onclick=function(){var b2=this;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){b2.textContent="Copied";});}else{window.prompt("Copy this:",text);}};
+  document.getElementById("print").onclick=function(){window.print();};
+}
+go.addEventListener("click",show);
+update();
+})();
+</script>
+</body>
+</html>
