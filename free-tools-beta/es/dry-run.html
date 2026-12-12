@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://stsforensics.github.io/w/free-tools-beta/es/dry-run.html">
+<meta property="og:title" content="El simulacro de 14 días: un ejercicio de divulgación para los registros de su sistema de IA">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El simulacro de 14 días: un ejercicio de divulgación para los registros de su sistema de IA</title>
+<meta name="description" content="Un simulacro gratuito de 10 minutos. Llega una reclamación sobre algo que hizo su sistema de IA. En 14 días llegan diez solicitudes. ¿Podría responder a cada una con sus registros? No se envía nada a ningún sitio.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 14px 56px}
+h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.1rem;margin:1.2em 0 .4em}
+.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.day{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);font-weight:700}
+.from{color:var(--mute);font-size:.9rem}
+.ask{font-weight:600;margin:.4em 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button{color:#0c1512}button.ghost{color:var(--accent)}}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.track i{display:block;height:100%;background:var(--accent);width:0}
+.hidden{display:none}
+.row{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.row b{min-width:3.4em}
+.ok{color:var(--good)}.part{color:var(--warn)}.no{color:var(--bad)}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem}
+.langbar{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);margin:0 0 14px}.langbar a{color:var(--accent)}
+.terms li{margin:.4em 0}.terms{padding-left:1.2em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">Esta herramienta necesita JavaScript para funcionar. En cualquier caso, no se envía nada a ningún sitio.</p></noscript>
+<main>
+<div class="langbar" role="note">Disponible también en: <a href="../dry-run.html" hreflang="en" lang="en">English</a> · <a href="../fr/dry-run.html" hreflang="fr" lang="fr">Français</a> · <a href="../de/dry-run.html" hreflang="de" lang="de">Deutsch</a> · <a href="../ja/dry-run.html" hreflang="ja" lang="ja">日本語</a> · <a href="../zh-hk/dry-run.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="../zh-tw/dry-run.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="../zh-cn/dry-run.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>. Esta es una traducción automática que aún no ha revisado un hablante nativo; prevalece la versión en inglés.</div>
+<p class="mute"><a href="index.html">Todas las herramientas</a></p>
+<h1>El simulacro de 14 días</h1>
+<p>Llega una reclamación. Alguien dice que su sistema de IA hizo algo en una fecha y que causó un daño. Durante los 14 días siguientes llegan diez solicitudes. Para cada una, responda con sinceridad: ¿podría entregarla hoy, a partir de registros que existen ahora, sin reconstruir nada después de los hechos?</p>
+<p class="mute">Elija un sistema real y una fecha real antes de empezar. Diez minutos. Sin cuenta, sin seguimiento, nada sale de esta página. Es un ejercicio de reflexión, no asesoramiento jurídico.</p>
+<div id="setup" class="card">
+  <label for="sys"><b>¿Qué sistema y qué fecha?</b> (se queda en esta página y solo se usa en el resumen que copie)</label><br>
+  <input id="sys" type="text" style="width:100%;margin-top:6px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit" placeholder="p. ej. chatbot de atención al cliente, decisión de reembolso del 3 de marzo">
+  <div class="btns"><button id="go">Poner en marcha el reloj</button></div>
+</div>
+<div id="play" class="hidden">
+  <div class="track" aria-hidden="true"><i id="prog"></i></div>
+  <p class="mute" id="count"></p>
+  <div class="card" aria-live="polite">
+    <div class="day" id="d"></div><div class="from" id="f"></div>
+    <p class="ask" id="a"></p><p class="mute" id="w"></p>
+    <div class="btns">
+      <button data-v="2">Sí, podría entregarlo hoy</button>
+      <button class="ghost" data-v="1">En parte, o tendría que reconstruirlo</button>
+      <button class="ghost" data-v="0">No</button>
+    </div>
+  </div>
+</div>
+<div id="end" class="hidden" tabindex="-1" aria-live="polite">
+  <h2>Día 14: lo que podría entregar</h2>
+  <p class="band" id="verdict" style="font-weight:700;font-size:1.2rem"></p>
+  <div id="rows"></div>
+  <h2>Sus tres primeras correcciones</h2>
+  <div id="fixes"></div>
+  <div class="btns"><button id="copy">Copiar resumen</button><button class="ghost" id="again">Repetir el simulacro</button></div>
+  <pre id="sum" class="hidden"></pre>
+  <p class="mute">¿Quiere una segunda opinión sobre una brecha? Escriba a <b>hello@sts-forensics.com</b>. Envíe solo una lista de brechas depurada, nunca detalles confidenciales de un incidente real ni nada que revele una debilidad de seguridad o su arquitectura. Es una lectura gratuita, sin compromiso. StS Forensics.</p>
+</div>
+<p class="mute" style="margin-top:28px">El simulacro se basa en la idea de que un registro solo es útil en una disputa si está completo, no ha sido alterado y está vinculado a la acción, y de que usted puede demostrar las tres cosas. La Directiva sobre responsabilidad por productos defectuosos (UE) 2024/2853 es una de las razones por las que esto se pregunta cada vez más: se aplica a los productos, que define de modo que incluyen el software, introducidos en el mercado o puestos en servicio después del 8 de diciembre de 2026 (el Diario Oficial indicó primero el 9 de diciembre y una corrección de errores del 7 de mayo de 2026 lo rectificó; el 9 de diciembre de 2026 es la fecha de transposición para los Estados miembros). Es Derecho de la UE, no Derecho del Reino Unido de forma automática. El artículo 9 trata de la exhibición de pruebas pertinentes ordenada por un tribunal, limitada a lo necesario y proporcionado, y el artículo 10(2) presume el carácter defectuoso cuando el demandado no exhibe esas pruebas, presunción que el demandado puede refutar. Esos artículos se comprobaron con el texto consolidado en EUR-Lex (aplicada la corrección de errores del 7 de mayo de 2026); no se leyeron los considerandos. Esto es información, no asesoramiento jurídico.</p>
+<p class="mute">Una herramienta gratuita de StS Forensics. Versión 0.2.0-es (borrador de traducción automática), 11 de diciembre de 2026. Traducción de la versión en inglés, que prevalece. Condiciones y privacidad: <a href="./#terms">en la página principal</a>.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var INJ=[
+{day:"Día 0",from:"Su director general",ask:"¿Qué versión exacta del modelo, del prompt y de los ajustes estaba en funcionamiento cuando ocurrió esto?",why:"Sin un sello de versión en cada acción, quizá solo pueda decir qué está en funcionamiento hoy."},
+{day:"Día 1",from:"Su aseguradora",ask:"Muestre el registro de actividad de lo que el sistema hizo realmente para este cliente concreto en esa fecha, en orden.",why:"Un registro de actividad que mezcla clientes, o que está resumido, es difícil de entregar."},
+{day:"Día 2",from:"Su abogado",ask:"Demuestre que nadie ha editado ese registro de actividad desde esa fecha.",why:"Una cadena de hashes o una marca de tiempo externa pueden mostrar que las entradas no se editaron después de escribirse. Una base de datos común, por sí sola, normalmente no puede. Ninguna de las dos muestra que no falte nada."},
+{day:"Día 3",from:"Su abogado",ask:"Demuestre que el registro de actividad contiene todas las acciones de ese día y que no se omitió ninguna.",why:"Demostrar que está completo es lo difícil. La edición se puede detectar; una entrada que falta normalmente no, salvo que se conserve una segunda fuente."},
+{day:"Día 4",from:"La parte demandante",ask:"Entréguenos las entradas que vio el sistema y las salidas que produjo, no su resumen de ellas.",why:"Las entradas y salidas sin procesar pueden contener datos personales, así que debe saber dónde están y quién puede abrirlas."},
+{day:"Día 6",from:"Su director de tecnología (CTO)",ask:"¿Quién o qué aprobó o anuló la decisión, y dónde consta?",why:"Un paso de revisión humana que no deja registro no se puede demostrar que haya ocurrido."},
+{day:"Día 8",from:"Su proveedor",ask:"¿Qué registró de su lado su proveedor de modelo o de herramienta para esas mismas llamadas, y se lo entregará?",why:"Su registro y el de ellos deberían coincidir. Compruebe qué dice su contrato sobre cómo obtener el suyo."},
+{day:"Día 10",from:"Su regulador o auditor",ask:"Muestre su regla de conservación y demuestre que se cumplió en este periodo.",why:"Una política de conservación que existe sobre el papel pero cuyas eliminaciones no se registran es difícil de defender."},
+{day:"Día 12",from:"Un perito de la parte contraria",ask:"¿Puede un tercero volver a comprobar su registro de actividad con su propia herramienta, sin que su personal ejecute nada?",why:"Si solo su propio sistema puede leerlo y verificarlo, la otra parte preguntará por qué debería fiarse."},
+{day:"Día 14",from:"El tribunal o su consejo de administración",ask:"Entregue un único paquete: registro de actividad, versión, aprobaciones, pruebas de que no ha sido alterado y la mejor prueba de que no falta nada. ¿Está listo?",why:"Esta es la suma de los días anteriores. Lo que faltaba antes falta aquí."}
+];
+var FIX={0:"Marque cada acción con la versión del modelo, la versión del prompt y los ajustes en el momento en que ocurre.",
+1:"Mantenga un registro de actividad ordenado por caso o cliente, escrito en el momento, no reconstruido después.",
+2:"Añada detección de manipulaciones: una cadena de hashes, o una marca de tiempo externa sobre un hash de cabecera de forma periódica.",
+3:"Conserve un segundo registro independiente de las mismas acciones (por ejemplo, el del proveedor o el del propio entorno de ejecución del agente) y compárelos de forma periódica.",
+4:"Guarde las entradas y salidas sin procesar con reglas de acceso, y sepa quién puede abrirlas.",
+5:"Registre cada aprobación y cada anulación como una entrada propia, con quién o qué la hizo.",
+6:"Pregunte por escrito a cada proveedor qué registra y qué puede usted recibir.",
+7:"Registre las eliminaciones además de mantener reglas de conservación, para que se pueda explicar un hueco.",
+8:"Escriba cómo vuelve a comprobar el registro de actividad un tercero y pruébelo una vez con alguien ajeno al equipo.",
+9:"Reúna el paquete una vez como simulacro, féchelo y conserve la lista de comprobación."};
+var i=0,sc=[],sysname="";
+var $=function(id){return document.getElementById(id)};
+function show(){var n=INJ[i];$("d").textContent=n.day;$("f").textContent="De: "+n.from;$("a").textContent=n.ask;$("w").textContent="Por qué se pregunta: "+n.why;
+ $("count").textContent="Solicitud "+(i+1)+" de "+INJ.length;$("prog").style.width=(i/INJ.length*100)+"%";}
+$("go").onclick=function(){sysname=$("sys").value.trim();$("setup").classList.add("hidden");$("play").classList.remove("hidden");i=0;sc=[];show();};
+document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){sc.push(+b.getAttribute("data-v"));i++;if(i>=INJ.length)finish();else show();};});
+function finish(){
+ $("play").classList.add("hidden");$("end").classList.remove("hidden");$("end").focus();
+ var tot=sc.reduce(function(a,b){return a+b},0),yes=sc.filter(function(v){return v===2}).length;
+ $("verdict").textContent=yes+" de "+INJ.length+" listas para entregar hoy. "+(yes>=8?"Pocas brechas, según su propia valoración.":yes>=5?"Irregular: las brechas se pueden corregir.":"Expuesto: empiece por las tres primeras correcciones.");
+ var rows=$("rows");rows.textContent="";
+ sc.forEach(function(v,k){var r=document.createElement("div");r.className="row";var b=document.createElement("b");b.textContent=INJ[k].day;var t=document.createElement("span");t.className=v===2?"ok":v===1?"part":"no";t.textContent=(v===2?"Listo: ":v===1?"En parte: ":"Falta: ")+INJ[k].ask;r.appendChild(b);r.appendChild(t);rows.appendChild(r);});
+ var order=sc.map(function(v,k){return{v:v,k:k}}).filter(function(x){return x.v<2}).sort(function(a,b){return a.v-b.v||a.k-b.k}).slice(0,3);
+ var fx=$("fixes");fx.textContent="";
+ if(!order.length){fx.textContent="Nada señalado. Repita el simulacro con otro sistema u otra fecha, y ponga a prueba una respuesta produciéndola de verdad.";}
+ order.forEach(function(x){var p=document.createElement("div");p.className="card";p.textContent=INJ[x.k].day+": "+FIX[x.k];fx.appendChild(p);});
+ var lines=["Simulacro de 14 días"+(sysname?" para "+sysname:""),yes+" de "+INJ.length+" listas hoy",""];
+ sc.forEach(function(v,k){lines.push(INJ[k].day+" | "+(v===2?"lista":v===1?"en parte":"falta")+" | "+INJ[k].ask);});
+ lines.push("","Autoevaluado. No es asesoramiento jurídico.");$("sum").textContent=lines.join("\n");
+ $("prog").style.width="100%";
+}
+$("copy").onclick=function(){var pre=$("sum");pre.classList.remove("hidden");var t=pre.textContent;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$("copy").textContent="Copiado"},function(){sel(pre)});}else sel(pre);};
+function sel(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);$("copy").textContent="Seleccionado, pulse copiar";}
+$("again").onclick=function(){$("end").classList.add("hidden");$("sum").classList.add("hidden");$("copy").textContent="Copiar resumen";$("setup").classList.remove("hidden");};
+})();
+</script>
+</body>
+</html>

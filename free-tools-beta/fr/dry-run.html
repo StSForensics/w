@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://stsforensics.github.io/w/free-tools-beta/fr/dry-run.html">
+<meta property="og:title" content="L’exercice à blanc de 14 jours : un exercice de divulgation des éléments de preuve pour les enregistrements de votre système d’IA">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L’exercice à blanc de 14 jours : un exercice de divulgation des éléments de preuve pour les enregistrements de votre système d’IA</title>
+<meta name="description" content="Un exercice gratuit de 10 minutes. Une réclamation arrive à propos de quelque chose qu’a fait votre système d’IA. Dix demandes arrivent sur 14 jours. Pourriez-vous répondre à chacune à partir de vos enregistrements ? Rien n’est envoyé nulle part.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 14px 56px}
+h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.1rem;margin:1.2em 0 .4em}
+.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.day{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);font-weight:700}
+.from{color:var(--mute);font-size:.9rem}
+.ask{font-weight:600;margin:.4em 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button{color:#0c1512}button.ghost{color:var(--accent)}}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.track i{display:block;height:100%;background:var(--accent);width:0}
+.hidden{display:none}
+.row{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.row b{min-width:3.4em}
+.ok{color:var(--good)}.part{color:var(--warn)}.no{color:var(--bad)}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem}
+.langbar{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);margin:0 0 14px}.langbar a{color:var(--accent)}
+.terms li{margin:.4em 0}.terms{padding-left:1.2em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">Cet outil a besoin de JavaScript pour fonctionner. Dans tous les cas, rien n’est envoyé nulle part.</p></noscript>
+<main>
+<div class="langbar" role="note">Disponible aussi en : <a href="../dry-run.html" hreflang="en" lang="en">English</a> · <a href="../de/dry-run.html" hreflang="de" lang="de">Deutsch</a> · <a href="../es/dry-run.html" hreflang="es" lang="es">Español</a> · <a href="../ja/dry-run.html" hreflang="ja" lang="ja">日本語</a> · <a href="../zh-hk/dry-run.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="../zh-tw/dry-run.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="../zh-cn/dry-run.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>. Traductions automatiques, pas encore vérifiées par des locuteurs natifs ; en cas de divergence, la version anglaise prévaut.</div>
+<p class="mute"><a href="index.html">Tous les outils</a></p>
+<h1>L’exercice à blanc de 14 jours</h1>
+<p>Une réclamation arrive. Quelqu’un affirme que votre système d’IA a fait quelque chose à une certaine date, et que cela a causé un préjudice. Dix demandes arrivent au cours des 14 jours suivants. Pour chacune, répondez honnêtement : pourriez-vous la remettre dès aujourd’hui, à partir d’enregistrements qui existent déjà, sans rien reconstituer après coup ?</p>
+<p class="mute">Choisissez un système réel et une date réelle avant de commencer. Dix minutes. Pas de compte, pas de suivi, rien ne quitte cette page. C’est un exercice de réflexion, pas un avis juridique.</p>
+<div id="setup" class="card">
+  <label for="sys"><b>Quel système et quelle date ?</b> (reste sur cette page, utilisé uniquement dans le résumé que vous copiez)</label><br>
+  <input id="sys" type="text" style="width:100%;margin-top:6px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit" placeholder="p. ex. chatbot de support, décision de remboursement du 3 mars">
+  <div class="btns"><button id="go">Lancer le chronomètre</button></div>
+</div>
+<div id="play" class="hidden">
+  <div class="track" aria-hidden="true"><i id="prog"></i></div>
+  <p class="mute" id="count"></p>
+  <div class="card" aria-live="polite">
+    <div class="day" id="d"></div><div class="from" id="f"></div>
+    <p class="ask" id="a"></p><p class="mute" id="w"></p>
+    <div class="btns">
+      <button data-v="2">Oui, je pourrais le remettre dès aujourd’hui</button>
+      <button class="ghost" data-v="1">En partie, ou je devrais le reconstituer</button>
+      <button class="ghost" data-v="0">Non</button>
+    </div>
+  </div>
+</div>
+<div id="end" class="hidden" tabindex="-1" aria-live="polite">
+  <h2>Jour 14 : ce que vous pourriez remettre</h2>
+  <p class="band" id="verdict" style="font-weight:700;font-size:1.2rem"></p>
+  <div id="rows"></div>
+  <h2>Vos trois premières corrections</h2>
+  <div id="fixes"></div>
+  <div class="btns"><button id="copy">Copier le résumé</button><button class="ghost" id="again">Recommencer</button></div>
+  <pre id="sum" class="hidden"></pre>
+  <p class="mute">Vous voulez un second regard sur une lacune ? Écrivez à <b>hello@sts-forensics.com</b>. N’envoyez qu’une liste de lacunes expurgée, jamais de détail confidentiel sur un incident réel ni rien qui révélerait une faille de sécurité ou votre architecture. C’est une lecture gratuite, sans engagement. StS Forensics.</p>
+</div>
+<p class="mute" style="margin-top:28px">Cet exercice repose sur l’idée qu’un enregistrement n’est utile dans un litige que s’il est complet, non modifié et lié à l’action, et que vous pouvez démontrer ces trois points. La directive sur la responsabilité du fait des produits (UE) 2024/2853 est l’une des raisons pour lesquelles on pose cette question plus souvent : elle s’applique aux produits, qu’elle définit comme incluant les logiciels, mis sur le marché ou mis en service après le 8 décembre 2026 (le Journal officiel avait d’abord indiqué le 9 décembre, et un rectificatif du 7 mai 2026 l’a corrigé ; le 9 décembre 2026 est la date limite de transposition par les États membres). Il s’agit du droit de l’UE, pas automatiquement du droit britannique. L’article 9 porte sur la divulgation des éléments de preuve pertinents ordonnée par une juridiction, limitée à ce qui est nécessaire et proportionné, et l’article 10(2) présume la défectuosité du produit lorsque le défendeur ne divulgue pas ces éléments de preuve, présomption que le défendeur a le droit de renverser. Ces articles ont été vérifiés sur le texte consolidé d’EUR-Lex (rectificatif du 7 mai 2026 appliqué) ; les considérants n’ont pas été lus. Ceci est une information, pas un avis juridique.</p>
+<p class="mute">Un outil gratuit de StS Forensics. Version 0.2.0-fr (traduction automatique provisoire), 11 décembre 2026. Traduction de la version anglaise, qui prévaut. Conditions et confidentialité : <a href="./#terms">sur la page principale</a>.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var INJ=[
+{day:"Jour 0",from:"Votre PDG",ask:"Quelle version exacte du modèle, de l’invite et des paramètres était en service lorsque cela s’est produit ?",why:"Sans marqueur de version sur chaque action, vous ne pourrez peut-être dire que ce qui fonctionne aujourd’hui."},
+{day:"Jour 1",from:"Votre assureur",ask:"Montrez le journal de ce que le système a réellement fait pour ce client précis à cette date, dans l’ordre.",why:"Un journal qui mélange les clients, ou qui est résumé, est difficile à remettre."},
+{day:"Jour 2",from:"Votre avocat",ask:"Prouvez que personne n’a modifié ce journal depuis cette date.",why:"Une chaîne de hachage ou un horodatage externe peut montrer que les enregistrements n’ont pas été modifiés après leur écriture. Une simple base de données, seule, ne le peut généralement pas. Ni l’une ni l’autre ne montre que rien ne manque."},
+{day:"Jour 3",from:"Votre avocat",ask:"Prouvez que le journal contient toutes les actions de ce jour et que rien n’a été omis.",why:"Le caractère complet est le plus difficile. Une modification peut être détectée ; un enregistrement manquant, en général non, sauf si l’on conserve une seconde source."},
+{day:"Jour 4",from:"Le camp du demandeur",ask:"Communiquez-nous les entrées que le système a reçues et les sorties qu’il a produites, pas votre résumé.",why:"Les entrées et sorties brutes peuvent contenir des données personnelles, vous devez donc savoir où elles se trouvent et qui peut les ouvrir."},
+{day:"Jour 6",from:"Votre directeur technique",ask:"Qui ou quoi a approuvé ou annulé la décision, et où cela est-il consigné ?",why:"Une étape de revue humaine qui ne laisse aucune trace ne peut pas être démontrée."},
+{day:"Jour 8",from:"Votre fournisseur",ask:"Qu’a consigné dans son journal le fournisseur de votre modèle ou de votre outil pour les mêmes appels, et vous le remettra-t-il ?",why:"Votre enregistrement et le sien doivent concorder. Vérifiez ce que dit votre contrat sur l’obtention du sien."},
+{day:"Jour 10",from:"Votre régulateur ou auditeur",ask:"Montrez votre règle de conservation et montrez qu’elle a été respectée pour cette période.",why:"Une politique de conservation qui existe sur le papier mais dont les suppressions ne sont pas consignées est difficile à défendre."},
+{day:"Jour 12",from:"Un expert de la partie adverse",ask:"Un tiers peut-il revérifier votre journal avec son propre outil, sans que votre personnel exécute quoi que ce soit ?",why:"Si seul votre propre système peut le lire et le vérifier, la partie adverse demandera pourquoi elle devrait lui faire confiance."},
+{day:"Jour 14",from:"Le tribunal ou votre conseil d’administration",ask:"Remettez un dossier unique : journal, version, approbations, preuves d’intégrité, et la meilleure preuve dont vous disposez que rien ne manque. Est-il prêt ?",why:"C’est la somme des jours précédents. Tout ce qui manquait plus tôt manque ici."}
+];
+var FIX={0:"Marquez chaque action avec la version du modèle, la version de l’invite et les paramètres au moment où elle se produit.",
+1:"Tenez un journal ordonné par dossier ou par client, écrit au moment des faits et non reconstitué plus tard.",
+2:"Ajoutez une détection de falsification : une chaîne de hachage, ou un horodatage externe sur un hash de tête régulier.",
+3:"Conservez un second enregistrement indépendant des mêmes actions (par exemple celui du fournisseur ou celui de l’environnement d’exécution de l’agent) et comparez-les à intervalles réguliers.",
+4:"Stockez les entrées et sorties brutes avec des règles d’accès, et sachez qui peut les ouvrir.",
+5:"Consignez chaque approbation et chaque annulation comme une entrée distincte, en indiquant qui ou quoi l’a faite.",
+6:"Demandez par écrit à chaque fournisseur ce qu’il consigne et ce que vous pouvez recevoir.",
+7:"Consignez les suppressions en plus de tenir des règles de conservation, afin qu’une lacune puisse s’expliquer.",
+8:"Écrivez comment un tiers revérifie le journal, et testez-le une fois avec quelqu’un extérieur à l’équipe.",
+9:"Constituez le dossier une fois, en exercice, puis datez-le et conservez la liste de contrôle."};
+var i=0,sc=[],sysname="";
+var $=function(id){return document.getElementById(id)};
+function show(){var n=INJ[i];$("d").textContent=n.day;$("f").textContent="De la part de : "+n.from;$("a").textContent=n.ask;$("w").textContent="Pourquoi cette demande : "+n.why;
+ $("count").textContent="Demande "+(i+1)+" sur "+INJ.length;$("prog").style.width=(i/INJ.length*100)+"%";}
+$("go").onclick=function(){sysname=$("sys").value.trim();$("setup").classList.add("hidden");$("play").classList.remove("hidden");i=0;sc=[];show();};
+document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){sc.push(+b.getAttribute("data-v"));i++;if(i>=INJ.length)finish();else show();};});
+function finish(){
+ $("play").classList.add("hidden");$("end").classList.remove("hidden");$("end").focus();
+ var tot=sc.reduce(function(a,b){return a+b},0),yes=sc.filter(function(v){return v===2}).length;
+ $("verdict").textContent=yes+" sur "+INJ.length+" prêtes à être remises dès aujourd’hui. "+(yes>=8?"Peu de lacunes, selon vos propres réponses.":yes>=5?"Inégal : les lacunes sont corrigeables.":"Exposé : commencez par les trois premières corrections.");
+ var rows=$("rows");rows.textContent="";
+ sc.forEach(function(v,k){var r=document.createElement("div");r.className="row";var b=document.createElement("b");b.textContent=INJ[k].day;var t=document.createElement("span");t.className=v===2?"ok":v===1?"part":"no";t.textContent=(v===2?"Prêt : ":v===1?"En partie : ":"Manquant : ")+INJ[k].ask;r.appendChild(b);r.appendChild(t);rows.appendChild(r);});
+ var order=sc.map(function(v,k){return{v:v,k:k}}).filter(function(x){return x.v<2}).sort(function(a,b){return a.v-b.v||a.k-b.k}).slice(0,3);
+ var fx=$("fixes");fx.textContent="";
+ if(!order.length){fx.textContent="Rien de signalé. Recommencez avec un autre système ou une autre date, et testez une réponse en produisant réellement l’élément.";}
+ order.forEach(function(x){var p=document.createElement("div");p.className="card";p.textContent=INJ[x.k].day+" : "+FIX[x.k];fx.appendChild(p);});
+ var lines=["Exercice à blanc de 14 jours"+(sysname?" pour "+sysname:""),yes+" sur "+INJ.length+" prêtes dès aujourd’hui",""];
+ sc.forEach(function(v,k){lines.push(INJ[k].day+" | "+(v===2?"prêt":v===1?"en partie":"manquant")+" | "+INJ[k].ask);});
+ lines.push("","Auto-évaluation. Pas un avis juridique.");$("sum").textContent=lines.join("\n");
+ $("prog").style.width="100%";
+}
+$("copy").onclick=function(){var pre=$("sum");pre.classList.remove("hidden");var t=pre.textContent;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$("copy").textContent="Copié"},function(){sel(pre)});}else sel(pre);};
+function sel(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);$("copy").textContent="Sélectionné, appuyez sur copier";}
+$("again").onclick=function(){$("end").classList.add("hidden");$("sum").classList.add("hidden");$("copy").textContent="Copier le résumé";$("setup").classList.remove("hidden");};
+})();
+</script>
+</body>
+</html>

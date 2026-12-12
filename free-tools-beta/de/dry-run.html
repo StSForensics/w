@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://stsforensics.github.io/w/free-tools-beta/de/dry-run.html">
+<meta property="og:title" content="Der 14-Tage-Probelauf: eine Übung zur Herausgabe der Aufzeichnungen Ihres KI-Systems">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Der 14-Tage-Probelauf: eine Übung zur Herausgabe der Aufzeichnungen Ihres KI-Systems</title>
+<meta name="description" content="Eine kostenlose Zehn-Minuten-Übung. Ein Anspruch geht ein wegen etwas, das Ihr KI-System getan hat. Über 14 Tage kommen zehn Anforderungen. Könnten Sie jede aus Ihren Aufzeichnungen beantworten? Es wird nichts irgendwohin gesendet.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 14px 56px}
+h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.1rem;margin:1.2em 0 .4em}
+.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.day{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);font-weight:700}
+.from{color:var(--mute);font-size:.9rem}
+.ask{font-weight:600;margin:.4em 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button{color:#0c1512}button.ghost{color:var(--accent)}}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.track i{display:block;height:100%;background:var(--accent);width:0}
+.hidden{display:none}
+.row{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.row b{min-width:3.4em}
+.ok{color:var(--good)}.part{color:var(--warn)}.no{color:var(--bad)}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem}
+.langbar{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);margin:0 0 14px}.langbar a{color:var(--accent)}
+.terms li{margin:.4em 0}.terms{padding-left:1.2em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">Dieses Werkzeug benötigt JavaScript. Es wird in keinem Fall etwas irgendwohin gesendet.</p></noscript>
+<main>
+<div class="langbar" role="note">Auch verfügbar in: <a href="../dry-run.html" hreflang="en" lang="en">English</a> · <a href="../fr/dry-run.html" hreflang="fr" lang="fr">Français</a> · <a href="../es/dry-run.html" hreflang="es" lang="es">Español</a> · <a href="../ja/dry-run.html" hreflang="ja" lang="ja">日本語</a> · <a href="../zh-hk/dry-run.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="../zh-tw/dry-run.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="../zh-cn/dry-run.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>. Dies sind maschinelle Übersetzungen, die noch nicht von Muttersprachlern geprüft wurden; im Zweifel gilt die englische Fassung.</div>
+<p class="mute"><a href="index.html">Alle Werkzeuge</a></p>
+<h1>Der 14-Tage-Probelauf</h1>
+<p>Ein Anspruch geht ein. Jemand behauptet, Ihr KI-System habe an einem bestimmten Datum etwas getan und damit Schaden verursacht. In den nächsten 14 Tagen kommen zehn Anforderungen. Antworten Sie bei jeder ehrlich: Könnten Sie sie heute herausgeben, aus Aufzeichnungen, die jetzt vorhanden sind, ohne im Nachhinein etwas zu rekonstruieren?</p>
+<p class="mute">Wählen Sie vor dem Start ein echtes System und ein echtes Datum. Zehn Minuten. Kein Konto, kein Tracking, nichts verlässt diese Seite. Dies ist eine Denkübung, keine Rechtsberatung.</p>
+<div id="setup" class="card">
+  <label for="sys"><b>Welches System und welches Datum?</b> (bleibt auf dieser Seite, wird nur in der Zusammenfassung verwendet, die Sie kopieren)</label><br>
+  <input id="sys" type="text" style="width:100%;margin-top:6px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit" placeholder="z. B. Support-Chatbot, Erstattungsentscheidung am 3. März">
+  <div class="btns"><button id="go">Uhr starten</button></div>
+</div>
+<div id="play" class="hidden">
+  <div class="track" aria-hidden="true"><i id="prog"></i></div>
+  <p class="mute" id="count"></p>
+  <div class="card" aria-live="polite">
+    <div class="day" id="d"></div><div class="from" id="f"></div>
+    <p class="ask" id="a"></p><p class="mute" id="w"></p>
+    <div class="btns">
+      <button data-v="2">Ja, ich könnte es heute herausgeben</button>
+      <button class="ghost" data-v="1">Teilweise, oder ich müsste es erst neu aufbauen</button>
+      <button class="ghost" data-v="0">Nein</button>
+    </div>
+  </div>
+</div>
+<div id="end" class="hidden" tabindex="-1" aria-live="polite">
+  <h2>Tag 14: was Sie herausgeben könnten</h2>
+  <p class="band" id="verdict" style="font-weight:700;font-size:1.2rem"></p>
+  <div id="rows"></div>
+  <h2>Ihre ersten drei Korrekturen</h2>
+  <div id="fixes"></div>
+  <div class="btns"><button id="copy">Zusammenfassung kopieren</button><button class="ghost" id="again">Nochmal durchspielen</button></div>
+  <pre id="sum" class="hidden"></pre>
+  <p class="mute">Möchten Sie eine zweite Meinung zu einer Lücke? Schreiben Sie an <b>hello@sts-forensics.com</b>. Senden Sie nur eine bereinigte Lückenliste, niemals vertrauliche Einzelheiten zu einem echten Vorfall und nichts, was eine Sicherheitsschwäche oder Ihre Architektur offenlegen würde. Die Durchsicht ist kostenlos und unverbindlich. StS Forensics.</p>
+</div>
+<p class="mute" style="margin-top:28px">Die Übung beruht auf der Idee, dass eine Aufzeichnung in einem Streitfall nur nützt, wenn sie vollständig und unverändert ist und der Handlung zugeordnet werden kann, und wenn Sie alle drei Punkte belegen können. Die Produkthaftungsrichtlinie (EU) 2024/2853 ist ein Grund, warum danach häufiger gefragt wird: Sie gilt für Produkte, zu denen nach ihrer Definition auch Software gehört, die nach dem 8. Dezember 2026 in Verkehr gebracht oder in Betrieb genommen werden (das Amtsblatt nannte zunächst den 9. Dezember, und eine Berichtigung vom 7. Mai 2026 hat dies korrigiert; der 9. Dezember 2026 ist der Termin für die Umsetzung durch die Mitgliedstaaten). Es ist EU-Recht, nicht automatisch britisches Recht. Artikel 9 betrifft die gerichtlich angeordnete Offenlegung relevanter Beweismittel, begrenzt auf das Notwendige und Verhältnismäßige, und Artikel 10(2) vermutet die Fehlerhaftigkeit, wenn ein Beklagter solche Beweismittel nicht offenlegt, eine Vermutung, die der Beklagte widerlegen kann. Diese Artikel wurden anhand der konsolidierten Fassung auf EUR-Lex geprüft (Berichtigung vom 7. Mai 2026 berücksichtigt); die Erwägungsgründe wurden nicht gelesen. Dies ist eine Information, keine Rechtsberatung.</p>
+<p class="mute">Ein kostenloses Werkzeug von StS Forensics. Version 0.2.0-de (maschinelle Entwurfsübersetzung), 11. Dezember 2026. Übersetzung der englischen Fassung, die maßgeblich ist. Nutzungsbedingungen und Datenschutz: <a href="./#terms">auf der Hauptseite</a>.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var INJ=[
+{day:"Tag 0",from:"Ihre Geschäftsführung",ask:"Welche genaue Version des Modells, des Prompts und der Einstellungen lief, als das geschah?",why:"Ohne einen Versionsstempel bei jeder Handlung können Sie womöglich nur sagen, was heute läuft."},
+{day:"Tag 1",from:"Ihr Versicherer",ask:"Zeigen Sie das Protokoll dessen, was das System für diesen einen Kunden an diesem Datum tatsächlich getan hat, in der richtigen Reihenfolge.",why:"Ein Protokoll, das Kunden vermischt oder zusammengefasst ist, lässt sich schwer herausgeben."},
+{day:"Tag 2",from:"Ihre Anwältin oder Ihr Anwalt",ask:"Beweisen Sie, dass seit diesem Datum niemand dieses Protokoll bearbeitet hat.",why:"Eine Hashkette oder ein externer Zeitstempel kann zeigen, dass Einträge nach dem Schreiben nicht bearbeitet wurden. Eine gewöhnliche Datenbank allein kann das meist nicht. Keines von beiden zeigt, dass nichts fehlt."},
+{day:"Tag 3",from:"Ihre Anwältin oder Ihr Anwalt",ask:"Beweisen Sie, dass das Protokoll jede Handlung dieses Tages enthält und nichts weggelassen wurde.",why:"Vollständigkeit ist das Schwierige. Bearbeitung lässt sich erkennen; ein fehlender Eintrag meist nicht, es sei denn, es wird eine zweite Quelle geführt."},
+{day:"Tag 4",from:"Die Gegenseite",ask:"Geben Sie uns die Eingaben, die das System gesehen hat, und die Ausgaben, die es erzeugt hat, nicht Ihre Zusammenfassung davon.",why:"Rohe Eingaben und Ausgaben können personenbezogene Daten enthalten, Sie müssen also wissen, wo sie liegen und wer sie öffnen darf."},
+{day:"Tag 6",from:"Ihr technischer Leiter (CTO)",ask:"Wer oder was hat die Entscheidung genehmigt oder übersteuert, und wo ist das festgehalten?",why:"Ein Schritt der menschlichen Prüfung, der keine Aufzeichnung hinterlässt, lässt sich nicht als geschehen belegen."},
+{day:"Tag 8",from:"Ihr Lieferant",ask:"Was hat Ihr Modell- oder Werkzeuganbieter auf seiner Seite für dieselben Aufrufe protokolliert, und gibt er es heraus?",why:"Ihre Aufzeichnung und seine sollten übereinstimmen. Prüfen Sie, was Ihr Vertrag zum Erhalt seiner Aufzeichnung sagt."},
+{day:"Tag 10",from:"Ihre Aufsichtsbehörde oder Ihr Prüfer",ask:"Zeigen Sie Ihre Aufbewahrungsregel und belegen Sie, dass sie für diesen Zeitraum eingehalten wurde.",why:"Eine Aufbewahrungsrichtlinie, die nur auf dem Papier existiert und deren Löschungen nicht protokolliert werden, ist schwer zu verteidigen."},
+{day:"Tag 12",from:"Ein Sachverständiger der Gegenseite",ask:"Kann ein Außenstehender Ihr Protokoll mit seinem eigenen Werkzeug erneut prüfen, ohne dass Ihre Mitarbeitenden etwas ausführen?",why:"Wenn nur Ihr eigenes System es lesen und prüfen kann, wird die Gegenseite fragen, warum sie ihm trauen sollte."},
+{day:"Tag 14",from:"Das Gericht oder Ihr Vorstand",ask:"Übergeben Sie ein einziges Paket: Protokoll, Version, Genehmigungen, Nachweis der Unverändertheit und der beste Nachweis, den Sie dafür haben, dass nichts fehlt. Ist es bereit?",why:"Dies ist die Summe der obigen Tage. Was früher fehlt, fehlt auch hier."}
+];
+var FIX={0:"Versehen Sie jede Handlung im Moment des Geschehens mit Modellversion, Prompt-Version und Einstellungen.",
+1:"Führen Sie ein geordnetes Protokoll pro Fall oder Kunde, zum Zeitpunkt des Geschehens geschrieben, nicht später rekonstruiert.",
+2:"Sorgen Sie für Manipulationssicherheit: eine Hashkette oder einen externen Zeitstempel auf dem jeweils neuesten Hashwert der Kette.",
+3:"Führen Sie eine zweite, unabhängige Aufzeichnung derselben Handlungen (zum Beispiel die des Anbieters oder der Laufzeitumgebung des Agenten) und gleichen Sie beide nach Plan ab.",
+4:"Speichern Sie rohe Eingaben und Ausgaben mit Zugriffsregeln und wissen Sie, wer sie öffnen darf.",
+5:"Halten Sie jede Genehmigung und jede Übersteuerung als eigenen Eintrag fest, mit Angabe, wer oder was sie vorgenommen hat.",
+6:"Fragen Sie jeden Anbieter schriftlich, was er protokolliert und was Sie erhalten dürfen.",
+7:"Protokollieren Sie Löschungen und halten Sie zugleich Aufbewahrungsregeln ein, damit sich eine Lücke erklären lässt.",
+8:"Schreiben Sie auf, wie ein Außenstehender das Protokoll erneut prüft, und testen Sie es einmal mit jemandem außerhalb des Teams.",
+9:"Stellen Sie das Paket einmal als Übung zusammen, versehen Sie es dann mit einem Datum und bewahren Sie die Checkliste auf."};
+var i=0,sc=[],sysname="";
+var $=function(id){return document.getElementById(id)};
+function show(){var n=INJ[i];$("d").textContent=n.day;$("f").textContent="Von: "+n.from;$("a").textContent=n.ask;$("w").textContent="Warum danach gefragt wird: "+n.why;
+ $("count").textContent="Anforderung "+(i+1)+" von "+INJ.length;$("prog").style.width=(i/INJ.length*100)+"%";}
+$("go").onclick=function(){sysname=$("sys").value.trim();$("setup").classList.add("hidden");$("play").classList.remove("hidden");i=0;sc=[];show();};
+document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){sc.push(+b.getAttribute("data-v"));i++;if(i>=INJ.length)finish();else show();};});
+function finish(){
+ $("play").classList.add("hidden");$("end").classList.remove("hidden");$("end").focus();
+ var tot=sc.reduce(function(a,b){return a+b},0),yes=sc.filter(function(v){return v===2}).length;
+ $("verdict").textContent=yes+" von "+INJ.length+" heute herausgabebereit. "+(yes>=8?"Nach Ihrer eigenen Einschätzung wenige Lücken.":yes>=5?"Lückenhaft: Die Lücken lassen sich beheben.":"Angreifbar: Beginnen Sie mit den ersten drei Korrekturen.");
+ var rows=$("rows");rows.textContent="";
+ sc.forEach(function(v,k){var r=document.createElement("div");r.className="row";var b=document.createElement("b");b.textContent=INJ[k].day;var t=document.createElement("span");t.className=v===2?"ok":v===1?"part":"no";t.textContent=(v===2?"Bereit: ":v===1?"Teilweise: ":"Fehlt: ")+INJ[k].ask;r.appendChild(b);r.appendChild(t);rows.appendChild(r);});
+ var order=sc.map(function(v,k){return{v:v,k:k}}).filter(function(x){return x.v<2}).sort(function(a,b){return a.v-b.v||a.k-b.k}).slice(0,3);
+ var fx=$("fixes");fx.textContent="";
+ if(!order.length){fx.textContent="Nichts markiert. Spielen Sie es mit einem anderen System oder Datum noch einmal durch und testen Sie eine Antwort, indem Sie sie tatsächlich erstellen.";}
+ order.forEach(function(x){var p=document.createElement("div");p.className="card";p.textContent=INJ[x.k].day+": "+FIX[x.k];fx.appendChild(p);});
+ var lines=["14-Tage-Probelauf"+(sysname?" für "+sysname:""),yes+" von "+INJ.length+" heute bereit",""];
+ sc.forEach(function(v,k){lines.push(INJ[k].day+" | "+(v===2?"bereit":v===1?"teilweise":"fehlt")+" | "+INJ[k].ask);});
+ lines.push("","Selbst eingeschätzt. Keine Rechtsberatung.");$("sum").textContent=lines.join("\n");
+ $("prog").style.width="100%";
+}
+$("copy").onclick=function(){var pre=$("sum");pre.classList.remove("hidden");var t=pre.textContent;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$("copy").textContent="Kopiert"},function(){sel(pre)});}else sel(pre);};
+function sel(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);$("copy").textContent="Markiert, bitte kopieren";}
+$("again").onclick=function(){$("end").classList.add("hidden");$("sum").classList.add("hidden");$("copy").textContent="Zusammenfassung kopieren";$("setup").classList.remove("hidden");};
+})();
+</script>
+</body>
+</html>

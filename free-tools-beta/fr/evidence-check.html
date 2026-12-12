@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://stsforensics.github.io/w/free-tools-beta/fr/evidence-check.html">
+<meta property="og:title" content="Contrôle des enregistrements IA : pourriez-vous montrer que l’enregistrement de votre système d’IA est complet ?">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrôle des enregistrements IA : pourriez-vous montrer que l’enregistrement de votre système d’IA est complet ?</title>
+<meta name="description" content="Un auto-contrôle gratuit de 3 minutes. Douze questions pour savoir si l’enregistrement de ce qu’a fait votre système d’IA tiendrait face à une contestation. Fonctionne dans votre navigateur. Rien n’est envoyé nulle part.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 14px 56px}
+h1{font-size:1.5rem;margin:.3em 0}
+h2{font-size:1.1rem;margin:1.2em 0 .4em}
+.mute{color:var(--mute);font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.q .area{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.q p{margin:.3em 0 .6em;font-weight:600}
+.ans{display:flex;gap:6px;flex-wrap:wrap}
+.ans label{border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;background:var(--bg)}
+.ans input{position:absolute;opacity:0}
+.ans input:checked+span{font-weight:700}
+.ans label:has(input:checked){border-color:var(--accent);background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.ans label:has(input:checked){color:#0c1512}}
+.ans label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+button.btn,a.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block;margin:6px 6px 0 0}
+button.btn.ghost,a.btn.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button.btn,a.btn{color:#0c1512}button.btn.ghost,a.btn.ghost{color:var(--accent)}}
+button:disabled{opacity:.5;cursor:not-allowed}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.area-row{margin:10px 0}
+.area-row b{display:flex;justify-content:space-between;font-weight:600}
+.gap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:10px 12px;margin:8px 0}
+.gap small{display:block;color:var(--mute)}
+.hidden{display:none}
+.band{font-size:1.25rem;font-weight:700;margin:.2em 0}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem}
+footer{margin-top:28px;color:var(--mute);font-size:.85rem}
+@media print{button,a.btn,#form,.noprint{display:none!important}body{background:#fff;color:#000}}
+.langbar{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);margin:0 0 14px}.langbar a{color:var(--accent)}
+.terms li{margin:.4em 0}.terms{padding-left:1.2em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">Cet outil a besoin de JavaScript pour afficher ses questions. Dans tous les cas, rien n’est envoyé nulle part.</p></noscript>
+<main>
+<div class="langbar" role="note">Disponible aussi en : <a href="../evidence-check.html" hreflang="en" lang="en">English</a> · <a href="../de/evidence-check.html" hreflang="de" lang="de">Deutsch</a> · <a href="../es/evidence-check.html" hreflang="es" lang="es">Español</a> · <a href="../ja/evidence-check.html" hreflang="ja" lang="ja">日本語</a> · <a href="../zh-hk/evidence-check.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="../zh-tw/evidence-check.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="../zh-cn/evidence-check.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>. Traductions automatiques, pas encore vérifiées par des locuteurs natifs ; en cas de divergence, la version anglaise prévaut.</div>
+<h1>Contrôle des enregistrements IA</h1>
+<p class="mute">Douze questions, environ trois minutes. La question posée : si quelqu’un contestait ce qu’a fait votre système d’IA, pourriez-vous montrer que l’enregistrement est complet et n’a pas été modifié ? Les réponses restent dans cette page. Rien n’est envoyé ni stocké.</p>
+
+<form id="form" autocomplete="off"></form>
+<button class="btn" id="go" type="button" disabled>Afficher mon résultat</button>
+<span class="mute" id="left"></span>
+
+<section id="result" class="hidden" aria-live="polite">
+  <h2>Votre résultat</h2>
+  <div class="band" id="band"></div>
+  <p class="mute" id="bandnote"></p>
+  <div id="areas"></div>
+  <h2>Vos trois plus grandes lacunes, avec une première étape gratuite pour chacune</h2>
+  <div id="gaps"></div>
+  <h2>Copier ou imprimer</h2>
+  <pre id="summary"></pre>
+  <button class="btn ghost" id="copy" type="button">Copier le résumé</button>
+  <button class="btn ghost" id="print" type="button">Imprimer</button>
+
+  <h2>Et ensuite</h2>
+  <p>Ce contrôle est une auto-évaluation. Il ne peut pas voir vos systèmes. Si vous souhaitez un second regard sur un système, un court diagnostic écrit est en préparation et n’est pas encore en vente. Dites-nous que cela vous intéresse et nous vous écrirons à son ouverture.</p>
+  <a class="btn" id="mail" href="#">Manifester son intérêt par e-mail</a>
+  <span class="mute" id="mailtxt"></span>
+  <a class="btn ghost" href="missing-log.html">Jouer à l’énigme du jour</a>
+</section>
+
+<footer>
+  <p><b>Ce que ce n’est pas.</b> Ce n’est ni un avis juridique, ni un test de conformité, ni un audit. Un score élevé ne signifie pas que vous respectez une loi ou une norme, et un score faible ne signifie pas que vous en enfreignez une. Il porte sur les enregistrements, pas sur la sécurité de votre produit.</p>
+  <p><b>Pourquoi ces questions.</b> La directive de l’UE sur la responsabilité du fait des produits (2024/2853) s’applique aux produits, qu’elle définit comme incluant les logiciels, mis sur le marché ou mis en service après le 8 décembre 2026. Le Journal officiel avait d’abord indiqué le 9 décembre et un rectificatif du 7 mai 2026 l’a corrigé ; le 9 décembre 2026 est la date à laquelle les États membres doivent la transposer. Il s’agit du droit de l’UE, pas automatiquement du droit britannique. L’article 9 impose aux États membres de permettre à un demandeur qui présente une demande plausible de saisir une juridiction nationale pour qu’elle ordonne au défendeur de divulguer les éléments de preuve pertinents dont il dispose, dans la limite de ce qui est nécessaire et proportionné, avec protection des secrets d’affaires. En vertu de l’article 10(2), la défectuosité du produit est présumée lorsque le défendeur ne divulgue pas ces éléments de preuve, et le défendeur a le droit de renverser cette présomption (article 10(5)). L’article 2(2) exclut les logiciels libres et open source développés ou fournis en dehors d’une activité commerciale. Les articles 2, 9, 10 et 22 ont été vérifiés sur le texte consolidé d’EUR-Lex (version du 18 novembre 2024, rectificatif du 7 mai 2026 appliqué). Les considérants n’ont pas été lus, donc la façon dont la directive traite spécifiquement les systèmes d’IA n’est pas couverte ici. Ceci est une information, pas un avis juridique.</p>
+  <p>Un jeu gratuit de StS Forensics. Version 0.2.0-fr (traduction automatique provisoire), 11 décembre 2026. Traduction de la version anglaise, qui prévaut. Conditions et confidentialité : <a href="./#terms">sur la page principale</a>. Vos retours sont les bienvenus.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var CONTACT_EMAIL="hello@sts-forensics.com";;
+
+var Q=[
+ {a:"Collecte",t:"Chaque action que votre système d’IA effectue pour le compte de quelqu’un, et pas seulement ses réponses, produit-elle automatiquement un enregistrement ?",
+  step:"Dressez la liste des actions que le système peut effectuer (envoyer, modifier, approuver, payer, supprimer). Pour chacune, trouvez où l’enregistrement est écrit. Toute action sans enregistrement est votre première correction."},
+ {a:"Collecte",t:"Chaque enregistrement indique-t-il quel modèle et quelle version, quelles instructions ou quelle politique, et quel outil ou quelles données étaient utilisés à ce moment-là ?",
+  step:"Prenez un enregistrement réel et vérifiez si un inconnu pourrait dire quelle version du modèle et quelles instructions étaient actives à ce moment-là. Ajoutez les champs manquants à partir de maintenant."},
+ {a:"Complétude",t:"Pouvez-vous montrer qu’aucune action ne manque, par exemple en comparant votre journal avec un enregistrement indépendant tel qu’une facture du fournisseur, une piste d’audit de la plateforme ou une transcription ?",
+  step:"Choisissez une session passée. Comptez les actions dans votre journal et dans un enregistrement indépendant. Notez toute différence. Cette seule comparaison résume toute l’idée."},
+ {a:"Complétude",t:"Si le composant de journalisation tombe en panne ou est désactivé, vous en rendez-vous compte, et la lacune elle-même est-elle consignée ?",
+  step:"Désactivez la journalisation dans un environnement de test pendant une minute et voyez qui ou quoi s’en aperçoit. Si rien ne réagit, ajoutez un enregistrement de pulsation qui doit apparaître à intervalles fixes."},
+ {a:"Intégrité",t:"Les enregistrements sont-ils protégés de sorte que la modification ou la suppression de l’un d’eux serait remarquée, par exemple par un stockage en ajout seul, une chaîne de hachage ou des horodatages signés ?",
+  step:"Demandez qui peut modifier ou supprimer un enregistrement aujourd’hui et si cela se verrait. Si ce n’est pas le cas, activez un stockage à écriture unique ou versionné pour l’emplacement du journal."},
+ {a:"Intégrité",t:"L’accès en écriture aux journaux est-il séparé des personnes qui exploitent l’agent ?",
+  step:"Listez qui peut modifier les journaux et qui fait fonctionner l’agent. Là où les listes se recoupent, confiez l’accès en écriture aux journaux à quelqu’un ou à quelque chose d’autre."},
+ {a:"Indépendance",t:"Un tiers pourrait-il vérifier vos enregistrements sans s’en remettre à votre parole ni à votre propre logiciel ?",
+  step:"Écrivez les étapes de vérification sur une page, afin qu’un tiers compétent puisse les refaire avec des outils ouverts. Si vous ne le pouvez pas, c’est là la lacune."},
+ {a:"Indépendance",t:"Une copie de l’enregistrement, ou de sa dernière empreinte, est-elle conservée quelque part en dehors de vos propres systèmes ?",
+  step:"Une fois par jour, envoyez la dernière empreinte du journal (un hash) à un endroit que vous ne pouvez pas modifier, comme la boîte e-mail d’un tiers ou un service d’horodatage."},
+ {a:"Conservation",t:"Existe-t-il une durée de conservation écrite pour ces enregistrements, choisie en tenant compte du délai pendant lequel une réclamation pourrait être introduite ?",
+  step:"Notez pendant combien de temps une réclamation portant sur l’une de vos actions d’IA pourrait survenir, puis fixez la durée de conservation en conséquence. Interrogez vos propres conseillers sur le délai qui s’applique à vous."},
+ {a:"Conservation",t:"Pourriez-vous fournir les enregistrements d’un incident précis en quelques jours, sous une forme lisible par un non-ingénieur ?",
+  step:"Choisissez un incident passé et mesurez le temps nécessaire pour en produire un compte rendu lisible. La réponse vous indique ce qu’il faut simplifier."},
+ {a:"Divulgation",t:"Savez-vous quels enregistrements un tribunal, un régulateur ou un assureur pourrait demander, et qui, dans votre organisation, traiterait la demande ?",
+  step:"Désignez une personne. Notez les cinq types d’enregistrements qu’elle sortirait en premier. Mettez les deux informations dans un endroit partagé."},
+ {a:"Divulgation",t:"Avez-vous fait un exercice à blanc d’une demande de divulgation d’éléments de preuve sur un incident passé ?",
+  step:"Traitez un ancien incident comme une demande de la partie adverse : rassemblez, vérifiez le caractère complet, remettez. Notez chaque endroit où vous avez été bloqué."}
+];
+var OPT=[["Oui",2],["En partie",1],["Non",0],["Je ne sais pas",0]];
+var AREAS=["Collecte","Complétude","Intégrité","Indépendance","Conservation","Divulgation"];
+var form=document.getElementById("form"),go=document.getElementById("go"),left=document.getElementById("left");
+
+Q.forEach(function(q,i){
+  var d=document.createElement("fieldset");d.className="q";d.style.margin="10px 0";
+  var lg=document.createElement("legend");lg.className="area";lg.style.padding="0";lg.textContent=(i+1)+" sur 12, "+q.a;d.appendChild(lg);
+  var p=document.createElement("p");p.id="q"+i;p.textContent=q.t;d.appendChild(p);
+  var row=document.createElement("div");row.className="ans";row.setAttribute("role","radiogroup");row.setAttribute("aria-labelledby","q"+i);
+  OPT.forEach(function(o){
+    var l=document.createElement("label");var r=document.createElement("input");r.type="radio";r.name="q"+i;r.value=o[1];r.dataset.label=o[0];
+    var s=document.createElement("span");s.textContent=o[0];l.appendChild(r);l.appendChild(s);row.appendChild(l);
+    r.addEventListener("change",update);
+  });
+  d.appendChild(row);form.appendChild(d);
+});
+function answered(){var n=0;for(var i=0;i<Q.length;i++){if(form.querySelector('input[name="q'+i+'"]:checked'))n++;}return n;}
+function update(){var n=answered();go.disabled=n<Q.length;left.textContent=n<Q.length?(Q.length-n)+" restantes":"";}
+
+function compute(){
+  var res=[],byArea={};
+  AREAS.forEach(function(a){byArea[a]={sum:0,max:0};});
+  Q.forEach(function(q,i){
+    var c=form.querySelector('input[name="q'+i+'"]:checked');var v=parseInt(c.value,10);
+    res.push({q:q,v:v,label:c.dataset.label});
+    byArea[q.a].sum+=v;byArea[q.a].max+=2;
+  });
+  var total=res.reduce(function(s,r){return s+r.v;},0);
+  return {res:res,byArea:byArea,pct:Math.round(total/(Q.length*2)*100)};
+}
+function band(p){
+  if(p<35)return ["Faible","Une grande partie de l’enregistrement serait difficile à défendre en cas de contestation. Choisissez une lacune ci-dessous et comblez-la cette semaine."];
+  if(p<70)return ["Inégal","Vous avez une base. Les lacunes ci-dessous sont les endroits où une contestation vous atteindrait."];
+  return ["Solide sur le papier","Vos réponses décrivent une position solide. C’est une auto-évaluation, alors testez une affirmation de votre propre liste avec un incident réel."];
+}
+function show(){
+  var r=compute(),b=band(r.pct);
+  document.getElementById("band").textContent=b[0]+" ("+r.pct+" sur 100, auto-évaluation)";
+  document.getElementById("bandnote").textContent=b[1];
+  var areas=document.getElementById("areas");areas.textContent="";
+  AREAS.forEach(function(a){
+    var s=r.byArea[a],pc=Math.round(s.sum/s.max*100);
+    var w=document.createElement("div");w.className="area-row";
+    var h=document.createElement("b");var n=document.createElement("span");n.textContent=a;var v=document.createElement("span");v.textContent=pc+"%";h.appendChild(n);h.appendChild(v);
+    var bar=document.createElement("div");bar.className="bar";var i=document.createElement("i");i.style.width=pc+"%";bar.appendChild(i);
+    w.appendChild(h);w.appendChild(bar);areas.appendChild(w);
+  });
+  var order=r.res.map(function(x,i){return {i:i,v:x.v,l:x.label,q:x.q};}).filter(function(x){return x.v<2;});
+  order.sort(function(a,b){return (a.v-b.v)||(a.i-b.i);});
+  // "Not sure" counts as a gap even though it scores like No; show it first among ties
+  order.sort(function(a,b){return (a.v-b.v)||((b.l==="Je ne sais pas")-(a.l==="Je ne sais pas"))||(a.i-b.i);});
+  var top=order.slice(0,3),gaps=document.getElementById("gaps");gaps.textContent="";
+  if(!top.length){var none=document.createElement("p");none.textContent="Vous avez répondu Oui à tout. Mettez-le à l’épreuve : choisissez un incident passé et essayez de prouver que l’enregistrement est complet.";gaps.appendChild(none);}
+  top.forEach(function(x){
+    var g=document.createElement("div");g.className="gap";
+    var t=document.createElement("b");t.textContent=x.q.a+" : "+x.l;g.appendChild(t);
+    var q=document.createElement("div");q.textContent=x.q.t;g.appendChild(q);
+    var s=document.createElement("small");s.textContent="Première étape gratuite : "+x.q.step;g.appendChild(s);
+    gaps.appendChild(g);
+  });
+  var lines=["Contrôle des enregistrements IA, auto-évaluation, "+new Date().toISOString().slice(0,10),"Résultat : "+b[0]+" ("+r.pct+" sur 100)",""];
+  AREAS.forEach(function(a){var s=r.byArea[a];lines.push(a+" : "+Math.round(s.sum/s.max*100)+"%");});
+  lines.push("");lines.push("Plus grandes lacunes :");
+  top.forEach(function(x){lines.push("- "+x.q.a+" ("+x.l+") : "+x.q.step);});
+  lines.push("");lines.push("Auto-évaluation. Pas un avis juridique, pas un audit. De la part de StS Forensics.");
+  var text=lines.join("\n");document.getElementById("summary").textContent=text;
+  document.getElementById("mailtxt").textContent="ou écrivez à "+CONTACT_EMAIL;
+  document.getElementById("mail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("Diagnostic Contrôle des enregistrements IA, manifestation d’intérêt");
+  var sec=document.getElementById("result");sec.className="";sec.setAttribute("tabindex","-1");sec.scrollIntoView({behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});sec.focus({preventScroll:true});
+  document.getElementById("copy").onclick=function(){var b2=this;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){b2.textContent="Copié";});}else{window.prompt("Copiez ceci :",text);}};
+  document.getElementById("print").onclick=function(){window.print();};
+}
+go.addEventListener("click",show);
+update();
+})();
+</script>
+</body>
+</html>

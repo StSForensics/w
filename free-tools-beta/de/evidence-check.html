@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://stsforensics.github.io/w/free-tools-beta/de/evidence-check.html">
+<meta property="og:title" content="KI-Aufzeichnungs-Check: könnten Sie belegen, dass die Aufzeichnung Ihres KI-Systems vollständig ist?">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KI-Aufzeichnungs-Check: könnten Sie belegen, dass die Aufzeichnung Ihres KI-Systems vollständig ist?</title>
+<meta name="description" content="Ein kostenloser Drei-Minuten-Selbsttest. Zwölf Fragen dazu, ob die Aufzeichnung dessen, was Ihr KI-System getan hat, einer Anfechtung standhalten würde. Läuft in Ihrem Browser. Es wird nichts irgendwohin gesendet.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 14px 56px}
+h1{font-size:1.5rem;margin:.3em 0}
+h2{font-size:1.1rem;margin:1.2em 0 .4em}
+.mute{color:var(--mute);font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.q .area{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.q p{margin:.3em 0 .6em;font-weight:600}
+.ans{display:flex;gap:6px;flex-wrap:wrap}
+.ans label{border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;background:var(--bg)}
+.ans input{position:absolute;opacity:0}
+.ans input:checked+span{font-weight:700}
+.ans label:has(input:checked){border-color:var(--accent);background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.ans label:has(input:checked){color:#0c1512}}
+.ans label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+button.btn,a.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block;margin:6px 6px 0 0}
+button.btn.ghost,a.btn.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button.btn,a.btn{color:#0c1512}button.btn.ghost,a.btn.ghost{color:var(--accent)}}
+button:disabled{opacity:.5;cursor:not-allowed}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.area-row{margin:10px 0}
+.area-row b{display:flex;justify-content:space-between;font-weight:600}
+.gap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:10px 12px;margin:8px 0}
+.gap small{display:block;color:var(--mute)}
+.hidden{display:none}
+.band{font-size:1.25rem;font-weight:700;margin:.2em 0}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem}
+footer{margin-top:28px;color:var(--mute);font-size:.85rem}
+@media print{button,a.btn,#form,.noprint{display:none!important}body{background:#fff;color:#000}}
+.langbar{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);margin:0 0 14px}.langbar a{color:var(--accent)}
+.terms li{margin:.4em 0}.terms{padding-left:1.2em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">Dieses Werkzeug benötigt JavaScript, um seine Fragen anzuzeigen. Es wird in keinem Fall etwas irgendwohin gesendet.</p></noscript>
+<main>
+<div class="langbar" role="note">Auch verfügbar in: <a href="../evidence-check.html" hreflang="en" lang="en">English</a> · <a href="../fr/evidence-check.html" hreflang="fr" lang="fr">Français</a> · <a href="../es/evidence-check.html" hreflang="es" lang="es">Español</a> · <a href="../ja/evidence-check.html" hreflang="ja" lang="ja">日本語</a> · <a href="../zh-hk/evidence-check.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="../zh-tw/evidence-check.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="../zh-cn/evidence-check.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>. Dies sind maschinelle Übersetzungen, die noch nicht von Muttersprachlern geprüft wurden; im Zweifel gilt die englische Fassung.</div>
+<h1>KI-Aufzeichnungs-Check</h1>
+<p class="mute">Zwölf Fragen, etwa drei Minuten. Die Leitfrage: Wenn jemand anficht, was Ihr KI-System getan hat, könnten Sie belegen, dass die Aufzeichnung vollständig ist und nicht verändert wurde? Die Antworten bleiben auf dieser Seite. Es wird nichts gesendet oder gespeichert.</p>
+
+<form id="form" autocomplete="off"></form>
+<button class="btn" id="go" type="button" disabled>Mein Ergebnis anzeigen</button>
+<span class="mute" id="left"></span>
+
+<section id="result" class="hidden" aria-live="polite">
+  <h2>Ihr Ergebnis</h2>
+  <div class="band" id="band"></div>
+  <p class="mute" id="bandnote"></p>
+  <div id="areas"></div>
+  <h2>Ihre drei größten Lücken, jeweils mit einem kostenlosen ersten Schritt</h2>
+  <div id="gaps"></div>
+  <h2>Kopieren oder drucken</h2>
+  <pre id="summary"></pre>
+  <button class="btn ghost" id="copy" type="button">Zusammenfassung kopieren</button>
+  <button class="btn ghost" id="print" type="button">Drucken</button>
+
+  <h2>Wie geht es weiter</h2>
+  <p>Dieser Check beruht auf Selbsteinschätzung. Er kann Ihre Systeme nicht einsehen. Wenn Sie eine zweite Meinung zu einem System möchten: Eine kurze schriftliche Diagnose ist in Vorbereitung und noch nicht im Verkauf. Sagen Sie uns, dass Sie interessiert sind, und wir schreiben Ihnen, sobald sie verfügbar ist.</p>
+  <a class="btn" id="mail" href="#">Interesse per E-Mail anmelden</a>
+  <span class="mute" id="mailtxt"></span>
+  <a class="btn ghost" href="missing-log.html">Das heutige Rätsel spielen</a>
+</section>
+
+<footer>
+  <p><b>Was dies nicht ist.</b> Es ist keine Rechtsberatung, kein Compliance-Test und keine Prüfung. Ein hoher Wert bedeutet nicht, dass Sie ein Gesetz oder einen Standard erfüllen, und ein niedriger Wert bedeutet nicht, dass Sie gegen eines verstoßen. Der Check fragt nach Aufzeichnungen, nicht nach der Sicherheit Ihres Produkts.</p>
+  <p><b>Warum diese Fragen.</b> Die EU-Produkthaftungsrichtlinie (2024/2853) gilt für Produkte, zu denen nach ihrer Definition auch Software gehört, die nach dem 8. Dezember 2026 in Verkehr gebracht oder in Betrieb genommen werden. Das Amtsblatt nannte zunächst den 9. Dezember, und eine Berichtigung vom 7. Mai 2026 hat dies korrigiert; der 9. Dezember 2026 ist der Termin, bis zu dem die Mitgliedstaaten sie umsetzen müssen. Es ist EU-Recht, nicht automatisch britisches Recht. Artikel 9 verpflichtet die Mitgliedstaaten, einem Kläger, der einen plausiblen Anspruch darlegt, zu ermöglichen, ein nationales Gericht zu ersuchen, dem Beklagten die Offenlegung relevanter Beweismittel aufzugeben, die er in seinem Besitz hat, begrenzt auf das Notwendige und Verhältnismäßige und unter Schutz von Geschäftsgeheimnissen. Nach Artikel 10(2) wird die Fehlerhaftigkeit vermutet, wenn der Beklagte solche Beweismittel nicht offenlegt, und der Beklagte kann diese Vermutung widerlegen (Artikel 10(5)). Artikel 2(2) nimmt freie und quelloffene Software aus, die außerhalb einer Geschäftstätigkeit entwickelt oder bereitgestellt wird. Die Artikel 2, 9, 10 und 22 wurden anhand der konsolidierten Fassung auf EUR-Lex geprüft (Fassung vom 18. November 2024, Berichtigung vom 7. Mai 2026 berücksichtigt). Die Erwägungsgründe wurden nicht gelesen, sodass hier nicht abgedeckt ist, wie die Richtlinie KI-Systeme im Besonderen behandelt. Dies ist eine Information, keine Rechtsberatung.</p>
+  <p>Ein kostenloses Spiel von StS Forensics. Version 0.2.0-de (maschinelle Entwurfsübersetzung), 11. Dezember 2026. Übersetzung der englischen Fassung, die maßgeblich ist. Nutzungsbedingungen und Datenschutz: <a href="./#terms">auf der Hauptseite</a>. Rückmeldungen sind willkommen.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var CONTACT_EMAIL="hello@sts-forensics.com";;
+
+var Q=[
+ {a:"Erfassung",t:"Erzeugt jede Handlung, die Ihr KI-System im Auftrag von jemandem ausführt, nicht nur seine Antworten, automatisch eine Aufzeichnung?",
+  step:"Listen Sie die Handlungen auf, die das System ausführen kann (senden, ändern, genehmigen, bezahlen, löschen). Finden Sie für jede heraus, wo die Aufzeichnung geschrieben wird. Jede Handlung ohne Aufzeichnung ist Ihre erste Korrektur."},
+ {a:"Erfassung",t:"Hält jede Aufzeichnung fest, welches Modell in welcher Version, welche Anweisungen oder Richtlinien und welches Werkzeug oder welche Daten zu diesem Zeitpunkt im Einsatz waren?",
+  step:"Nehmen Sie eine echte Aufzeichnung und prüfen Sie, ob ein Fremder erkennen könnte, welche Modellversion und welche Anweisungen damals aktiv waren. Ergänzen Sie die fehlenden Felder für die Zukunft."},
+ {a:"Vollständigkeit",t:"Können Sie belegen, dass keine Handlung fehlt, zum Beispiel durch den Vergleich Ihres Protokolls mit einer unabhängigen Aufzeichnung wie einer Anbieterrechnung, einem Audit-Protokoll der Plattform oder einem Transkript?",
+  step:"Wählen Sie eine vergangene Sitzung. Zählen Sie die Handlungen in Ihrem Protokoll und in einer unabhängigen Aufzeichnung. Notieren Sie jeden Unterschied. Dieser eine Vergleich ist der ganze Gedanke."},
+ {a:"Vollständigkeit",t:"Merken Sie es, wenn die Protokollierungskomponente ausfällt oder abgeschaltet wird, und wird die Lücke selbst aufgezeichnet?",
+  step:"Schalten Sie die Protokollierung in einer Testumgebung für eine Minute ab und sehen Sie, wer oder was es bemerkt. Wenn nichts es bemerkt, fügen Sie einen Herzschlag-Eintrag hinzu, der in festen Abständen erscheinen muss."},
+ {a:"Integrität",t:"Sind die Aufzeichnungen so geschützt, dass das Bearbeiten oder Löschen einer Aufzeichnung auffallen würde, zum Beispiel durch Speicherung nur zum Anhängen, eine Hashkette oder signierte Zeitstempel?",
+  step:"Fragen Sie, wer heute eine Aufzeichnung bearbeiten oder löschen kann und ob es sichtbar würde. Wenn nicht, aktivieren Sie einmal beschreibbaren oder versionierten Speicher für den Ablageort des Protokolls."},
+ {a:"Integrität",t:"Ist der Schreibzugriff auf die Protokolle von den Personen getrennt, die den Agenten betreiben?",
+  step:"Listen Sie auf, wer die Protokolle ändern kann und wer den Agenten betreibt. Wo sich die Listen überschneiden, übertragen Sie den Schreibzugriff auf die Protokolle an jemand anderen oder etwas anderes."},
+ {a:"Unabhängigkeit",t:"Könnte eine außenstehende Partei Ihre Aufzeichnungen prüfen, ohne sich auf Ihr Wort oder Ihre eigene Software zu verlassen?",
+  step:"Schreiben Sie die Prüfschritte auf einer Seite auf, sodass eine kompetente außenstehende Person sie mit offenen Werkzeugen wiederholen könnte. Wenn Sie das nicht können, ist das die Lücke."},
+ {a:"Unabhängigkeit",t:"Wird eine Kopie der Aufzeichnung oder ihres neuesten Fingerabdrucks außerhalb Ihrer eigenen Systeme aufbewahrt?",
+  step:"Senden Sie einmal täglich den neuesten Fingerabdruck des Protokolls (einen Hashwert) an einen Ort, den Sie nicht bearbeiten können, etwa das Postfach eines Dritten oder einen Zeitstempeldienst."},
+ {a:"Aufbewahrung",t:"Gibt es für diese Aufzeichnungen eine schriftlich festgelegte Aufbewahrungsfrist, die im Hinblick darauf gewählt wurde, wie lange ein Anspruch geltend gemacht werden könnte?",
+  step:"Schreiben Sie auf, wie lange nach einer Ihrer KI-Handlungen noch ein Anspruch entstehen könnte, und legen Sie die Aufbewahrungsfrist entsprechend fest. Fragen Sie Ihre eigenen Berater nach der Frist, die für Sie gilt."},
+ {a:"Aufbewahrung",t:"Könnten Sie die Aufzeichnungen zu einem bestimmten Vorfall innerhalb weniger Tage in einer Form vorlegen, die auch Nicht-Techniker lesen können?",
+  step:"Wählen Sie einen vergangenen Vorfall und messen Sie, wie lange es dauert, eine lesbare Darstellung davon zu erstellen. Die Antwort zeigt Ihnen, was Sie vereinfachen sollten."},
+ {a:"Offenlegung",t:"Wissen Sie, welche Aufzeichnungen ein Gericht, eine Aufsichtsbehörde oder ein Versicherer anfordern könnte, und wer in Ihrer Organisation die Anfrage bearbeiten würde?",
+  step:"Benennen Sie eine Person. Schreiben Sie die fünf Aufzeichnungsarten auf, die sie zuerst heranziehen würde. Legen Sie beides an einem gemeinsamen Ort ab."},
+ {a:"Offenlegung",t:"Haben Sie eine Anforderung zur Offenlegung an einem vergangenen Vorfall einmal probeweise durchgespielt?",
+  step:"Behandeln Sie einen alten Vorfall wie eine Anforderung der Gegenseite: zusammentragen, auf Vollständigkeit prüfen, herausgeben. Notieren Sie jede Stelle, an der Sie hängen geblieben sind."}
+];
+var OPT=[["Ja",2],["Teilweise",1],["Nein",0],["Nicht sicher",0]];
+var AREAS=["Erfassung","Vollständigkeit","Integrität","Unabhängigkeit","Aufbewahrung","Offenlegung"];
+var form=document.getElementById("form"),go=document.getElementById("go"),left=document.getElementById("left");
+
+Q.forEach(function(q,i){
+  var d=document.createElement("fieldset");d.className="q";d.style.margin="10px 0";
+  var lg=document.createElement("legend");lg.className="area";lg.style.padding="0";lg.textContent=(i+1)+" von 12, "+q.a;d.appendChild(lg);
+  var p=document.createElement("p");p.id="q"+i;p.textContent=q.t;d.appendChild(p);
+  var row=document.createElement("div");row.className="ans";row.setAttribute("role","radiogroup");row.setAttribute("aria-labelledby","q"+i);
+  OPT.forEach(function(o){
+    var l=document.createElement("label");var r=document.createElement("input");r.type="radio";r.name="q"+i;r.value=o[1];r.dataset.label=o[0];
+    var s=document.createElement("span");s.textContent=o[0];l.appendChild(r);l.appendChild(s);row.appendChild(l);
+    r.addEventListener("change",update);
+  });
+  d.appendChild(row);form.appendChild(d);
+});
+function answered(){var n=0;for(var i=0;i<Q.length;i++){if(form.querySelector('input[name="q'+i+'"]:checked'))n++;}return n;}
+function update(){var n=answered();go.disabled=n<Q.length;left.textContent=n<Q.length?"noch "+(Q.length-n):"";}
+
+function compute(){
+  var res=[],byArea={};
+  AREAS.forEach(function(a){byArea[a]={sum:0,max:0};});
+  Q.forEach(function(q,i){
+    var c=form.querySelector('input[name="q'+i+'"]:checked');var v=parseInt(c.value,10);
+    res.push({q:q,v:v,label:c.dataset.label});
+    byArea[q.a].sum+=v;byArea[q.a].max+=2;
+  });
+  var total=res.reduce(function(s,r){return s+r.v;},0);
+  return {res:res,byArea:byArea,pct:Math.round(total/(Q.length*2)*100)};
+}
+function band(p){
+  if(p<35)return ["Dünn","Der Großteil der Aufzeichnung wäre bei einer Anfechtung schwer zu verteidigen. Wählen Sie eine der Lücken unten und schließen Sie sie diese Woche."];
+  if(p<70)return ["Lückenhaft","Sie haben eine Grundlage. An den Lücken unten würde eine Anfechtung Sie treffen."];
+  return ["Auf dem Papier solide","Ihre Antworten beschreiben eine starke Position. Es ist eine Selbsteinschätzung, prüfen Sie daher eine Behauptung aus Ihrer eigenen Liste an einem echten Vorfall."];
+}
+function show(){
+  var r=compute(),b=band(r.pct);
+  document.getElementById("band").textContent=b[0]+" ("+r.pct+" von 100, selbst eingeschätzt)";
+  document.getElementById("bandnote").textContent=b[1];
+  var areas=document.getElementById("areas");areas.textContent="";
+  AREAS.forEach(function(a){
+    var s=r.byArea[a],pc=Math.round(s.sum/s.max*100);
+    var w=document.createElement("div");w.className="area-row";
+    var h=document.createElement("b");var n=document.createElement("span");n.textContent=a;var v=document.createElement("span");v.textContent=pc+"%";h.appendChild(n);h.appendChild(v);
+    var bar=document.createElement("div");bar.className="bar";var i=document.createElement("i");i.style.width=pc+"%";bar.appendChild(i);
+    w.appendChild(h);w.appendChild(bar);areas.appendChild(w);
+  });
+  var order=r.res.map(function(x,i){return {i:i,v:x.v,l:x.label,q:x.q};}).filter(function(x){return x.v<2;});
+  order.sort(function(a,b){return (a.v-b.v)||(a.i-b.i);});
+  // "Nicht sicher" counts as a gap even though it scores like No; show it first among ties
+  order.sort(function(a,b){return (a.v-b.v)||((b.l==="Nicht sicher")-(a.l==="Nicht sicher"))||(a.i-b.i);});
+  var top=order.slice(0,3),gaps=document.getElementById("gaps");gaps.textContent="";
+  if(!top.length){var none=document.createElement("p");none.textContent="Sie haben überall mit Ja geantwortet. Testen Sie es: Wählen Sie einen vergangenen Vorfall und versuchen Sie zu belegen, dass die Aufzeichnung vollständig ist.";gaps.appendChild(none);}
+  top.forEach(function(x){
+    var g=document.createElement("div");g.className="gap";
+    var t=document.createElement("b");t.textContent=x.q.a+": "+x.l;g.appendChild(t);
+    var q=document.createElement("div");q.textContent=x.q.t;g.appendChild(q);
+    var s=document.createElement("small");s.textContent="Kostenloser erster Schritt: "+x.q.step;g.appendChild(s);
+    gaps.appendChild(g);
+  });
+  var lines=["KI-Aufzeichnungs-Check, selbst eingeschätzt, "+new Date().toISOString().slice(0,10),"Ergebnis: "+b[0]+" ("+r.pct+" von 100)",""];
+  AREAS.forEach(function(a){var s=r.byArea[a];lines.push(a+": "+Math.round(s.sum/s.max*100)+"%");});
+  lines.push("");lines.push("Größte Lücken:");
+  top.forEach(function(x){lines.push("- "+x.q.a+" ("+x.l+"): "+x.q.step);});
+  lines.push("");lines.push("Selbst eingeschätzt. Keine Rechtsberatung, keine Prüfung. Von StS Forensics.");
+  var text=lines.join("\n");document.getElementById("summary").textContent=text;
+  document.getElementById("mailtxt").textContent="oder schreiben Sie an "+CONTACT_EMAIL;
+  document.getElementById("mail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("KI-Aufzeichnungs-Check Diagnose, Interesse anmelden");
+  var sec=document.getElementById("result");sec.className="";sec.setAttribute("tabindex","-1");sec.scrollIntoView({behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});sec.focus({preventScroll:true});
+  document.getElementById("copy").onclick=function(){var b2=this;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){b2.textContent="Kopiert";});}else{window.prompt("Bitte kopieren:",text);}};
+  document.getElementById("print").onclick=function(){window.print();};
+}
+go.addEventListener("click",show);
+update();
+})();
+</script>
+</body>
+</html>

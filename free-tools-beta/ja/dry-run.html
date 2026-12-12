@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://stsforensics.github.io/w/free-tools-beta/ja/dry-run.html">
+<meta property="og:title" content="The 14-Day Dry Run(14日間の予行演習): AIシステムの記録の開示訓練">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 14-Day Dry Run(14日間の予行演習): AIシステムの記録の開示訓練</title>
+<meta name="description" content="無料の10分間の訓練です。AIシステムが行ったことについてクレームが届き、14日間に10件の要求が来ます。それぞれに、手元の記録で応えられるでしょうか。何もどこにも送信されません。">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 14px 56px}
+h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.1rem;margin:1.2em 0 .4em}
+.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.day{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);font-weight:700}
+.from{color:var(--mute);font-size:.9rem}
+.ask{font-weight:600;margin:.4em 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button{color:#0c1512}button.ghost{color:var(--accent)}}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.track i{display:block;height:100%;background:var(--accent);width:0}
+.hidden{display:none}
+.row{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.row b{min-width:3.4em}
+.ok{color:var(--good)}.part{color:var(--warn)}.no{color:var(--bad)}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem}
+.langbar{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);margin:0 0 14px}.langbar a{color:var(--accent)}
+.terms li{margin:.4em 0}.terms{padding-left:1.2em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">このツールの実行には JavaScript が必要です。いずれにせよ、何もどこにも送信されません。</p></noscript>
+<main>
+<div class="langbar" role="note">他の言語でも読めます: <a href="../dry-run.html" hreflang="en" lang="en">English</a> · <a href="../fr/dry-run.html" hreflang="fr" lang="fr">Français</a> · <a href="../de/dry-run.html" hreflang="de" lang="de">Deutsch</a> · <a href="../es/dry-run.html" hreflang="es" lang="es">Español</a> · <a href="../zh-hk/dry-run.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="../zh-tw/dry-run.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="../zh-cn/dry-run.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>。これらは機械翻訳で、ネイティブの方による確認はまだ行われていません。内容に違いがある場合は英語版が優先されます。</div>
+<p class="mute"><a href="index.html">すべてのツール</a></p>
+<h1>The 14-Day Dry Run(14日間の予行演習)</h1>
+<p>クレームが届きます。ある人が、AIシステムがある日付に何かを行い、それが被害をもたらしたと主張しています。この後の14日間に、10件の要求が届きます。それぞれについて正直に答えてください。今日、いま存在する記録から、後から何かを再構築することなく、それを引き渡せるでしょうか。</p>
+<p class="mute">始める前に、実在するシステムを1つ、実際の日付を1つ選んでください。所要時間は10分です。アカウント不要、追跡なし、このページから何も外に出ません。これは考えるための訓練であり、法的助言ではありません。</p>
+<div id="setup" class="card">
+  <label for="sys"><b>どのシステムで、いつのことですか?</b>(このページの中にとどまり、コピーする要約にのみ使われます)</label><br>
+  <input id="sys" type="text" style="width:100%;margin-top:6px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit" placeholder="例: サポート用チャットボット、3月3日の返金判断">
+  <div class="btns"><button id="go">演習を始める</button></div>
+</div>
+<div id="play" class="hidden">
+  <div class="track" aria-hidden="true"><i id="prog"></i></div>
+  <p class="mute" id="count"></p>
+  <div class="card" aria-live="polite">
+    <div class="day" id="d"></div><div class="from" id="f"></div>
+    <p class="ask" id="a"></p><p class="mute" id="w"></p>
+    <div class="btns">
+      <button data-v="2">はい、今日引き渡せます</button>
+      <button class="ghost" data-v="1">一部のみ、または作り直しが必要です</button>
+      <button class="ghost" data-v="0">いいえ</button>
+    </div>
+  </div>
+</div>
+<div id="end" class="hidden" tabindex="-1" aria-live="polite">
+  <h2>14日目: 引き渡せるもの</h2>
+  <p class="band" id="verdict" style="font-weight:700;font-size:1.2rem"></p>
+  <div id="rows"></div>
+  <h2>最初の3つの改善点</h2>
+  <div id="fixes"></div>
+  <div class="btns"><button id="copy">要約をコピー</button><button class="ghost" id="again">もう一度行う</button></div>
+  <pre id="sum" class="hidden"></pre>
+  <p class="mute">1つの不足点について第三者の目で見てほしいですか? <b>hello@sts-forensics.com</b> までご連絡ください。送るのは、機密情報を除いた不足点リストだけにしてください。実際の出来事の機密の詳細や、セキュリティ上の弱点やアーキテクチャが分かるものは送らないでください。無料で目を通すだけで、義務は生じません。StS Forensics。</p>
+</div>
+<p class="mute" style="margin-top:28px">この訓練は、記録が紛争で役立つのは、漏れがなく、改ざんされておらず、その操作に結びついている場合だけであり、その3点すべてを示せなければならない、という考え方に基づいています。製造物責任指令(EU)2024/2853は、こうした問いが増えている理由の1つです。この指令は、ソフトウェアを含むと定義される製品のうち、2026年12月8日より後に市場に出された、または使用に供されたものに適用されます(官報には当初12月9日と記載されていましたが、2026年5月7日の訂正文書で修正されました。2026年12月9日は、加盟国の国内法化の期限です)。これは EU 法であり、自動的に英国法になるわけではありません。第9条は、関連証拠について裁判所が命じる開示を扱い、開示は必要かつ比例的な範囲に限られます。第10条(2)は、被告がそのような証拠の開示を怠った場合に欠陥があるものと推定し、被告はその推定を覆すことができます。これらの条文は、EUR-Lex の統合版(2026年5月7日の訂正文書を反映)と照合しました。前文(recitals)は読んでいません。これは情報であり、法的助言ではありません。</p>
+<p class="mute">StS Forensics による無料のツールです。ベータ版。利用規約とプライバシー: <a href="./#terms">メインページ</a>をご覧ください。バージョン0.2.0-ja(機械翻訳の下訳)、2026年12月11日。英語版の翻訳であり、英語版が優先されます。</p>
+</main>
+<script>
+(function(){
+"use strict";
+var INJ=[
+{day:"0日目",from:"CEO",ask:"これが起きたとき、モデル、プロンプト、設定の正確なバージョンは何でしたか?",why:"各操作にバージョンの記録がないと、言えるのは現在動いているものについてだけになるかもしれません。"},
+{day:"1日目",from:"保険会社",ask:"その日付に、この1人の顧客についてシステムが実際に行ったことのログを、順番どおりに示してください。",why:"顧客が混ざっているログや、要約されたログは、引き渡しにくいものです。"},
+{day:"2日目",from:"弁護士",ask:"その日付以降、誰もそのログを編集していないことを証明してください。",why:"ハッシュチェーンや外部のタイムスタンプなら、記録が書き込み後に編集されていないことを示せます。通常のデータベースだけでは、たいていそれはできません。どちらも、欠けているものがないことまでは示しません。"},
+{day:"3日目",from:"弁護士",ask:"そのログにその日のすべての操作が含まれ、欠落がないことを証明してください。",why:"欠落がないことを示すのが最も難しい点です。編集は検知できますが、欠けた記録は、2つ目の情報源を保管していない限り、たいてい検知できません。"},
+{day:"4日目",from:"請求者側",ask:"システムが見た入力と、システムが出した出力を、そちらの要約ではなくそのまま提供してください。",why:"生の入力と出力には個人データが含まれている可能性があるため、それがどこにあり、誰が開けるのかを把握しておく必要があります。"},
+{day:"6日目",from:"CTO",ask:"その判断を承認した、または覆したのは誰(または何)で、それはどこに記録されていますか?",why:"記録を残さない人による確認の工程は、実際に行われたことを示せません。"},
+{day:"8日目",from:"供給元",ask:"同じ呼び出しについて、モデルまたはツールのベンダーは自社側で何をログに残しており、それを引き渡してもらえますか?",why:"自社の記録とベンダーの記録は一致するはずです。ベンダー側の記録を入手することについて、契約に何と書かれているか確認してください。"},
+{day:"10日目",from:"規制当局または監査人",ask:"保存ルールを示し、この期間についてそれが守られたことを示してください。",why:"書面上は保存ポリシーがあっても、削除がログに残されていないなら、守るのは難しくなります。"},
+{day:"12日目",from:"相手側の専門家",ask:"外部の人が、御社の担当者に何も実行させずに、自分のツールでログを再確認できますか?",why:"自社のシステムだけが読み取って検証できるのなら、相手側は、なぜそれを信用しなければならないのかと問うでしょう。"},
+{day:"14日目",from:"裁判所または取締役会",ask:"ログ、バージョン、承認、改ざんされていないことの証拠、そして何も欠けていないことを示す最良の証拠を、1つの資料一式にして引き渡してください。準備できていますか?",why:"これは、これまでの各日の総まとめです。それ以前に欠けていたものは、ここでも欠けています。"}
+];
+var FIX={0:"すべての操作に、その時点のモデルバージョン、プロンプトバージョン、設定を記録します。",
+1:"案件ごとまたは顧客ごとに、順番どおりのログを1つ保管します。後から作り直すのではなく、その時点で書き込みます。",
+2:"改ざんの検知手段を加えます。ハッシュチェーン、または定期的な先頭のハッシュに対する外部のタイムスタンプです。",
+3:"同じ操作について、2つ目の独立した記録(たとえばベンダー側やエージェントの実行環境自体の記録)を保管し、定期的に突き合わせます。",
+4:"生の入力と出力を、アクセスルールを付けて保存し、誰が開けるかを把握します。",
+5:"承認と取り消しは、それぞれ独立した項目として、誰(または何)が行ったかとともに記録します。",
+6:"各ベンダーに、何をログに残しているか、何を受け取れるかを書面で問い合わせます。",
+7:"保存ルールを定めるだけでなく、削除もログに残し、記録の空白を説明できるようにします。",
+8:"外部の人がログを再確認する手順を書き出し、チーム外の人で1度試します。",
+9:"資料一式を訓練として1度まとめ、日付を付けてチェックリストを保管します。"};
+var i=0,sc=[],sysname="";
+var $=function(id){return document.getElementById(id)};
+function show(){var n=INJ[i];$("d").textContent=n.day;$("f").textContent="依頼元: "+n.from;$("a").textContent=n.ask;$("w").textContent="この質問の理由: "+n.why;
+ $("count").textContent="要求 "+(i+1)+" 件目(全 "+INJ.length+" 件)";$("prog").style.width=(i/INJ.length*100)+"%";}
+$("go").onclick=function(){sysname=$("sys").value.trim();$("setup").classList.add("hidden");$("play").classList.remove("hidden");i=0;sc=[];show();};
+document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){sc.push(+b.getAttribute("data-v"));i++;if(i>=INJ.length)finish();else show();};});
+function finish(){
+ $("play").classList.add("hidden");$("end").classList.remove("hidden");$("end").focus();
+ var tot=sc.reduce(function(a,b){return a+b},0),yes=sc.filter(function(v){return v===2}).length;
+ $("verdict").textContent=INJ.length+" 件中 "+yes+" 件を、今日引き渡せます。"+(yes>=8?"ご自身の評価では、不足点はわずかです。":yes>=5?"部分的に整備: 不足点は改善できます。":"リスクが高い状態: 最初の3つの改善点から始めてください。");
+ var rows=$("rows");rows.textContent="";
+ sc.forEach(function(v,k){var r=document.createElement("div");r.className="row";var b=document.createElement("b");b.textContent=INJ[k].day;var t=document.createElement("span");t.className=v===2?"ok":v===1?"part":"no";t.textContent=(v===2?"準備済み: ":v===1?"一部のみ: ":"未整備: ")+INJ[k].ask;r.appendChild(b);r.appendChild(t);rows.appendChild(r);});
+ var order=sc.map(function(v,k){return{v:v,k:k}}).filter(function(x){return x.v<2}).sort(function(a,b){return a.v-b.v||a.k-b.k}).slice(0,3);
+ var fx=$("fixes");fx.textContent="";
+ if(!order.length){fx.textContent="指摘事項はありません。別のシステムまたは別の日付でもう一度行い、回答を1つ選んで、実際に用意できるか試してください。";}
+ order.forEach(function(x){var p=document.createElement("div");p.className="card";p.textContent=INJ[x.k].day+": "+FIX[x.k];fx.appendChild(p);});
+ var lines=["14-Day Dry Run(14日間の予行演習)"+(sysname?": "+sysname:""),INJ.length+" 件中 "+yes+" 件を、今日引き渡せます",""];
+ sc.forEach(function(v,k){lines.push(INJ[k].day+" | "+(v===2?"準備済み":v===1?"一部のみ":"未整備")+" | "+INJ[k].ask);});
+ lines.push("","自己評価です。法的助言ではありません。");$("sum").textContent=lines.join("\n");
+ $("prog").style.width="100%";
+}
+$("copy").onclick=function(){var pre=$("sum");pre.classList.remove("hidden");var t=pre.textContent;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$("copy").textContent="コピーしました"},function(){sel(pre)});}else sel(pre);};
+function sel(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);$("copy").textContent="選択しました。コピーしてください";}
+$("again").onclick=function(){$("end").classList.add("hidden");$("sum").classList.add("hidden");$("copy").textContent="要約をコピー";$("setup").classList.remove("hidden");};
+})();
+</script>
+</body>
+</html>

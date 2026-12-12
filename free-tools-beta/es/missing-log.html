@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://stsforensics.github.io/w/free-tools-beta/es/missing-log.html">
+<meta property="og:title" content="El registro de actividad que falta: un acertijo diario sobre registros de IA">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El registro de actividad que falta: un acertijo diario sobre registros de IA</title>
+<meta name="description" content="Un acertijo diario gratuito. El registro de actividad de un agente de IA parece correcto. ¿Lo es? Detecte la ruptura, el reloj que miente o el final que falta. Sin cuenta, sin seguimiento.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 14px 48px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+h1{font-size:1.5rem;margin:.2em 0}
+.meta{color:var(--mute);font-size:.9rem}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.story b{color:var(--accent)}
+.task{font-weight:600;margin:12px 0 8px}
+.board{display:flex;flex-direction:column;gap:6px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;text-align:left;color:inherit;font:inherit;width:100%;cursor:pointer}
+.row:focus-visible,.opt:focus-visible,button.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row .top{display:flex;gap:10px;font-family:var(--mono);font-size:.82rem;color:var(--mute)}
+.row .act{margin:2px 0}
+.row .chain{font-family:var(--mono);font-size:.78rem;color:var(--mute)}
+.row.wrong{border-color:var(--bad);opacity:.7}
+.row.right{border-color:var(--good);box-shadow:0 0 0 2px var(--good) inset}
+.row.reveal{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn) inset}
+.row[disabled]{cursor:default}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.col h3{font-size:.85rem;margin:6px 0;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.85rem;margin:4px 6px 4px 0;background:var(--card)}
+.badge.ok{border-color:var(--good);color:var(--good)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opt{border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;border-radius:8px;padding:10px 12px;text-align:left;cursor:pointer}
+.opt.wrong{border-color:var(--bad);opacity:.7}.opt.right{border-color:var(--good);box-shadow:0 0 0 2px var(--good) inset}
+.fb{min-height:1.6em;margin:10px 0;font-weight:600}
+.fb.bad{color:var(--bad)}.fb.good{color:var(--good)}
+.after{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+.after h2{font-size:1.05rem;margin:0 0 6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button.btn,a.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.btn.ghost,a.btn.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button.btn,a.btn{color:#0c1512}button.btn.ghost,a.btn.ghost{color:var(--accent)}}
+footer{margin-top:28px;color:var(--mute);font-size:.85rem}
+.hidden{display:none}
+.langbar{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);margin:0 0 14px}.langbar a{color:var(--accent)}
+.terms li{margin:.4em 0}.terms{padding-left:1.2em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">Esta herramienta necesita JavaScript para funcionar. En cualquier caso, no se envía nada a ningún sitio.</p></noscript>
+<main>
+<div class="langbar" role="note">Disponible también en: <a href="../missing-log.html" hreflang="en" lang="en">English</a> · <a href="../fr/missing-log.html" hreflang="fr" lang="fr">Français</a> · <a href="../de/missing-log.html" hreflang="de" lang="de">Deutsch</a> · <a href="../ja/missing-log.html" hreflang="ja" lang="ja">日本語</a> · <a href="../zh-hk/missing-log.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="../zh-tw/missing-log.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="../zh-cn/missing-log.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>. Esta es una traducción automática que aún no ha revisado un hablante nativo; prevalece la versión en inglés.</div>
+<header>
+  <h1>El registro de actividad que falta</h1>
+  <div class="meta"><span id="num"></span> <span id="streak"></span></div>
+</header>
+<p class="meta">Un agente de IA llevó un log. Alguien confía en él. Su tarea: decidir si se puede confiar en el registro de actividad para la reclamación.</p>
+
+<section class="story" id="story" aria-live="polite"></section>
+<div class="task" id="task"></div>
+<div id="board" class="board"></div>
+<div id="opts" class="opts"></div>
+<div id="fb" class="fb" role="status" aria-live="polite"></div>
+<section id="after" class="after hidden"></section>
+
+<footer>
+  <p>Un juego gratuito de StS Forensics. Todas las empresas, personas y registros de actividad de aquí son inventados. El hash del juego es una suma de comprobación de juguete para que pueda ver los enlaces; los registros de actividad reales usan criptografía adecuada. Nada de lo que haga aquí se envía a ningún sitio. Su racha se guarda solo en su propio navegador.</p>
+  <p>En los acertijos que muestran un registro independiente, el propio juego genera ese registro, como recurso didáctico. Este es un juego sobre registros, no asesoramiento jurídico. Condiciones y privacidad: <a href="./#terms">en la página principal</a>. Versión 0.2.0-es (borrador de traducción automática), 11 de diciembre de 2026. Traducción de la versión en inglés, que prevalece.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+var START = Date.UTC(2026, 11, 11); // puzzle number 1 is 11 Dec 2026
+var MAX_TRIES = 3;
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return ("00000000"+h.toString(16)).slice(-8);}
+function pad(n){return (n<10?"0":"")+n;}
+function hhmm(min){return pad(Math.floor(min/60)%24)+":"+pad(min%60);}
+
+var ACTIONS=["leer ficha de cliente 4417","comprobar política de reembolsos","aprobar reembolso 120.00","enviar correo al cliente, plantilla R2","actualizar lista de precios v18","exportar informe semanal","llamar al servicio de pagos, reembolso","cerrar ticket 8812","leer ficha de cliente 5102","marcar cuenta para revisión","enviar recordatorio de pago","escribir nota en el expediente","consultar estado de entrega","cambiar dirección de envío","aplicar crédito de fidelidad","archivar tickets antiguos"];
+var ACTORS=["agent-07","agent-07","agent-07","scheduler"];
+var CLAIMS=[
+ "Northwind Credit (un prestamista inventado) afirma que su agente nunca llamó al servicio de pagos después de que se rechazara un reembolso.",
+ "Harbour & Finch (un minorista inventado) afirma que su agente nunca cambió la dirección de un cliente sin que mediara una solicitud.",
+ "Quillon Care (una red de clínicas inventada) afirma que su agente nunca exportó un informe fuera del horario de oficina.",
+ "Tallow Freight (un transportista inventado) afirma que su agente nunca cerró un ticket antes de que el cliente respondiera.",
+ "Brindle Mutual (una aseguradora inventada) afirma que su agente nunca aplicó un crédito superior a su límite."
+];
+
+var TYPES={
+ 1:{name:"Encuentre la ruptura",task:"Pulse la primera línea que no se desprende de la línea anterior."},
+ 2:{name:"Compruebe el reloj",task:"Todos los enlaces coinciden. Una línea sigue estando mal. Púlsela."},
+ 3:{name:"El final silencioso",task:"La cadena es correcta. Un registro independiente discrepa. ¿Qué ocurrió?"},
+ 4:{name:"El recibo omitido",task:"Los recibos están encadenados y en orden. Pulse la acción que nunca tuvo recibo."},
+ 5:{name:"¿Todo en orden?",task:"Mire con atención antes de responder. ¿Hay algo mal?"}
+};
+var ROTATION=[1,4,2,3,5,4,1];
+
+function buildRows(rng,n,startSeq,startMin){
+  for(var attempt=0;attempt<50;attempt++){
+    var rows=[],prev="00000000",min=startMin,seq=startSeq,used={};
+    for(var i=0;i<n;i++){
+      var actor=ACTORS[Math.floor(rng()*ACTORS.length)];
+      var act=ACTIONS[Math.floor(rng()*ACTIONS.length)];
+      min+=1+Math.floor(rng()*4);
+      var r={seq:seq+i,min:min,actor:actor,act:act,prev:prev};
+      r.salt=attempt;
+      r.hash=fnv([r.seq,hhmm(r.min),r.actor,r.act,r.prev].join("|")+"#"+r.salt);
+      prev=r.hash;rows.push(r);
+    }
+    var ok=true;rows.forEach(function(r){var k=r.hash.slice(0,4);if(used[k]){ok=false;}used[k]=1;});
+    if(ok)return rows;
+  }
+  return rows;
+}
+function rehashFrom(rows,from,salt){
+  for(var i=from;i<rows.length;i++){
+    rows[i].prev=i===0?"00000000":rows[i-1].hash;
+    rows[i].hash=fnv([rows[i].seq,hhmm(rows[i].min),rows[i].actor,rows[i].act,rows[i].prev].join("|")+"#"+rows[i].salt);
+  }
+}
+
+// generate(n) returns a pure data object, so it can be tested without a page.
+function generate(num){
+  var rng=mulberry32(num*7919+13);
+  var type=ROTATION[(num-1)%7];
+  var big=((num-1)%7>=5);
+  var n=big?10:8;
+  var startSeq=100+Math.floor(rng()*800);
+  var startMin=8*60+Math.floor(rng()*90);
+  var claim=CLAIMS[Math.floor(rng()*CLAIMS.length)];
+  var p={num:num,type:type,claim:claim,rows:null,witness:null,options:null,answer:null,why:"",shownCount:null,witnessCount:null};
+  var salt=0;
+  // find the salt used by buildRows so edits can re-hash consistently
+  function mk(){var rr=buildRows(rng,n,startSeq,startMin);return rr;}
+
+  if(type===1){
+    var rows=mk(),m=2+Math.floor(rng()*(n-4));
+    if(rng()<0.5){
+      // removed record: the line after it shows a jump
+      rows.splice(m,1);
+      p.rows=rows;p.answer=m;
+      p.why="Se eliminó una entrada. La línea que pulsó sigue apuntando a la que falta, y el número de secuencia da un salto. Las ediciones y las eliminaciones dejan costuras como esta. Las cadenas son buenas para mostrarlas.";
+    }else{
+      // edited record, re-hashed on its own, later lines not fixed
+      var oldHash=rows[m].hash;
+      rows[m].act=ACTIONS[(ACTIONS.indexOf(rows[m].act)+5)%ACTIONS.length];
+      rows[m].hash=fnv([rows[m].seq,hhmm(rows[m].min),rows[m].actor,rows[m].act,rows[m].prev].join("|")+"#"+rows[m].salt);
+      p.rows=rows;p.answer=m+1;
+      p.why="La línea anterior se cambió después de los hechos. Su propio hash se rehízo, pero la línea siguiente sigue apuntando al antiguo. Esa discrepancia es la costura. Un encubrimiento limpio tendría que rehacer todas las líneas posteriores.";
+    }
+    p.options=null;
+  }else if(type===2){
+    var rows2=mk(),k=3+Math.floor(rng()*(n-5));
+    rows2[k].min=rows2[k-1].min-(7+Math.floor(rng()*30));
+    rehashFrom(rows2,k,"c"+num);
+    p.rows=rows2;p.answer=k;
+    p.why="Alguien reescribió esta línea y rehízo los hashes, de modo que todos los enlaces coinciden. El reloj lo delata: va hacia atrás. Un editor cuidadoso puede reparar una cadena. Las comprobaciones cruzadas, como la hora, los recuentos y los registros externos, son más difíciles de reparar.";
+  }else if(type===3){
+    var rows3=mk();var extra=2+Math.floor(rng()*2);
+    p.rows=rows3;p.shownCount=n;p.witnessCount=n+extra;
+    p.options=["Se eliminó una entrada del medio","Se editó una línea","Falta el final del registro de actividad","No hay nada mal"];
+    p.answer=2;
+    p.why="Todos los enlaces son correctos, así que la cadena por sí sola dice que todo está bien. Pero el registro independiente muestra "+extra+" acciones más que el log. Las últimas "+extra+" se cortaron. Una cadena no puede mostrar que falta algo que debería venir a continuación. Solo un segundo registro puede.";
+  }else if(type===4){
+    var full=mk(),skip=1+Math.floor(rng()*(n-2));
+    var witness=full.map(function(r){return {id:"call-"+pad(r.seq%100),text:r.act,time:hhmm(r.min)};});
+    var kept=full.filter(function(_,i){return i!==skip;});
+    // renumber so the receipts chain is gapless and valid
+    kept.forEach(function(r,i){r.seq=startSeq+i;});
+    rehashFrom(kept,0,"d"+num);
+    p.rows=kept;p.witness=witness;p.answer=skip;
+    p.why="El escritor de recibos nunca se ejecutó para esta acción, así que no falta nada en la cadena. La cadena es perfecta y aun así está incompleta. La transcripción es la única razón por la que lo sabe.";
+  }else{
+    var rows5=mk();
+    p.rows=rows5;p.shownCount=n;p.witnessCount=n;
+    p.options=["Se eliminó una entrada del medio","Se editó una línea","Falta el final del registro de actividad","No hay nada mal"];
+    p.answer=3;
+    p.why="Los enlaces coinciden, la secuencia no tiene huecos, las horas avanzan y el registro independiente muestra el mismo número de acciones. A veces la respuesta correcta es que no hay nada mal. Comprobar bien también significa decirlo.";
+  }
+  return p;
+}
+
+// ---------- page ----------
+var api={generate:generate,fnv:fnv,hhmm:hhmm,TYPES:TYPES};
+if(typeof module!=="undefined"&&module.exports){module.exports=api;}
+if(typeof document==="undefined"){return;}
+
+var $=function(id){return document.getElementById(id);};
+var store={get:function(k){try{return window.localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}};
+var today=new Date();
+var todayNum=Math.max(1,Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-START)/86400000)+1);
+var current=null,tries=0,done=false,practice=false;
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+
+function rowButton(r,index,onPick,showWitnessId){
+  var b=el("button","row");b.type="button";
+  var top=el("div","top");top.appendChild(el("span",null,"#"+r.seq));top.appendChild(el("span",null,hhmm(r.min)));top.appendChild(el("span",null,r.actor));
+  b.appendChild(top);b.appendChild(el("div","act",r.act));
+  b.appendChild(el("div","chain","ant "+r.prev.slice(0,4)+"   hash "+r.hash.slice(0,4)));
+  b.addEventListener("click",function(){onPick(index,b);});
+  return b;
+}
+function witnessButton(w,index,onPick){
+  var b=el("button","row");b.type="button";
+  var top=el("div","top");top.appendChild(el("span",null,w.id));top.appendChild(el("span",null,w.time));
+  b.appendChild(top);b.appendChild(el("div","act",w.text));
+  b.addEventListener("click",function(){onPick(index,b);});
+  return b;
+}
+
+function setFb(msg,kind){var f=$("fb");f.textContent=msg;f.className="fb"+(kind?" "+kind:"");}
+
+function finish(solved){
+  done=true;
+  var p=current;
+  var after=$("after");after.className="after";after.textContent="";
+  after.appendChild(el("h2",null,solved?("Resuelto en "+tries+" de "+MAX_TRIES):"Esta vez no"));
+  after.appendChild(el("p",null,p.why));
+  var share="El registro de actividad que falta #"+p.num+" ("+TYPES[p.type].name+"): "+(solved?"resuelto en "+tries+" de "+MAX_TRIES:"no lo encontré")+".";
+  var acts=el("div","actions");
+  var sb=el("button","btn","Copiar resultado");sb.type="button";
+  sb.addEventListener("click",function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(share).then(function(){sb.textContent="Copiado";},function(){sb.textContent="No se pudo copiar";});}
+    else{window.prompt("Copie esto:",share);}
+  });
+  acts.appendChild(sb);
+  var pb=el("button","btn ghost","Jugar otro");pb.type="button";pb.addEventListener("click",function(){practice=true;start(Math.floor(Math.random()*5000)+todayNum+1);});
+  acts.appendChild(pb);
+  var ln=el("a","btn ghost","¿Está completo su propio registro de IA? Haga la revisión de 3 minutos");ln.href="evidence-check.html";
+  acts.appendChild(ln);
+  after.appendChild(acts);
+  if(!practice){
+    var last=store.get("ml_last"),streak=parseInt(store.get("ml_streak")||"0",10);
+    if(solved){streak=(last===String(todayNum-1))?streak+1:(last===String(todayNum)?streak:1);}else{streak=0;}
+    store.set("ml_last",String(todayNum));store.set("ml_streak",String(streak));
+    $("streak").textContent=streak>0?"Racha "+streak:"";
+  }
+}
+
+function pick(index,button){
+  if(done)return;
+  tries++;
+  if(index===current.answer){
+    button.classList.add("right");setFb("Sí.","good");finish(true);lock();
+  }else{
+    button.classList.add("wrong");
+    if(tries>=MAX_TRIES){
+      setFb("Ese era su último intento.","bad");reveal();finish(false);lock();
+    }else{
+      setFb("No es esa. "+(MAX_TRIES-tries===1?"Queda 1 intento.":"Quedan "+(MAX_TRIES-tries)+" intentos."),"bad");
+    }
+  }
+}
+function lock(){var all=document.querySelectorAll("#board .row,#opts .opt");for(var i=0;i<all.length;i++){all[i].disabled=true;}var h=document.querySelector("h1");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}
+function reveal(){
+  var items=document.querySelectorAll(current.options?"#opts .opt":(current.witness?"#board .col:first-child .row":"#board .row"));
+  if(items[current.answer]&&!items[current.answer].classList.contains("right")){items[current.answer].classList.add("reveal");}
+}
+
+function render(){
+  var p=current;
+  $("num").textContent="#"+p.num+(practice?" (práctica)":"");
+  $("story").textContent="";
+  var b=el("b",null,TYPES[p.type].name+". ");$("story").appendChild(b);$("story").appendChild(document.createTextNode(p.claim));
+  $("task").textContent=TYPES[p.type].task;
+  var board=$("board");board.textContent="";$("opts").textContent="";
+  $("after").className="after hidden";setFb("","");
+  if(p.type===4){
+    var wrap=el("div","two");
+    var left=el("div","col");left.appendChild(el("h3",null,"Transcripción (registro independiente)"));
+    p.witness.forEach(function(w,i){left.appendChild(witnessButton(w,i,pick));});
+    var right=el("div","col");right.appendChild(el("h3",null,"Recibos (encadenados)"));
+    p.rows.forEach(function(r,i){var b2=rowButton(r,i,function(){},false);b2.disabled=true;b2.style.cursor="default";right.appendChild(b2);});
+    wrap.appendChild(left);wrap.appendChild(right);board.appendChild(wrap);
+  }else{
+    p.rows.forEach(function(r,i){
+      var rb=rowButton(r,i,pick,false);
+      if(p.options){rb.disabled=true;rb.style.cursor="default";}
+      board.appendChild(rb);
+    });
+    if(p.options){
+      var info=el("div");
+      var b1=el("span","badge ok","Comprobación de la cadena: todos los enlaces coinciden");
+      var b2=el("span","badge","El registro de actividad muestra "+p.shownCount+" acciones");
+      var b3=el("span","badge","El registro independiente muestra "+p.witnessCount+" acciones");
+      info.appendChild(b1);info.appendChild(b2);info.appendChild(b3);board.appendChild(info);
+      p.options.forEach(function(t,i){
+        var o=el("button","opt",t);o.type="button";o.addEventListener("click",function(){pick(i,o);});$("opts").appendChild(o);
+      });
+    }
+  }
+}
+
+function start(num){
+  current=generate(num);tries=0;done=false;render();
+}
+var s=parseInt(store.get("ml_streak")||"0",10),last=store.get("ml_last");
+if(s>0&&last&&parseInt(last,10)>=todayNum-1){$("streak").textContent="Racha "+s;}
+start(todayNum);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://stsforensics.github.io/w/free-tools-beta/de/missing-log.html">
+<meta property="og:title" content="Das fehlende Protokoll: ein tägliches Rätsel über KI-Aufzeichnungen">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Das fehlende Protokoll: ein tägliches Rätsel über KI-Aufzeichnungen</title>
+<meta name="description" content="Ein kostenloses tägliches Rätsel. Das Protokoll eines KI-Agenten sieht in Ordnung aus. Stimmt das? Finden Sie den Bruch, die falsche Uhr oder das fehlende Ende. Ohne Anmeldung, ohne Tracking.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 14px 48px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+h1{font-size:1.5rem;margin:.2em 0}
+.meta{color:var(--mute);font-size:.9rem}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.story b{color:var(--accent)}
+.task{font-weight:600;margin:12px 0 8px}
+.board{display:flex;flex-direction:column;gap:6px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;text-align:left;color:inherit;font:inherit;width:100%;cursor:pointer}
+.row:focus-visible,.opt:focus-visible,button.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row .top{display:flex;gap:10px;font-family:var(--mono);font-size:.82rem;color:var(--mute)}
+.row .act{margin:2px 0}
+.row .chain{font-family:var(--mono);font-size:.78rem;color:var(--mute)}
+.row.wrong{border-color:var(--bad);opacity:.7}
+.row.right{border-color:var(--good);box-shadow:0 0 0 2px var(--good) inset}
+.row.reveal{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn) inset}
+.row[disabled]{cursor:default}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.col h3{font-size:.85rem;margin:6px 0;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.85rem;margin:4px 6px 4px 0;background:var(--card)}
+.badge.ok{border-color:var(--good);color:var(--good)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opt{border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;border-radius:8px;padding:10px 12px;text-align:left;cursor:pointer}
+.opt.wrong{border-color:var(--bad);opacity:.7}.opt.right{border-color:var(--good);box-shadow:0 0 0 2px var(--good) inset}
+.fb{min-height:1.6em;margin:10px 0;font-weight:600}
+.fb.bad{color:var(--bad)}.fb.good{color:var(--good)}
+.after{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+.after h2{font-size:1.05rem;margin:0 0 6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button.btn,a.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.btn.ghost,a.btn.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button.btn,a.btn{color:#0c1512}button.btn.ghost,a.btn.ghost{color:var(--accent)}}
+footer{margin-top:28px;color:var(--mute);font-size:.85rem}
+.hidden{display:none}
+.langbar{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);margin:0 0 14px}.langbar a{color:var(--accent)}
+.terms li{margin:.4em 0}.terms{padding-left:1.2em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">Dieses Werkzeug benötigt JavaScript. Es wird in keinem Fall etwas irgendwohin gesendet.</p></noscript>
+<main>
+<div class="langbar" role="note">Auch verfügbar in: <a href="../missing-log.html" hreflang="en" lang="en">English</a> · <a href="../fr/missing-log.html" hreflang="fr" lang="fr">Français</a> · <a href="../es/missing-log.html" hreflang="es" lang="es">Español</a> · <a href="../ja/missing-log.html" hreflang="ja" lang="ja">日本語</a> · <a href="../zh-hk/missing-log.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="../zh-tw/missing-log.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="../zh-cn/missing-log.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>. Dies sind maschinelle Übersetzungen, die noch nicht von Muttersprachlern geprüft wurden; im Zweifel gilt die englische Fassung.</div>
+<header>
+  <h1>Das fehlende Protokoll</h1>
+  <div class="meta"><span id="num"></span> <span id="streak"></span></div>
+</header>
+<p class="meta">Ein KI-Agent hat ein Protokoll geführt. Jemand verlässt sich darauf. Ihre Aufgabe: Entscheiden Sie, ob dem Protokoll für diese Behauptung zu trauen ist.</p>
+
+<section class="story" id="story" aria-live="polite"></section>
+<div class="task" id="task"></div>
+<div id="board" class="board"></div>
+<div id="opts" class="opts"></div>
+<div id="fb" class="fb" role="status" aria-live="polite"></div>
+<section id="after" class="after hidden"></section>
+
+<footer>
+  <p>Ein kostenloses Spiel von StS Forensics. Jedes Unternehmen, jede Person und jedes Protokoll hier ist erfunden. Der Hashwert im Spiel ist eine Spielzeug-Prüfsumme, damit Sie die Verkettung sehen können; echte Protokolle verwenden richtige Kryptografie. Nichts, was Sie hier tun, wird irgendwohin gesendet. Ihre Serie wird nur in Ihrem eigenen Browser gespeichert.</p>
+  <p>In Rätseln, die eine unabhängige Aufzeichnung zeigen, erzeugt das Spiel diese Aufzeichnung selbst, als Lehrmittel. Dies ist ein Spiel über Aufzeichnungen, keine Rechtsberatung. Nutzungsbedingungen und Datenschutz: <a href="./#terms">auf der Hauptseite</a>. Version 0.2.0-de (maschinelle Entwurfsübersetzung), 11. Dezember 2026. Übersetzung der englischen Fassung, die maßgeblich ist.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+var START = Date.UTC(2026, 11, 11); // puzzle number 1 is 11 Dec 2026
+var MAX_TRIES = 3;
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return ("00000000"+h.toString(16)).slice(-8);}
+function pad(n){return (n<10?"0":"")+n;}
+function hhmm(min){return pad(Math.floor(min/60)%24)+":"+pad(min%60);}
+
+var ACTIONS=["Kundendatensatz 4417 lesen","Erstattungsrichtlinie prüfen","Erstattung 120.00 genehmigen","E-Mail an Kunden, Vorlage R2","Preisliste v18 aktualisieren","Wochenbericht exportieren","Zahlungsdienst aufrufen, Erstattung","Ticket 8812 schließen","Kundendatensatz 5102 lesen","Konto zur Prüfung markieren","Zahlungserinnerung senden","Notiz in die Fallakte schreiben","Lieferstatus nachschlagen","Lieferadresse ändern","Treueguthaben anwenden","alte Tickets archivieren"];
+var ACTORS=["agent-07","agent-07","agent-07","scheduler"];
+var CLAIMS=[
+ "Northwind Credit (ein erfundener Kreditgeber) sagt, sein Agent habe den Zahlungsdienst nie aufgerufen, nachdem eine Erstattung abgelehnt wurde.",
+ "Harbour & Finch (ein erfundener Händler) sagt, sein Agent habe die Adresse eines Kunden nie ohne Anfrage geändert.",
+ "Quillon Care (ein erfundener Klinikverbund) sagt, sein Agent habe nie einen Bericht außerhalb der Bürozeiten exportiert.",
+ "Tallow Freight (ein erfundener Frachtführer) sagt, sein Agent habe nie ein Ticket geschlossen, bevor der Kunde geantwortet hat.",
+ "Brindle Mutual (ein erfundener Versicherer) sagt, sein Agent habe nie ein Guthaben über seinem Limit angewendet."
+];
+
+var TYPES={
+ 1:{name:"Den Bruch finden",task:"Tippen Sie auf die erste Zeile, die sich nicht aus der Zeile darüber ergibt."},
+ 2:{name:"Die Uhr prüfen",task:"Alle Verkettungen stimmen. Eine Zeile ist trotzdem falsch. Tippen Sie darauf."},
+ 3:{name:"Das stille Ende",task:"Die Kette ist in Ordnung. Eine unabhängige Aufzeichnung widerspricht. Was ist passiert?"},
+ 4:{name:"Der übersprungene Beleg",task:"Die Belege sind verkettet und in der richtigen Reihenfolge. Tippen Sie auf die Handlung, für die nie ein Beleg ausgestellt wurde."},
+ 5:{name:"Alles in Ordnung?",task:"Schauen Sie genau hin, bevor Sie antworten. Stimmt irgendetwas nicht?"}
+};
+var ROTATION=[1,4,2,3,5,4,1];
+
+function buildRows(rng,n,startSeq,startMin){
+  for(var attempt=0;attempt<50;attempt++){
+    var rows=[],prev="00000000",min=startMin,seq=startSeq,used={};
+    for(var i=0;i<n;i++){
+      var actor=ACTORS[Math.floor(rng()*ACTORS.length)];
+      var act=ACTIONS[Math.floor(rng()*ACTIONS.length)];
+      min+=1+Math.floor(rng()*4);
+      var r={seq:seq+i,min:min,actor:actor,act:act,prev:prev};
+      r.salt=attempt;
+      r.hash=fnv([r.seq,hhmm(r.min),r.actor,r.act,r.prev].join("|")+"#"+r.salt);
+      prev=r.hash;rows.push(r);
+    }
+    var ok=true;rows.forEach(function(r){var k=r.hash.slice(0,4);if(used[k]){ok=false;}used[k]=1;});
+    if(ok)return rows;
+  }
+  return rows;
+}
+function rehashFrom(rows,from,salt){
+  for(var i=from;i<rows.length;i++){
+    rows[i].prev=i===0?"00000000":rows[i-1].hash;
+    rows[i].hash=fnv([rows[i].seq,hhmm(rows[i].min),rows[i].actor,rows[i].act,rows[i].prev].join("|")+"#"+rows[i].salt);
+  }
+}
+
+// generate(n) returns a pure data object, so it can be tested without a page.
+function generate(num){
+  var rng=mulberry32(num*7919+13);
+  var type=ROTATION[(num-1)%7];
+  var big=((num-1)%7>=5);
+  var n=big?10:8;
+  var startSeq=100+Math.floor(rng()*800);
+  var startMin=8*60+Math.floor(rng()*90);
+  var claim=CLAIMS[Math.floor(rng()*CLAIMS.length)];
+  var p={num:num,type:type,claim:claim,rows:null,witness:null,options:null,answer:null,why:"",shownCount:null,witnessCount:null};
+  var salt=0;
+  // find the salt used by buildRows so edits can re-hash consistently
+  function mk(){var rr=buildRows(rng,n,startSeq,startMin);return rr;}
+
+  if(type===1){
+    var rows=mk(),m=2+Math.floor(rng()*(n-4));
+    if(rng()<0.5){
+      // removed record: the line after it shows a jump
+      rows.splice(m,1);
+      p.rows=rows;p.answer=m;
+      p.why="Ein Eintrag wurde entfernt. Die Zeile, auf die Sie getippt haben, verweist noch auf den fehlenden, und die Folgenummer springt. Bearbeitungen und Löschungen hinterlassen solche Nahtstellen. Ketten zeigen sie gut.";
+    }else{
+      // edited record, re-hashed on its own, later lines not fixed
+      var oldHash=rows[m].hash;
+      rows[m].act=ACTIONS[(ACTIONS.indexOf(rows[m].act)+5)%ACTIONS.length];
+      rows[m].hash=fnv([rows[m].seq,hhmm(rows[m].min),rows[m].actor,rows[m].act,rows[m].prev].join("|")+"#"+rows[m].salt);
+      p.rows=rows;p.answer=m+1;
+      p.why="Die Zeile darüber wurde nachträglich geändert. Ihr eigener Hashwert wurde neu berechnet, aber die nächste Zeile verweist noch auf den alten. Diese Abweichung ist die Nahtstelle. Eine saubere Vertuschung müsste jede Zeile danach neu berechnen.";
+    }
+    p.options=null;
+  }else if(type===2){
+    var rows2=mk(),k=3+Math.floor(rng()*(n-5));
+    rows2[k].min=rows2[k-1].min-(7+Math.floor(rng()*30));
+    rehashFrom(rows2,k,"c"+num);
+    p.rows=rows2;p.answer=k;
+    p.why="Jemand hat diese Zeile umgeschrieben und die Hashwerte neu berechnet, sodass jede Verkettung stimmt. Die Uhr verrät es: Sie läuft rückwärts. Eine sorgfältige Bearbeiterin oder ein sorgfältiger Bearbeiter kann eine Kette reparieren. Gegenprüfungen wie Zeit, Anzahlen und externe Aufzeichnungen lassen sich schwerer reparieren.";
+  }else if(type===3){
+    var rows3=mk();var extra=2+Math.floor(rng()*2);
+    p.rows=rows3;p.shownCount=n;p.witnessCount=n+extra;
+    p.options=["Ein Eintrag in der Mitte wurde entfernt","Eine Zeile wurde bearbeitet","Das Ende des Protokolls fehlt","Nichts ist falsch"];
+    p.answer=2;
+    p.why="Jede Verkettung stimmt, die Kette allein sagt also, dass alles in Ordnung ist. Aber die unabhängige Aufzeichnung zeigt "+extra+" Handlungen mehr als das Protokoll. Die letzten "+extra+" wurden abgeschnitten. Eine Kette kann nicht zeigen, dass etwas, das als Nächstes kommen müsste, fehlt. Das kann nur eine zweite Aufzeichnung.";
+  }else if(type===4){
+    var full=mk(),skip=1+Math.floor(rng()*(n-2));
+    var witness=full.map(function(r){return {id:"call-"+pad(r.seq%100),text:r.act,time:hhmm(r.min)};});
+    var kept=full.filter(function(_,i){return i!==skip;});
+    // renumber so the receipts chain is gapless and valid
+    kept.forEach(function(r,i){r.seq=startSeq+i;});
+    rehashFrom(kept,0,"d"+num);
+    p.rows=kept;p.witness=witness;p.answer=skip;
+    p.why="Die Beleg-Ausstellung lief für diese Handlung nie, in der Kette fehlt also nichts. Die Kette ist makellos und trotzdem unvollständig. Nur das Transkript verrät es Ihnen.";
+  }else{
+    var rows5=mk();
+    p.rows=rows5;p.shownCount=n;p.witnessCount=n;
+    p.options=["Ein Eintrag in der Mitte wurde entfernt","Eine Zeile wurde bearbeitet","Das Ende des Protokolls fehlt","Nichts ist falsch"];
+    p.answer=3;
+    p.why="Die Verkettungen stimmen, die Folge ist lückenlos, die Zeiten laufen vorwärts, und die unabhängige Aufzeichnung zeigt dieselbe Anzahl von Handlungen. Manchmal lautet die richtige Antwort, dass nichts falsch ist. Gutes Prüfen heißt, auch das zu sagen.";
+  }
+  return p;
+}
+
+// ---------- page ----------
+var api={generate:generate,fnv:fnv,hhmm:hhmm,TYPES:TYPES};
+if(typeof module!=="undefined"&&module.exports){module.exports=api;}
+if(typeof document==="undefined"){return;}
+
+var $=function(id){return document.getElementById(id);};
+var store={get:function(k){try{return window.localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}};
+var today=new Date();
+var todayNum=Math.max(1,Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-START)/86400000)+1);
+var current=null,tries=0,done=false,practice=false;
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+
+function rowButton(r,index,onPick,showWitnessId){
+  var b=el("button","row");b.type="button";
+  var top=el("div","top");top.appendChild(el("span",null,"#"+r.seq));top.appendChild(el("span",null,hhmm(r.min)));top.appendChild(el("span",null,r.actor));
+  b.appendChild(top);b.appendChild(el("div","act",r.act));
+  b.appendChild(el("div","chain","vorh. "+r.prev.slice(0,4)+"   Hashwert "+r.hash.slice(0,4)));
+  b.addEventListener("click",function(){onPick(index,b);});
+  return b;
+}
+function witnessButton(w,index,onPick){
+  var b=el("button","row");b.type="button";
+  var top=el("div","top");top.appendChild(el("span",null,w.id));top.appendChild(el("span",null,w.time));
+  b.appendChild(top);b.appendChild(el("div","act",w.text));
+  b.addEventListener("click",function(){onPick(index,b);});
+  return b;
+}
+
+function setFb(msg,kind){var f=$("fb");f.textContent=msg;f.className="fb"+(kind?" "+kind:"");}
+
+function finish(solved){
+  done=true;
+  var p=current;
+  var after=$("after");after.className="after";after.textContent="";
+  after.appendChild(el("h2",null,solved?("Gelöst in "+tries+" von "+MAX_TRIES):"Diesmal nicht"));
+  after.appendChild(el("p",null,p.why));
+  var share="Das fehlende Protokoll Nr. "+p.num+" ("+TYPES[p.type].name+"): "+(solved?"gelöst in "+tries+" von "+MAX_TRIES:"verfehlt")+".";
+  var acts=el("div","actions");
+  var sb=el("button","btn","Ergebnis kopieren");sb.type="button";
+  sb.addEventListener("click",function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(share).then(function(){sb.textContent="Kopiert";},function(){sb.textContent="Kopieren fehlgeschlagen";});}
+    else{window.prompt("Bitte kopieren:",share);}
+  });
+  acts.appendChild(sb);
+  var pb=el("button","btn ghost","Noch eins spielen");pb.type="button";pb.addEventListener("click",function(){practice=true;start(Math.floor(Math.random()*5000)+todayNum+1);});
+  acts.appendChild(pb);
+  var ln=el("a","btn ghost","Ist Ihre eigene KI-Aufzeichnung vollständig? Machen Sie den Drei-Minuten-Check");ln.href="evidence-check.html";
+  acts.appendChild(ln);
+  after.appendChild(acts);
+  if(!practice){
+    var last=store.get("ml_last"),streak=parseInt(store.get("ml_streak")||"0",10);
+    if(solved){streak=(last===String(todayNum-1))?streak+1:(last===String(todayNum)?streak:1);}else{streak=0;}
+    store.set("ml_last",String(todayNum));store.set("ml_streak",String(streak));
+    $("streak").textContent=streak>0?"Serie "+streak:"";
+  }
+}
+
+function pick(index,button){
+  if(done)return;
+  tries++;
+  if(index===current.answer){
+    button.classList.add("right");setFb("Ja.","good");finish(true);lock();
+  }else{
+    button.classList.add("wrong");
+    if(tries>=MAX_TRIES){
+      setFb("Das war Ihr letzter Versuch.","bad");reveal();finish(false);lock();
+    }else{
+      setFb("Nicht diese. Noch "+(MAX_TRIES-tries)+" "+(MAX_TRIES-tries===1?"Versuch":"Versuche")+" übrig.","bad");
+    }
+  }
+}
+function lock(){var all=document.querySelectorAll("#board .row,#opts .opt");for(var i=0;i<all.length;i++){all[i].disabled=true;}var h=document.querySelector("h1");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}
+function reveal(){
+  var items=document.querySelectorAll(current.options?"#opts .opt":(current.witness?"#board .col:first-child .row":"#board .row"));
+  if(items[current.answer]&&!items[current.answer].classList.contains("right")){items[current.answer].classList.add("reveal");}
+}
+
+function render(){
+  var p=current;
+  $("num").textContent="#"+p.num+(practice?" (Übung)":"");
+  $("story").textContent="";
+  var b=el("b",null,TYPES[p.type].name+". ");$("story").appendChild(b);$("story").appendChild(document.createTextNode(p.claim));
+  $("task").textContent=TYPES[p.type].task;
+  var board=$("board");board.textContent="";$("opts").textContent="";
+  $("after").className="after hidden";setFb("","");
+  if(p.type===4){
+    var wrap=el("div","two");
+    var left=el("div","col");left.appendChild(el("h3",null,"Transkript (unabhängige Aufzeichnung)"));
+    p.witness.forEach(function(w,i){left.appendChild(witnessButton(w,i,pick));});
+    var right=el("div","col");right.appendChild(el("h3",null,"Belege (verkettet)"));
+    p.rows.forEach(function(r,i){var b2=rowButton(r,i,function(){},false);b2.disabled=true;b2.style.cursor="default";right.appendChild(b2);});
+    wrap.appendChild(left);wrap.appendChild(right);board.appendChild(wrap);
+  }else{
+    p.rows.forEach(function(r,i){
+      var rb=rowButton(r,i,pick,false);
+      if(p.options){rb.disabled=true;rb.style.cursor="default";}
+      board.appendChild(rb);
+    });
+    if(p.options){
+      var info=el("div");
+      var b1=el("span","badge ok","Kettenprüfung: jede Verkettung stimmt");
+      var b2=el("span","badge","Das Protokoll zeigt "+p.shownCount+" Handlungen");
+      var b3=el("span","badge","Die unabhängige Aufzeichnung zeigt "+p.witnessCount+" Handlungen");
+      info.appendChild(b1);info.appendChild(b2);info.appendChild(b3);board.appendChild(info);
+      p.options.forEach(function(t,i){
+        var o=el("button","opt",t);o.type="button";o.addEventListener("click",function(){pick(i,o);});$("opts").appendChild(o);
+      });
+    }
+  }
+}
+
+function start(num){
+  current=generate(num);tries=0;done=false;render();
+}
+var s=parseInt(store.get("ml_streak")||"0",10),last=store.get("ml_last");
+if(s>0&&last&&parseInt(last,10)>=todayNum-1){$("streak").textContent="Serie "+s;}
+start(todayNum);
+})();
+</script>
+</body>
+</html>

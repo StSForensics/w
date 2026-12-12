@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://stsforensics.github.io/w/free-tools-beta/zh-hk/dry-run.html">
+<meta property="og:title" content="14日演練：針對你的 人工智能系統紀錄的披露演習">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14日演練：針對你的 人工智能系統紀錄的披露演習</title>
+<meta name="description" content="免費的10分鐘演習。有人就你的 人工智能系統所做的事提出索償，14日內陸續收到十項要求。你能否根據你的紀錄逐項回應？不會向任何地方傳送資料。">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 14px 56px}
+h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.1rem;margin:1.2em 0 .4em}
+.mute{color:var(--mute);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.day{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);font-weight:700}
+.from{color:var(--mute);font-size:.9rem}
+.ask{font-weight:600;margin:.4em 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button{color:#0c1512}button.ghost{color:var(--accent)}}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.track i{display:block;height:100%;background:var(--accent);width:0}
+.hidden{display:none}
+.row{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.row b{min-width:3.4em}
+.ok{color:var(--good)}.part{color:var(--warn)}.no{color:var(--bad)}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem}
+.langbar{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);margin:0 0 14px}.langbar a{color:var(--accent)}
+.terms li{margin:.4em 0}.terms{padding-left:1.2em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">這個工具需要 JavaScript 才能運行。無論如何，都不會向任何地方傳送資料。</p></noscript>
+<main>
+<div class="langbar" role="note">其他語言版本：<a href="../dry-run.html" hreflang="en" lang="en">English</a> · <a href="../fr/dry-run.html" hreflang="fr" lang="fr">Français</a> · <a href="../de/dry-run.html" hreflang="de" lang="de">Deutsch</a> · <a href="../es/dry-run.html" hreflang="es" lang="es">Español</a> · <a href="../ja/dry-run.html" hreflang="ja" lang="ja">日本語</a> · <a href="../zh-tw/dry-run.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="../zh-cn/dry-run.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>。這些是機器翻譯，尚未經母語人士核對；如有歧異，以英文頁面為準。</div>
+<p class="mute"><a href="index.html">所有工具</a></p>
+<h1>14日演練</h1>
+<p>收到一項索償。有人說你的 人工智能系統在某個日期做了某件事，並造成了損害。其後14日內陸續收到十項要求。逐項誠實回答：你今日能否憑現有的紀錄把它交出，而無需事後重建任何東西？</p>
+<p class="mute">開始前，先選一個真實的系統和一個真實的日期。十分鐘。無需帳戶，沒有追蹤，沒有任何內容會離開這個頁面。這是一個思考演習，並非法律意見。</p>
+<div id="setup" class="card">
+  <label for="sys"><b>是哪個系統，哪一日？</b>（只留在這個頁面，只會用於你複製的摘要）</label><br>
+  <input id="sys" type="text" style="width:100%;margin-top:6px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit" placeholder="例如：客戶支援聊天機械人，3月3日的退款決定">
+  <div class="btns"><button id="go">開始計時</button></div>
+</div>
+<div id="play" class="hidden">
+  <div class="track" aria-hidden="true"><i id="prog"></i></div>
+  <p class="mute" id="count"></p>
+  <div class="card" aria-live="polite">
+    <div class="day" id="d"></div><div class="from" id="f"></div>
+    <p class="ask" id="a"></p><p class="mute" id="w"></p>
+    <div class="btns">
+      <button data-v="2">是，我今日可以交出</button>
+      <button class="ghost" data-v="1">部分可以，或我需要重建它</button>
+      <button class="ghost" data-v="0">否</button>
+    </div>
+  </div>
+</div>
+<div id="end" class="hidden" tabindex="-1" aria-live="polite">
+  <h2>第14日：你能交出甚麼</h2>
+  <p class="band" id="verdict" style="font-weight:700;font-size:1.2rem"></p>
+  <div id="rows"></div>
+  <h2>你首先要處理的三項修正</h2>
+  <div id="fixes"></div>
+  <div class="btns"><button id="copy">複製摘要</button><button class="ghost" id="again">再做一次</button></div>
+  <pre id="sum" class="hidden"></pre>
+  <p class="mute">想為某個缺口找人再看一遍？請電郵至 <b>hello@sts-forensics.com</b>。只可發送已去除敏感資料的缺口清單，切勿發送真實事件的機密細節，也不要發送任何會洩露安全弱點或你的系統架構的內容。這是免費的審閱，不設任何責任。StS Forensics。</p>
+</div>
+<p class="mute" style="margin-top:28px">這個演習的設計基於一個想法：紀錄在爭議中，只有在齊全、未被篡改、並與行動掛鈎時才有用，而且你要能證明這三點。《產品責任指令》（EU）2024/2853是這個問題越來越常被問到的原因之一：它適用於在2026年12月8日之後投放市場或投入服務的產品，而該指令對產品的定義包括軟件（《官方公報》最初寫的是12月9日，2026年5月7日的勘誤更正了這一點；2026年12月9日是成員國轉化為國內法的日期）。這是歐盟法律，並非自動成為英國法律。第9條涉及由法院命令披露相關證據，範圍限於必要和相稱的部分；第10(2)條規定，如被告未能披露這類證據，即推定產品有缺陷，被告可以反駁這項推定。這些條文已對照 EUR-Lex 上的綜合文本核實（已套用2026年5月7日的勘誤）；前言（recitals）沒有閱讀。這是資訊，並非法律意見。</p>
+<p class="mute">StS Forensics 的免費工具。條款及私隱：<a href="./#terms">請見主頁</a>。</p><p class="mute">版本 0.2.0-zh-hk（機器翻譯草稿），2026年12月11日。本文為英文版的翻譯，如有歧異，以英文版為準。</p>
+</main>
+<script>
+(function(){
+"use strict";
+var INJ=[
+{day:"第0日",from:"你的行政總裁",ask:"事發時，運行中的確切是哪個版本的模型、提示和設定？",why:"如果每項行動都沒有版本標記，你可能只能說出今日正在運行的是甚麼。"},
+{day:"第1日",from:"你的保險公司",ask:"請依次顯示系統在該日期為這一位客戶實際做過的事的日誌。",why:"混雜了不同客戶，或只有摘要的日誌，很難交出。"},
+{day:"第2日",from:"你的律師",ask:"請證明自該日期以來，沒有人編輯過那份日誌。",why:"哈希鏈或外部時間戳，可以顯示紀錄在寫入後沒有被編輯。單靠普通資料庫，通常做不到。兩者都不能顯示沒有任何內容缺失。"},
+{day:"第3日",from:"你的律師",ask:"請證明日誌載有當日的每一項行動，沒有遺漏任何一項。",why:"齊全是最難的一點。編輯可以被偵測到；缺失的紀錄通常偵測不到，除非另外保存第二個來源。"},
+{day:"第4日",from:"索償人一方",ask:"請給我們系統看到的輸入和產生的輸出，而不是你們對它們的摘要。",why:"原始的輸入和輸出可能包含個人資料，所以你需要知道它們在哪裏，以及誰可以開啟。"},
+{day:"第6日",from:"你的技術總監",ask:"是誰或甚麼批准或推翻了該項決定，記錄在哪裏？",why:"沒有留下紀錄的人手覆核步驟，無法證明確曾發生。"},
+{day:"第8日",from:"你的供應商",ask:"對於同樣的呼叫，你的模型或工具供應商在他們那邊記錄了甚麼？他們會交出來嗎？",why:"你的紀錄和他們的紀錄應該吻合。請查看合約對取得他們的紀錄有何規定。"},
+{day:"第10日",from:"你的監管機構或核數師",ask:"請出示你的保存規則，並證明這段期間有遵守。",why:"保存政策只存在於紙面上，而刪除沒有被記錄，是很難辯護的。"},
+{day:"第12日",from:"對方的專家",ask:"外人能否用他們自己的工具重新核查你的日誌，而無需你的員工運行任何東西？",why:"如果只有你自己的系統才能讀取和驗證，對方會問為甚麼要信任它。"},
+{day:"第14日",from:"法院或你的董事會",ask:"請交出一整套資料：日誌、版本、批准、紀錄未被篡改的證據，以及你所擁有的、能證明沒有缺漏的最佳證據。準備好了嗎？",why:"這是以上各日的總和。之前缺少的任何東西，在這裏也同樣缺少。"}
+];
+var FIX={0:"在每項行動發生的一刻，為它標上模型版本、提示版本和設定。",
+1:"為每宗個案或每位客戶保存一份有序的日誌，在當時寫入，而不是事後重建。",
+2:"加入防篡改證據：哈希鏈，或對定期的頂端哈希加上外部時間戳。",
+3:"為同一批行動另外保存第二份獨立紀錄（例如供應商的，或代理運行環境自己的），並按時間表作比對。",
+4:"連同存取規則一併儲存原始的輸入和輸出，並清楚誰可以開啟。",
+5:"把每項批准和推翻都記為獨立的一條，並註明是誰或甚麼做的。",
+6:"以書面向每個供應商查問他們記錄了甚麼、你可以取得甚麼。",
+7:"除了保存規則，也要記錄刪除，這樣缺口才能被解釋。",
+8:"寫下外人如何重新核查日誌，並與團隊以外的人測試一次。",
+9:"把整套資料作為演練組裝一次，然後註明日期，並保留清單。"};
+var i=0,sc=[],sysname="";
+var $=function(id){return document.getElementById(id)};
+function show(){var n=INJ[i];$("d").textContent=n.day;$("f").textContent="來自："+n.from;$("a").textContent=n.ask;$("w").textContent="為何有此一問："+n.why;
+ $("count").textContent="第"+(i+1)+"項要求，共"+INJ.length+"項";$("prog").style.width=(i/INJ.length*100)+"%";}
+$("go").onclick=function(){sysname=$("sys").value.trim();$("setup").classList.add("hidden");$("play").classList.remove("hidden");i=0;sc=[];show();};
+document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){sc.push(+b.getAttribute("data-v"));i++;if(i>=INJ.length)finish();else show();};});
+function finish(){
+ $("play").classList.add("hidden");$("end").classList.remove("hidden");$("end").focus();
+ var tot=sc.reduce(function(a,b){return a+b},0),yes=sc.filter(function(v){return v===2}).length;
+ $("verdict").textContent=INJ.length+"項中有"+yes+"項今日已可交出。"+(yes>=8?"按你自己的說法，缺口不多。":yes>=5?"參差：這些缺口是可以補救的。":"風險外露：請由首三項修正入手。");
+ var rows=$("rows");rows.textContent="";
+ sc.forEach(function(v,k){var r=document.createElement("div");r.className="row";var b=document.createElement("b");b.textContent=INJ[k].day;var t=document.createElement("span");t.className=v===2?"ok":v===1?"part":"no";t.textContent=(v===2?"已備妥：":v===1?"部分：":"欠缺：")+INJ[k].ask;r.appendChild(b);r.appendChild(t);rows.appendChild(r);});
+ var order=sc.map(function(v,k){return{v:v,k:k}}).filter(function(x){return x.v<2}).sort(function(a,b){return a.v-b.v||a.k-b.k}).slice(0,3);
+ var fx=$("fixes");fx.textContent="";
+ if(!order.length){fx.textContent="沒有標記任何項目。請以另一個系統或日期再做一次，並把其中一項答案真的製作出來測試。";}
+ order.forEach(function(x){var p=document.createElement("div");p.className="card";p.textContent=INJ[x.k].day+": "+FIX[x.k];fx.appendChild(p);});
+ var lines=["14日演練"+(sysname?"：「"+sysname+"」":""),INJ.length+"項中有"+yes+"項今日已備妥",""];
+ sc.forEach(function(v,k){lines.push(INJ[k].day+" | "+(v===2?"已備妥":v===1?"部分":"欠缺")+" | "+INJ[k].ask);});
+ lines.push("","自我評估。並非法律意見。");$("sum").textContent=lines.join("\n");
+ $("prog").style.width="100%";
+}
+$("copy").onclick=function(){var pre=$("sum");pre.classList.remove("hidden");var t=pre.textContent;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$("copy").textContent="已複製"},function(){sel(pre)});}else sel(pre);};
+function sel(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);$("copy").textContent="已選取，請按複製";}
+$("again").onclick=function(){$("end").classList.add("hidden");$("sum").classList.add("hidden");$("copy").textContent="複製摘要";$("setup").classList.remove("hidden");};
+})();
+</script>
+</body>
+</html>

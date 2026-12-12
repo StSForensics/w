@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://stsforensics.github.io/w/free-tools-beta/es/evidence-check.html">
+<meta property="og:title" content="Revisión de registros de IA: ¿podría demostrar que el registro de su sistema de IA está completo?">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisión de registros de IA: ¿podría demostrar que el registro de su sistema de IA está completo?</title>
+<meta name="description" content="Una autoevaluación gratuita de 3 minutos. Doce preguntas sobre si el registro de lo que hizo su sistema de IA resistiría una impugnación. Se ejecuta en su navegador. No se envía nada a ningún sitio.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 14px 56px}
+h1{font-size:1.5rem;margin:.3em 0}
+h2{font-size:1.1rem;margin:1.2em 0 .4em}
+.mute{color:var(--mute);font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.q .area{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.q p{margin:.3em 0 .6em;font-weight:600}
+.ans{display:flex;gap:6px;flex-wrap:wrap}
+.ans label{border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;background:var(--bg)}
+.ans input{position:absolute;opacity:0}
+.ans input:checked+span{font-weight:700}
+.ans label:has(input:checked){border-color:var(--accent);background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.ans label:has(input:checked){color:#0c1512}}
+.ans label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+button.btn,a.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block;margin:6px 6px 0 0}
+button.btn.ghost,a.btn.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button.btn,a.btn{color:#0c1512}button.btn.ghost,a.btn.ghost{color:var(--accent)}}
+button:disabled{opacity:.5;cursor:not-allowed}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.area-row{margin:10px 0}
+.area-row b{display:flex;justify-content:space-between;font-weight:600}
+.gap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:10px 12px;margin:8px 0}
+.gap small{display:block;color:var(--mute)}
+.hidden{display:none}
+.band{font-size:1.25rem;font-weight:700;margin:.2em 0}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem}
+footer{margin-top:28px;color:var(--mute);font-size:.85rem}
+@media print{button,a.btn,#form,.noprint{display:none!important}body{background:#fff;color:#000}}
+.langbar{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);margin:0 0 14px}.langbar a{color:var(--accent)}
+.terms li{margin:.4em 0}.terms{padding-left:1.2em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">Esta herramienta necesita JavaScript para mostrar sus preguntas. En cualquier caso, no se envía nada a ningún sitio.</p></noscript>
+<main>
+<div class="langbar" role="note">Disponible también en: <a href="../evidence-check.html" hreflang="en" lang="en">English</a> · <a href="../fr/evidence-check.html" hreflang="fr" lang="fr">Français</a> · <a href="../de/evidence-check.html" hreflang="de" lang="de">Deutsch</a> · <a href="../ja/evidence-check.html" hreflang="ja" lang="ja">日本語</a> · <a href="../zh-hk/evidence-check.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="../zh-tw/evidence-check.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="../zh-cn/evidence-check.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>. Esta es una traducción automática que aún no ha revisado un hablante nativo; prevalece la versión en inglés.</div>
+<h1>Revisión de registros de IA</h1>
+<p class="mute">Doce preguntas, unos tres minutos. La pregunta que plantea: si alguien impugnara lo que hizo su sistema de IA, ¿podría demostrar que el registro está completo y no ha sido alterado? Las respuestas se quedan en esta página. No se envía ni se guarda nada.</p>
+
+<form id="form" autocomplete="off"></form>
+<button class="btn" id="go" type="button" disabled>Mostrar mi resultado</button>
+<span class="mute" id="left"></span>
+
+<section id="result" class="hidden" aria-live="polite">
+  <h2>Su resultado</h2>
+  <div class="band" id="band"></div>
+  <p class="mute" id="bandnote"></p>
+  <div id="areas"></div>
+  <h2>Sus tres mayores brechas, con un primer paso gratuito para cada una</h2>
+  <div id="gaps"></div>
+  <h2>Copiar o imprimir</h2>
+  <pre id="summary"></pre>
+  <button class="btn ghost" id="copy" type="button">Copiar resumen</button>
+  <button class="btn ghost" id="print" type="button">Imprimir</button>
+
+  <h2>Qué sigue</h2>
+  <p>Esta revisión es una autoevaluación. No puede ver sus sistemas. Si quiere una segunda opinión sobre un sistema, se está preparando un breve diagnóstico escrito que todavía no está a la venta. Díganos que le interesa y le escribiremos cuando abra.</p>
+  <a class="btn" id="mail" href="#">Mostrar interés por correo</a>
+  <span class="mute" id="mailtxt"></span>
+  <a class="btn ghost" href="missing-log.html">Jugar el acertijo de hoy</a>
+</section>
+
+<footer>
+  <p><b>Lo que esto no es.</b> No es asesoramiento jurídico, una prueba de cumplimiento ni una auditoría. Una puntuación alta no significa que cumpla ninguna ley o norma, y una puntuación baja no significa que incumpla alguna. Pregunta por registros, no por la seguridad de su producto.</p>
+  <p><b>Por qué estas preguntas.</b> La Directiva de la UE sobre responsabilidad por productos defectuosos (2024/2853) se aplica a los productos, que define de modo que incluyen el software, introducidos en el mercado o puestos en servicio después del 8 de diciembre de 2026. El Diario Oficial indicó primero el 9 de diciembre y una corrección de errores del 7 de mayo de 2026 lo rectificó; el 9 de diciembre de 2026 es la fecha límite en que los Estados miembros deben transponerla. Es Derecho de la UE, no Derecho del Reino Unido de forma automática. El artículo 9 obliga a los Estados miembros a permitir que un demandante que acredite una reclamación plausible pida a un tribunal nacional que ordene al demandado exhibir las pruebas pertinentes que obren en su poder, limitado a lo necesario y proporcionado, con protección de los secretos comerciales. Con arreglo al artículo 10(2), se presume el carácter defectuoso cuando el demandado no exhibe esas pruebas, y el demandado puede refutar esa presunción (artículo 10(5)). El artículo 2(2) excluye el software libre y de código abierto desarrollado o suministrado fuera del ámbito de una actividad comercial. Los artículos 2, 9, 10 y 22 se comprobaron con el texto consolidado en EUR-Lex (versión del 18 de noviembre de 2024, aplicada la corrección de errores del 7 de mayo de 2026). No se leyeron los considerandos, por lo que aquí no se trata cómo contempla la Directiva los sistemas de IA en concreto. Esto es información, no asesoramiento jurídico.</p>
+  <p>Un juego gratuito de StS Forensics. Creado el 11 de diciembre de 2026. Versión 0.2.0-es (borrador de traducción automática), 11 de diciembre de 2026. Traducción de la versión en inglés, que prevalece. Condiciones y privacidad: <a href="./#terms">en la página principal</a>. Se agradecen los comentarios.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var CONTACT_EMAIL="hello@sts-forensics.com";;
+
+var Q=[
+ {a:"Generación del registro",t:"¿Cada acción que su sistema de IA realiza en nombre de alguien, y no solo sus respuestas, genera un registro de forma automática?",
+  step:"Haga una lista de las acciones que el sistema puede realizar (enviar, cambiar, aprobar, pagar, eliminar). Para cada una, averigüe dónde se escribe el registro. Cualquier acción sin registro es su primera corrección."},
+ {a:"Generación del registro",t:"¿Cada registro indica qué modelo y qué versión, qué instrucciones o política, y qué herramienta o datos se usaban en ese momento?",
+  step:"Tome un registro real y compruebe si un desconocido podría saber qué versión del modelo y qué instrucciones estaban activas entonces. Añada los campos que falten de aquí en adelante."},
+ {a:"Completitud",t:"¿Puede demostrar que no falta ninguna acción, por ejemplo comparando su registro de actividad con un registro independiente como la factura de un proveedor, una pista de auditoría de la plataforma o una transcripción?",
+  step:"Elija una sesión pasada. Cuente las acciones de su registro de actividad y de un registro independiente. Anote cualquier diferencia. Esa única comparación es toda la idea."},
+ {a:"Completitud",t:"Si el componente de registros de actividad falla o se desactiva, ¿se entera usted, y queda registrado el propio hueco?",
+  step:"Desactive el registro en un entorno de prueba durante un minuto y vea quién o qué lo detecta. Si nada lo detecta, añada un señal de latido (heartbeat) que deba aparecer a intervalos fijos."},
+ {a:"Integridad",t:"¿Están protegidos los registros de modo que se notaría si se editara o eliminara alguno, por ejemplo con almacenamiento de solo anexión, una cadena de hashes o marcas de tiempo firmadas?",
+  step:"Pregunte quién puede editar o eliminar hoy un registro y si se notaría. Si no se notaría, active el almacenamiento de escritura única o con versiones en la ubicación del log."},
+ {a:"Integridad",t:"¿Está el acceso de escritura a los registros de actividad separado de las personas que operan el agente?",
+  step:"Haga una lista de quién puede modificar los registros de actividad y de quién ejecuta el agente. Donde las listas se solapen, pase el acceso de escritura a otra persona o sistema."},
+ {a:"Independencia",t:"¿Podría un tercero comprobar sus registros sin depender de su palabra ni de su propio software?",
+  step:"Escriba en una página los pasos de comprobación para que un tercero competente pueda repetirlos con herramientas abiertas. Si no puede, esa es la brecha."},
+ {a:"Independencia",t:"¿Se conserva una copia del registro, o de su última huella, en algún lugar ajeno a sus propios sistemas?",
+  step:"Una vez al día, envíe la última huella del registro de actividad (un hash) a un lugar que usted no pueda editar, como el buzón de un tercero o un servicio de sellado de tiempo."},
+ {a:"Conservación",t:"¿Existe un plazo de conservación escrito para estos registros, elegido teniendo en cuenta el tiempo durante el cual podría presentarse una reclamación?",
+  step:"Anote durante cuánto tiempo podría surgir una reclamación sobre una de las acciones de su IA y fije el plazo de conservación en consecuencia. Consulte a sus propios asesores sobre el plazo que se le aplica."},
+ {a:"Conservación",t:"¿Podría presentar los registros de un incidente concreto en pocos días, en una forma que pueda leer alguien que no sea ingeniero?",
+  step:"Elija un incidente pasado y mida cuánto tarda en preparar un relato legible. La respuesta le dice qué simplificar."},
+ {a:"Exhibición de pruebas",t:"¿Sabe qué registros podrían pedir un tribunal, un regulador o una aseguradora, y quién en su organización se encargaría de la solicitud?",
+  step:"Nombre a una persona. Anote los cinco tipos de registro que reuniría primero. Guarde ambas cosas en un lugar compartido."},
+ {a:"Exhibición de pruebas",t:"¿Ha hecho un simulacro de una solicitud de exhibición de pruebas sobre un incidente pasado?",
+  step:"Trate un incidente antiguo como una solicitud de la otra parte: reúna, compruebe que está completo, entregue. Anote cada punto en que se atascó."}
+];
+var OPT=[["Sí",2],["En parte",1],["No",0],["No estoy seguro",0]];
+var AREAS=["Generación del registro","Completitud","Integridad","Independencia","Conservación","Exhibición de pruebas"];
+var form=document.getElementById("form"),go=document.getElementById("go"),left=document.getElementById("left");
+
+Q.forEach(function(q,i){
+  var d=document.createElement("fieldset");d.className="q";d.style.margin="10px 0";
+  var lg=document.createElement("legend");lg.className="area";lg.style.padding="0";lg.textContent=(i+1)+" de 12, "+q.a;d.appendChild(lg);
+  var p=document.createElement("p");p.id="q"+i;p.textContent=q.t;d.appendChild(p);
+  var row=document.createElement("div");row.className="ans";row.setAttribute("role","radiogroup");row.setAttribute("aria-labelledby","q"+i);
+  OPT.forEach(function(o){
+    var l=document.createElement("label");var r=document.createElement("input");r.type="radio";r.name="q"+i;r.value=o[1];r.dataset.label=o[0];
+    var s=document.createElement("span");s.textContent=o[0];l.appendChild(r);l.appendChild(s);row.appendChild(l);
+    r.addEventListener("change",update);
+  });
+  d.appendChild(row);form.appendChild(d);
+});
+function answered(){var n=0;for(var i=0;i<Q.length;i++){if(form.querySelector('input[name="q'+i+'"]:checked'))n++;}return n;}
+function update(){var n=answered();go.disabled=n<Q.length;left.textContent=n<Q.length?(Q.length-n)+" por responder":"";}
+
+function compute(){
+  var res=[],byArea={};
+  AREAS.forEach(function(a){byArea[a]={sum:0,max:0};});
+  Q.forEach(function(q,i){
+    var c=form.querySelector('input[name="q'+i+'"]:checked');var v=parseInt(c.value,10);
+    res.push({q:q,v:v,label:c.dataset.label});
+    byArea[q.a].sum+=v;byArea[q.a].max+=2;
+  });
+  var total=res.reduce(function(s,r){return s+r.v;},0);
+  return {res:res,byArea:byArea,pct:Math.round(total/(Q.length*2)*100)};
+}
+function band(p){
+  if(p<35)return ["Débil","La mayor parte del registro sería difícil de defender si se impugnara. Elija una de las brechas de abajo y ciérrela esta semana."];
+  if(p<70)return ["Irregular","Tiene una base. Las brechas de abajo son por donde le encontraría una impugnación."];
+  return ["Sólida sobre el papel","Sus respuestas describen una posición fuerte. Es una autoevaluación, así que ponga a prueba una afirmación de su propia lista con un incidente real."];
+}
+function show(){
+  var r=compute(),b=band(r.pct);
+  document.getElementById("band").textContent=b[0]+" ("+r.pct+" de 100, autoevaluado)";
+  document.getElementById("bandnote").textContent=b[1];
+  var areas=document.getElementById("areas");areas.textContent="";
+  AREAS.forEach(function(a){
+    var s=r.byArea[a],pc=Math.round(s.sum/s.max*100);
+    var w=document.createElement("div");w.className="area-row";
+    var h=document.createElement("b");var n=document.createElement("span");n.textContent=a;var v=document.createElement("span");v.textContent=pc+"%";h.appendChild(n);h.appendChild(v);
+    var bar=document.createElement("div");bar.className="bar";var i=document.createElement("i");i.style.width=pc+"%";bar.appendChild(i);
+    w.appendChild(h);w.appendChild(bar);areas.appendChild(w);
+  });
+  var order=r.res.map(function(x,i){return {i:i,v:x.v,l:x.label,q:x.q};}).filter(function(x){return x.v<2;});
+  order.sort(function(a,b){return (a.v-b.v)||(a.i-b.i);});
+  // "No estoy seguro" counts as a gap even though it scores like No; show it first among ties
+  order.sort(function(a,b){return (a.v-b.v)||((b.l==="No estoy seguro")-(a.l==="No estoy seguro"))||(a.i-b.i);});
+  var top=order.slice(0,3),gaps=document.getElementById("gaps");gaps.textContent="";
+  if(!top.length){var none=document.createElement("p");none.textContent="Respondió Sí a todo. Póngalo a prueba: elija un incidente pasado e intente demostrar que el registro está completo.";gaps.appendChild(none);}
+  top.forEach(function(x){
+    var g=document.createElement("div");g.className="gap";
+    var t=document.createElement("b");t.textContent=x.q.a+": "+x.l;g.appendChild(t);
+    var q=document.createElement("div");q.textContent=x.q.t;g.appendChild(q);
+    var s=document.createElement("small");s.textContent="Primer paso gratuito: "+x.q.step;g.appendChild(s);
+    gaps.appendChild(g);
+  });
+  var lines=["Revisión de registros de IA, autoevaluada, "+new Date().toISOString().slice(0,10),"Resultado: "+b[0]+" ("+r.pct+" de 100)",""];
+  AREAS.forEach(function(a){var s=r.byArea[a];lines.push(a+": "+Math.round(s.sum/s.max*100)+"%");});
+  lines.push("");lines.push("Mayores brechas:");
+  top.forEach(function(x){lines.push("- "+x.q.a+" ("+x.l+"): "+x.q.step);});
+  lines.push("");lines.push("Autoevaluado. No es asesoramiento jurídico ni una auditoría. De StS Forensics.");
+  var text=lines.join("\n");document.getElementById("summary").textContent=text;
+  document.getElementById("mailtxt").textContent="o escriba a "+CONTACT_EMAIL;
+  document.getElementById("mail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("Diagnóstico de la Revisión de registros de IA: me interesa");
+  var sec=document.getElementById("result");sec.className="";sec.setAttribute("tabindex","-1");sec.scrollIntoView({behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});sec.focus({preventScroll:true});
+  document.getElementById("copy").onclick=function(){var b2=this;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){b2.textContent="Copiado";});}else{window.prompt("Copie esto:",text);}};
+  document.getElementById("print").onclick=function(){window.print();};
+}
+go.addEventListener("click",show);
+update();
+})();
+</script>
+</body>
+</html>

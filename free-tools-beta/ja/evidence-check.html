@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://stsforensics.github.io/w/free-tools-beta/ja/evidence-check.html">
+<meta property="og:title" content="AI Record Check(AI記録チェック): AIシステムの記録に漏れがないことを示せますか?">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Record Check(AI記録チェック): AIシステムの記録に漏れがないことを示せますか?</title>
+<meta name="description" content="無料の3分間セルフチェックです。AIシステムが行ったことの記録が、誰かに異議を唱えられたときに通用するかどうかを、12の質問で確かめます。ブラウザ上で動作し、何もどこにも送信されません。">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 14px 56px}
+h1{font-size:1.5rem;margin:.3em 0}
+h2{font-size:1.1rem;margin:1.2em 0 .4em}
+.mute{color:var(--mute);font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.q .area{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.q p{margin:.3em 0 .6em;font-weight:600}
+.ans{display:flex;gap:6px;flex-wrap:wrap}
+.ans label{border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;background:var(--bg)}
+.ans input{position:absolute;opacity:0}
+.ans input:checked+span{font-weight:700}
+.ans label:has(input:checked){border-color:var(--accent);background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.ans label:has(input:checked){color:#0c1512}}
+.ans label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+button.btn,a.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block;margin:6px 6px 0 0}
+button.btn.ghost,a.btn.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button.btn,a.btn{color:#0c1512}button.btn.ghost,a.btn.ghost{color:var(--accent)}}
+button:disabled{opacity:.5;cursor:not-allowed}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.area-row{margin:10px 0}
+.area-row b{display:flex;justify-content:space-between;font-weight:600}
+.gap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:10px 12px;margin:8px 0}
+.gap small{display:block;color:var(--mute)}
+.hidden{display:none}
+.band{font-size:1.25rem;font-weight:700;margin:.2em 0}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem}
+footer{margin-top:28px;color:var(--mute);font-size:.85rem}
+@media print{button,a.btn,#form,.noprint{display:none!important}body{background:#fff;color:#000}}
+.langbar{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);margin:0 0 14px}.langbar a{color:var(--accent)}
+.terms li{margin:.4em 0}.terms{padding-left:1.2em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">このツールで質問を表示するには JavaScript が必要です。いずれにせよ、何もどこにも送信されません。</p></noscript>
+<main>
+<div class="langbar" role="note">他の言語でも読めます: <a href="../evidence-check.html" hreflang="en" lang="en">English</a> · <a href="../fr/evidence-check.html" hreflang="fr" lang="fr">Français</a> · <a href="../de/evidence-check.html" hreflang="de" lang="de">Deutsch</a> · <a href="../es/evidence-check.html" hreflang="es" lang="es">Español</a> · <a href="../zh-hk/evidence-check.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="../zh-tw/evidence-check.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="../zh-cn/evidence-check.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>。これらは機械翻訳で、ネイティブの方による確認はまだ行われていません。内容に違いがある場合は英語版が優先されます。</div>
+<h1>AI Record Check(AI記録チェック)</h1>
+<p class="mute">12の質問、所要時間は約3分です。問いはこうです。誰かがAIシステムの行ったことに異議を唱えたとき、その記録に漏れがなく、変更もされていないことを示せますか。回答はこのページの中にとどまります。何も送信も保存もされません。</p>
+
+<form id="form" autocomplete="off"></form>
+<button class="btn" id="go" type="button" disabled>結果を表示する</button>
+<span class="mute" id="left"></span>
+
+<section id="result" class="hidden" aria-live="polite">
+  <h2>診断結果</h2>
+  <div class="band" id="band"></div>
+  <p class="mute" id="bandnote"></p>
+  <div id="areas"></div>
+  <h2>最も大きな不足点3つと、それぞれの無料の最初の一歩</h2>
+  <div id="gaps"></div>
+  <h2>コピーまたは印刷</h2>
+  <pre id="summary"></pre>
+  <button class="btn ghost" id="copy" type="button">要約をコピー</button>
+  <button class="btn ghost" id="print" type="button">印刷</button>
+
+  <h2>次のステップ</h2>
+  <p>このチェックは自己評価です。お使いのシステムの中身を見ることはできません。1つのシステムについて第三者の目で見てほしい場合のために、短い書面の診断を準備中ですが、まだ販売していません。ご関心をお寄せいただければ、開始時にご連絡します。</p>
+  <a class="btn" id="mail" href="#">メールで関心を登録する</a>
+  <span class="mute" id="mailtxt"></span>
+  <a class="btn ghost" href="missing-log.html">今日のパズルを遊ぶ</a>
+</section>
+
+<footer>
+  <p><b>これは何ではないか。</b>法的助言でも、コンプライアンス試験でも、監査でもありません。高得点でも、何らかの法律や基準を満たしているとは限らず、低得点でも、それらに違反しているとは限りません。問うのは記録についてであり、製品の安全性についてではありません。</p>
+  <p><b>これらの質問の理由。</b>EU 製造物責任指令(2024/2853)は、ソフトウェアを含むと定義される製品のうち、2026年12月8日より後に市場に出された、または使用に供されたものに適用されます。官報には当初12月9日と記載されていましたが、2026年5月7日の訂正文書(corrigendum)で修正されました。2026年12月9日は、加盟国が国内法化しなければならない期限です。これは EU 法であり、自動的に英国法になるわけではありません。第9条は、もっともらしい請求を示した請求者が、国内裁判所に対し、被告が保有する関連証拠の開示を命じるよう求められるようにすることを加盟国に義務づけています。開示は必要かつ比例的な範囲に限られ、営業秘密は保護されます。第10条(2)により、被告がそのような証拠の開示を怠った場合は欠陥があるものと推定され、被告はその推定を覆すことができます(第10条(5))。第2条(2)は、商業活動の過程の外で開発または提供された、無償のオープンソースソフトウェアを対象から除いています。第2条、第9条、第10条、第22条は、EUR-Lex の統合版(2024年11月18日版、2026年5月7日の訂正文書を反映)と照合しました。前文(recitals)は読んでいないため、この指令がAIシステムを具体的にどう扱うかは、ここでは扱っていません。これは情報であり、法的助言ではありません。</p>
+  <p>StS Forensics による無料のゲームです。2026年12月11日作成。ベータ版。利用規約とプライバシー: <a href="./#terms">メインページ</a>をご覧ください。ご意見をお待ちしています。</p><p class="mute">バージョン0.2.0-ja(機械翻訳の下訳)、2026年12月11日。英語版の翻訳であり、英語版が優先されます。</p>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var CONTACT_EMAIL="hello@sts-forensics.com";;
+
+var Q=[
+ {a:"記録の取得",t:"AIシステムが誰かに代わって行うすべての操作は、回答だけでなく操作そのものも、自動的に記録されますか?",
+  step:"システムが行える操作(送信、変更、承認、支払い、削除)を書き出します。それぞれについて、記録がどこに書かれるかを確認してください。記録のない操作が、最初に直すべき点です。"},
+ {a:"記録の取得",t:"各記録には、そのときに使われていたモデルとバージョン、指示またはポリシー、ツールまたはデータが示されていますか?",
+  step:"実際の記録を1件選び、第三者が、そのときどのモデルバージョンとどの指示が有効だったかを読み取れるか確かめてください。足りない項目は、今後の記録に追加します。"},
+ {a:"網羅性",t:"たとえばログを、提供元の請求書、プラットフォームの監査証跡、やり取りの履歴といった独立した記録と突き合わせて、操作の欠落がないことを示せますか?",
+  step:"過去のセッションを1つ選びます。ログと独立した記録で、操作の件数を数えてください。差があれば書き留めます。この1回の突き合わせが、考え方のすべてです。"},
+ {a:"網羅性",t:"ログ記録の仕組みが故障したり、オフにされたりした場合、それに気づけますか。また、その空白自体が記録されますか?",
+  step:"テスト環境でログ記録を1分間オフにして、誰または何が気づくか確かめてください。何も気づかないなら、一定の間隔で必ず現れるハートビート記録を追加します。"},
+ {a:"改ざん検知",t:"記録は、編集や削除があれば気づけるように守られていますか。たとえば追記専用のストレージ、ハッシュチェーン、署名付きタイムスタンプなどです。",
+  step:"現時点で誰が記録を編集または削除できるか、そしてそれが分かるかを確認してください。分からないなら、ログの保存場所で書き込み一度きり、またはバージョン管理付きのストレージを有効にします。"},
+ {a:"改ざん検知",t:"ログへの書き込み権限は、エージェントを運用する人とは分けられていますか?",
+  step:"ログを変更できる人と、エージェントを運用する人を書き出します。重なっているところでは、ログの書き込み権限を別の人または別の仕組みに移してください。"},
+ {a:"独立性",t:"外部の第三者が、あなたの言葉やあなたのソフトウェアに頼らずに、記録を確認できますか?",
+  step:"確認の手順を1ページにまとめ、力量のある外部の人が公開されたツールで再現できるようにします。それができないなら、そこが不足点です。"},
+ {a:"独立性",t:"記録のコピー、またはその最新のフィンガープリントは、自社のシステムの外に保管されていますか?",
+  step:"1日1回、最新のログのフィンガープリント(ハッシュ)を、自分では編集できない場所、たとえば第三者のメールボックスやタイムスタンプサービスに送ってください。"},
+ {a:"保存期間",t:"これらの記録について、請求が起こされうる期間を考慮して決めた、文書化された保存期間はありますか?",
+  step:"AIの操作についての請求が、どれくらいの期間にわたって起こりうるかを書き出し、それに合わせて保存期間を設定します。ご自身に適用される期間は、ご自身の顧問にお尋ねください。"},
+ {a:"保存期間",t:"特定の1件の出来事について、記録を数日以内に、エンジニアでない人が読める形で用意できますか?",
+  step:"過去の出来事を1件選び、読める形の説明を用意するのにかかる時間を計ってください。その結果が、何を簡素にすべきかを教えてくれます。"},
+ {a:"開示",t:"裁判所、規制当局、保険会社がどの記録を求めうるか、そして組織内で誰がその要求に対応するかを把握していますか?",
+  step:"担当者を1人決めます。その人が最初に取り出す記録の種類を5つ書き出します。両方を共有の場所に置いてください。"},
+ {a:"開示",t:"過去の出来事1件について、開示要求の予行演習をしたことがありますか?",
+  step:"古い出来事を1件、相手側からの要求だと見立てて、集め、漏れがないか確認し、引き渡します。つまずいた箇所をすべて書き留めてください。"}
+];
+var OPT=[["はい",2],["一部",1],["いいえ",0],["わからない",0]];
+var AREAS=["記録の取得","網羅性","改ざん検知","独立性","保存期間","開示"];
+var form=document.getElementById("form"),go=document.getElementById("go"),left=document.getElementById("left");
+
+Q.forEach(function(q,i){
+  var d=document.createElement("fieldset");d.className="q";d.style.margin="10px 0";
+  var lg=document.createElement("legend");lg.className="area";lg.style.padding="0";lg.textContent="12問中 "+(i+1)+" 問目、"+q.a;d.appendChild(lg);
+  var p=document.createElement("p");p.id="q"+i;p.textContent=q.t;d.appendChild(p);
+  var row=document.createElement("div");row.className="ans";row.setAttribute("role","radiogroup");row.setAttribute("aria-labelledby","q"+i);
+  OPT.forEach(function(o){
+    var l=document.createElement("label");var r=document.createElement("input");r.type="radio";r.name="q"+i;r.value=o[1];r.dataset.label=o[0];
+    var s=document.createElement("span");s.textContent=o[0];l.appendChild(r);l.appendChild(s);row.appendChild(l);
+    r.addEventListener("change",update);
+  });
+  d.appendChild(row);form.appendChild(d);
+});
+function answered(){var n=0;for(var i=0;i<Q.length;i++){if(form.querySelector('input[name="q'+i+'"]:checked'))n++;}return n;}
+function update(){var n=answered();go.disabled=n<Q.length;left.textContent=n<Q.length?"あと "+(Q.length-n)+" 問":"";}
+
+function compute(){
+  var res=[],byArea={};
+  AREAS.forEach(function(a){byArea[a]={sum:0,max:0};});
+  Q.forEach(function(q,i){
+    var c=form.querySelector('input[name="q'+i+'"]:checked');var v=parseInt(c.value,10);
+    res.push({q:q,v:v,label:c.dataset.label});
+    byArea[q.a].sum+=v;byArea[q.a].max+=2;
+  });
+  var total=res.reduce(function(s,r){return s+r.v;},0);
+  return {res:res,byArea:byArea,pct:Math.round(total/(Q.length*2)*100)};
+}
+function band(p){
+  if(p<35)return ["要改善","異議を唱えられた場合、記録の大部分は守りにくいでしょう。下の不足点を1つ選び、今週中に埋めてください。"];
+  if(p<70)return ["部分的に整備","土台はあります。下の不足点が、異議を唱えられたときに突かれる箇所です。"];
+  return ["書面上は十分","回答からは、強い状態にあることがうかがえます。ただし自己評価ですので、ご自身のリストから主張を1つ選び、実際の出来事で試してください。"];
+}
+function show(){
+  var r=compute(),b=band(r.pct);
+  document.getElementById("band").textContent=b[0]+"(自己評価、100点中 "+r.pct+" 点)";
+  document.getElementById("bandnote").textContent=b[1];
+  var areas=document.getElementById("areas");areas.textContent="";
+  AREAS.forEach(function(a){
+    var s=r.byArea[a],pc=Math.round(s.sum/s.max*100);
+    var w=document.createElement("div");w.className="area-row";
+    var h=document.createElement("b");var n=document.createElement("span");n.textContent=a;var v=document.createElement("span");v.textContent=pc+"%";h.appendChild(n);h.appendChild(v);
+    var bar=document.createElement("div");bar.className="bar";var i=document.createElement("i");i.style.width=pc+"%";bar.appendChild(i);
+    w.appendChild(h);w.appendChild(bar);areas.appendChild(w);
+  });
+  var order=r.res.map(function(x,i){return {i:i,v:x.v,l:x.label,q:x.q};}).filter(function(x){return x.v<2;});
+  order.sort(function(a,b){return (a.v-b.v)||(a.i-b.i);});
+  // "Not sure" counts as a gap even though it scores like No; show it first among ties
+  order.sort(function(a,b){return (a.v-b.v)||((b.l==="わからない")-(a.l==="わからない"))||(a.i-b.i);});
+  var top=order.slice(0,3),gaps=document.getElementById("gaps");gaps.textContent="";
+  if(!top.length){var none=document.createElement("p");none.textContent="すべて「はい」と答えました。試してみましょう。過去の出来事を1件選び、記録に漏れがないことを実際に証明してみてください。";gaps.appendChild(none);}
+  top.forEach(function(x){
+    var g=document.createElement("div");g.className="gap";
+    var t=document.createElement("b");t.textContent=x.q.a+": "+x.l;g.appendChild(t);
+    var q=document.createElement("div");q.textContent=x.q.t;g.appendChild(q);
+    var s=document.createElement("small");s.textContent="無料の最初の一歩: "+x.q.step;g.appendChild(s);
+    gaps.appendChild(g);
+  });
+  var lines=["AI Record Check(AI記録チェック)、自己評価、"+new Date().toISOString().slice(0,10),"結果: "+b[0]+"(100点中 "+r.pct+" 点)",""];
+  AREAS.forEach(function(a){var s=r.byArea[a];lines.push(a+": "+Math.round(s.sum/s.max*100)+"%");});
+  lines.push("");lines.push("最も大きな不足点:");
+  top.forEach(function(x){lines.push("- "+x.q.a+"("+x.l+"): "+x.q.step);});
+  lines.push("");lines.push("自己評価です。法的助言でも監査でもありません。StS Forensics より。");
+  var text=lines.join("\n");document.getElementById("summary").textContent=text;
+  document.getElementById("mailtxt").textContent="または次のアドレスへご連絡ください: "+CONTACT_EMAIL;
+  document.getElementById("mail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("AI Record Check diagnostic, register interest");
+  var sec=document.getElementById("result");sec.className="";sec.setAttribute("tabindex","-1");sec.scrollIntoView({behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});sec.focus({preventScroll:true});
+  document.getElementById("copy").onclick=function(){var b2=this;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){b2.textContent="コピーしました";});}else{window.prompt("こちらをコピーしてください:",text);}};
+  document.getElementById("print").onclick=function(){window.print();};
+}
+go.addEventListener("click",show);
+update();
+})();
+</script>
+</body>
+</html>

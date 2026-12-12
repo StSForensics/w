@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://stsforensics.github.io/w/free-tools-beta/zh-cn/missing-log.html">
+<meta property="og:title" content="缺失的日志：关于 AI 记录的每日谜题">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>缺失的日志：关于 AI 记录的每日谜题</title>
+<meta name="description" content="免费的每日谜题。一个 AI 智能体的日志看起来没问题，真的没问题吗？找出断点、说谎的时钟或缺失的结尾。无需注册，无跟踪。">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 14px 48px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+h1{font-size:1.5rem;margin:.2em 0}
+.meta{color:var(--mute);font-size:.9rem}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.story b{color:var(--accent)}
+.task{font-weight:600;margin:12px 0 8px}
+.board{display:flex;flex-direction:column;gap:6px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;text-align:left;color:inherit;font:inherit;width:100%;cursor:pointer}
+.row:focus-visible,.opt:focus-visible,button.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row .top{display:flex;gap:10px;font-family:var(--mono);font-size:.82rem;color:var(--mute)}
+.row .act{margin:2px 0}
+.row .chain{font-family:var(--mono);font-size:.78rem;color:var(--mute)}
+.row.wrong{border-color:var(--bad);opacity:.7}
+.row.right{border-color:var(--good);box-shadow:0 0 0 2px var(--good) inset}
+.row.reveal{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn) inset}
+.row[disabled]{cursor:default}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.col h3{font-size:.85rem;margin:6px 0;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.85rem;margin:4px 6px 4px 0;background:var(--card)}
+.badge.ok{border-color:var(--good);color:var(--good)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opt{border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;border-radius:8px;padding:10px 12px;text-align:left;cursor:pointer}
+.opt.wrong{border-color:var(--bad);opacity:.7}.opt.right{border-color:var(--good);box-shadow:0 0 0 2px var(--good) inset}
+.fb{min-height:1.6em;margin:10px 0;font-weight:600}
+.fb.bad{color:var(--bad)}.fb.good{color:var(--good)}
+.after{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+.after h2{font-size:1.05rem;margin:0 0 6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button.btn,a.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.btn.ghost,a.btn.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button.btn,a.btn{color:#0c1512}button.btn.ghost,a.btn.ghost{color:var(--accent)}}
+footer{margin-top:28px;color:var(--mute);font-size:.85rem}
+.hidden{display:none}
+.langbar{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);margin:0 0 14px}.langbar a{color:var(--accent)}
+.terms li{margin:.4em 0}.terms{padding-left:1.2em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">此工具需要 JavaScript 才能运行。无论是否运行，都不会向任何地方发送任何内容。</p></noscript>
+<main>
+<div class="langbar" role="note">其他语言版本：<a href="../missing-log.html" hreflang="en" lang="en">English</a> · <a href="../fr/missing-log.html" hreflang="fr" lang="fr">Français</a> · <a href="../de/missing-log.html" hreflang="de" lang="de">Deutsch</a> · <a href="../es/missing-log.html" hreflang="es" lang="es">Español</a> · <a href="../ja/missing-log.html" hreflang="ja" lang="ja">日本語</a> · <a href="../zh-hk/missing-log.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="../zh-tw/missing-log.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a>。这些是机器翻译，尚未经母语人士核对；以英文页面为准。</div>
+<header>
+  <h1>缺失的日志</h1>
+  <div class="meta"><span id="num"></span> <span id="streak"></span></div>
+</header>
+<p class="meta">一个 AI 智能体留下了一份日志，有人要依赖它。您的任务：判断这份日志能否用来支持下面的说法。</p>
+
+<section class="story" id="story" aria-live="polite"></section>
+<div class="task" id="task"></div>
+<div id="board" class="board"></div>
+<div id="opts" class="opts"></div>
+<div id="fb" class="fb" role="status" aria-live="polite"></div>
+<section id="after" class="after hidden"></section>
+
+<footer>
+  <p>StS Forensics 制作的免费游戏。这里的每家公司、每个人和每份日志都是虚构的。游戏中的哈希只是一个玩具级校验值，方便您看清各条之间的链接；真实的日志使用正规的密码学。您在这里的任何操作都不会被发送到任何地方。您的连续记录只保存在您自己的浏览器中。</p>
+  <p>在展示独立记录的谜题中，这份记录由游戏自己生成，用作教学手段。这是一个关于记录的游戏，不构成法律意见。条款与隐私：<a href="./#terms">见主页</a>。版本 0.2.0-zh-cn（机器翻译草稿），2026 年 12 月 11 日。本页翻译自英文版，以英文版为准。</p>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+var START = Date.UTC(2026, 11, 11); // puzzle number 1 is 11 Dec 2026
+var MAX_TRIES = 3;
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return ("00000000"+h.toString(16)).slice(-8);}
+function pad(n){return (n<10?"0":"")+n;}
+function hhmm(min){return pad(Math.floor(min/60)%24)+":"+pad(min%60);}
+
+var ACTIONS=["读取客户记录 4417","查看退款政策","批准退款 120.00","给客户发邮件，模板 R2","更新价目表 v18","导出每周报告","调用支付服务，退款","关闭工单 8812","读取客户记录 5102","标记账户待审核","发送付款提醒","在案件档案中写备注","查询发货状态","更改收货地址","发放积分抵扣","归档旧工单"];
+var ACTORS=["agent-07","agent-07","agent-07","scheduler"];
+var CLAIMS=[
+ "Northwind Credit（虚构的贷款机构）称，其智能体在退款被拒后从未调用支付服务。",
+ "Harbour & Finch（虚构的零售商）称，其智能体从未在没有请求的情况下更改客户的地址。",
+ "Quillon Care（虚构的诊所网络）称，其智能体从未在办公时间之外导出报告。",
+ "Tallow Freight（虚构的承运商）称，其智能体从未在客户回复之前关闭工单。",
+ "Brindle Mutual（虚构的保险公司）称，其智能体从未发放超出限额的抵扣。"
+];
+
+var TYPES={
+ 1:{name:"找出断点",task:"点选第一条与上一条衔接不上的记录行。"},
+ 2:{name:"检查时钟",task:"每一处链接都对得上，但仍有一行有问题。请点选它。"},
+ 3:{name:"悄无声息的结尾",task:"链条校验通过，但独立记录对不上。发生了什么？"},
+ 4:{name:"被跳过的回执",task:"回执已串成链且顺序正确。请点选从未开具回执的那个操作。"},
+ 5:{name:"一切正常？",task:"回答之前请仔细看。有没有什么问题？"}
+};
+var ROTATION=[1,4,2,3,5,4,1];
+
+function buildRows(rng,n,startSeq,startMin){
+  for(var attempt=0;attempt<50;attempt++){
+    var rows=[],prev="00000000",min=startMin,seq=startSeq,used={};
+    for(var i=0;i<n;i++){
+      var actor=ACTORS[Math.floor(rng()*ACTORS.length)];
+      var act=ACTIONS[Math.floor(rng()*ACTIONS.length)];
+      min+=1+Math.floor(rng()*4);
+      var r={seq:seq+i,min:min,actor:actor,act:act,prev:prev};
+      r.salt=attempt;
+      r.hash=fnv([r.seq,hhmm(r.min),r.actor,r.act,r.prev].join("|")+"#"+r.salt);
+      prev=r.hash;rows.push(r);
+    }
+    var ok=true;rows.forEach(function(r){var k=r.hash.slice(0,4);if(used[k]){ok=false;}used[k]=1;});
+    if(ok)return rows;
+  }
+  return rows;
+}
+function rehashFrom(rows,from,salt){
+  for(var i=from;i<rows.length;i++){
+    rows[i].prev=i===0?"00000000":rows[i-1].hash;
+    rows[i].hash=fnv([rows[i].seq,hhmm(rows[i].min),rows[i].actor,rows[i].act,rows[i].prev].join("|")+"#"+rows[i].salt);
+  }
+}
+
+// generate(n) returns a pure data object, so it can be tested without a page.
+function generate(num){
+  var rng=mulberry32(num*7919+13);
+  var type=ROTATION[(num-1)%7];
+  var big=((num-1)%7>=5);
+  var n=big?10:8;
+  var startSeq=100+Math.floor(rng()*800);
+  var startMin=8*60+Math.floor(rng()*90);
+  var claim=CLAIMS[Math.floor(rng()*CLAIMS.length)];
+  var p={num:num,type:type,claim:claim,rows:null,witness:null,options:null,answer:null,why:"",shownCount:null,witnessCount:null};
+  var salt=0;
+  // find the salt used by buildRows so edits can re-hash consistently
+  function mk(){var rr=buildRows(rng,n,startSeq,startMin);return rr;}
+
+  if(type===1){
+    var rows=mk(),m=2+Math.floor(rng()*(n-4));
+    if(rng()<0.5){
+      // removed record: the line after it shows a jump
+      rows.splice(m,1);
+      p.rows=rows;p.answer=m;
+      p.why="有一条记录被删除了。您点选的那一行仍然指向缺失的那条，而且序号出现了跳号。修改和删除都会留下这样的接缝，链条很擅长把它们显示出来。";
+    }else{
+      // edited record, re-hashed on its own, later lines not fixed
+      var oldHash=rows[m].hash;
+      rows[m].act=ACTIONS[(ACTIONS.indexOf(rows[m].act)+5)%ACTIONS.length];
+      rows[m].hash=fnv([rows[m].seq,hhmm(rows[m].min),rows[m].actor,rows[m].act,rows[m].prev].join("|")+"#"+rows[m].salt);
+      p.rows=rows;p.answer=m+1;
+      p.why="上面那一行是事后被改动的。它自己的哈希被重新计算了，但下一行仍然指向旧的哈希。这个对不上的地方就是接缝。要做到不露痕迹，就得把它之后的每一行都重做一遍。";
+    }
+    p.options=null;
+  }else if(type===2){
+    var rows2=mk(),k=3+Math.floor(rng()*(n-5));
+    rows2[k].min=rows2[k-1].min-(7+Math.floor(rng()*30));
+    rehashFrom(rows2,k,"c"+num);
+    p.rows=rows2;p.answer=k;
+    p.why="有人改写了这一行并重新计算了哈希，所以每一处链接都对得上。但时钟暴露了它：时间在倒退。细心的编辑者可以修复链条，而时间、数量和外部记录这类交叉核对则更难修复。";
+  }else if(type===3){
+    var rows3=mk();var extra=2+Math.floor(rng()*2);
+    p.rows=rows3;p.shownCount=n;p.witnessCount=n+extra;
+    p.options=["中间有一条记录被删除了","有一行被修改了","日志的结尾缺失了","没有任何问题"];
+    p.answer=2;
+    p.why="每一处链接都校验通过，所以单看链条会以为一切正常。但独立记录显示的操作比日志多 "+extra+" 条。最后 "+extra+" 条被截掉了。链条无法显示本该接在后面的内容不在了，只有第二份记录才能做到。";
+  }else if(type===4){
+    var full=mk(),skip=1+Math.floor(rng()*(n-2));
+    var witness=full.map(function(r){return {id:"call-"+pad(r.seq%100),text:r.act,time:hhmm(r.min)};});
+    var kept=full.filter(function(_,i){return i!==skip;});
+    // renumber so the receipts chain is gapless and valid
+    kept.forEach(function(r,i){r.seq=startSeq+i;});
+    rehashFrom(kept,0,"d"+num);
+    p.rows=kept;p.witness=witness;p.answer=skip;
+    p.why="回执写入程序从未针对这个操作运行过，所以链条里看不出缺了什么。链条完美无缺，却仍然不完整。您能发现这一点，全靠转录稿。";
+  }else{
+    var rows5=mk();
+    p.rows=rows5;p.shownCount=n;p.witnessCount=n;
+    p.options=["中间有一条记录被删除了","有一行被修改了","日志的结尾缺失了","没有任何问题"];
+    p.answer=3;
+    p.why="链接对得上，序号没有缺口，时间向前推进，独立记录显示的操作数量也相同。有时正确答案就是没有任何问题。好的核查也包括把这一点说出来。";
+  }
+  return p;
+}
+
+// ---------- page ----------
+var api={generate:generate,fnv:fnv,hhmm:hhmm,TYPES:TYPES};
+if(typeof module!=="undefined"&&module.exports){module.exports=api;}
+if(typeof document==="undefined"){return;}
+
+var $=function(id){return document.getElementById(id);};
+var store={get:function(k){try{return window.localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}};
+var today=new Date();
+var todayNum=Math.max(1,Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-START)/86400000)+1);
+var current=null,tries=0,done=false,practice=false;
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+
+function rowButton(r,index,onPick,showWitnessId){
+  var b=el("button","row");b.type="button";
+  var top=el("div","top");top.appendChild(el("span",null,"#"+r.seq));top.appendChild(el("span",null,hhmm(r.min)));top.appendChild(el("span",null,r.actor));
+  b.appendChild(top);b.appendChild(el("div","act",r.act));
+  b.appendChild(el("div","chain","前一条 "+r.prev.slice(0,4)+"   哈希 "+r.hash.slice(0,4)));
+  b.addEventListener("click",function(){onPick(index,b);});
+  return b;
+}
+function witnessButton(w,index,onPick){
+  var b=el("button","row");b.type="button";
+  var top=el("div","top");top.appendChild(el("span",null,w.id));top.appendChild(el("span",null,w.time));
+  b.appendChild(top);b.appendChild(el("div","act",w.text));
+  b.addEventListener("click",function(){onPick(index,b);});
+  return b;
+}
+
+function setFb(msg,kind){var f=$("fb");f.textContent=msg;f.className="fb"+(kind?" "+kind:"");}
+
+function finish(solved){
+  done=true;
+  var p=current;
+  var after=$("after");after.className="after";after.textContent="";
+  after.appendChild(el("h2",null,solved?("第 "+tries+" 次解开（共 "+MAX_TRIES+" 次机会）"):"这次没有成功"));
+  after.appendChild(el("p",null,p.why));
+  var share="缺失的日志 #"+p.num+"（"+TYPES[p.type].name+"）："+(solved?"第 "+tries+" 次解开（共 "+MAX_TRIES+" 次机会）":"没有找出来")+"。";
+  var acts=el("div","actions");
+  var sb=el("button","btn","复制结果");sb.type="button";
+  sb.addEventListener("click",function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(share).then(function(){sb.textContent="已复制";},function(){sb.textContent="复制失败";});}
+    else{window.prompt("请复制这段文字：",share);}
+  });
+  acts.appendChild(sb);
+  var pb=el("button","btn ghost","再玩一题");pb.type="button";pb.addEventListener("click",function(){practice=true;start(Math.floor(Math.random()*5000)+todayNum+1);});
+  acts.appendChild(pb);
+  var ln=el("a","btn ghost","您自己的 AI 记录完整吗？做一做 3 分钟检查");ln.href="evidence-check.html";
+  acts.appendChild(ln);
+  after.appendChild(acts);
+  if(!practice){
+    var last=store.get("ml_last"),streak=parseInt(store.get("ml_streak")||"0",10);
+    if(solved){streak=(last===String(todayNum-1))?streak+1:(last===String(todayNum)?streak:1);}else{streak=0;}
+    store.set("ml_last",String(todayNum));store.set("ml_streak",String(streak));
+    $("streak").textContent=streak>0?"连续 "+streak+" 天":"";
+  }
+}
+
+function pick(index,button){
+  if(done)return;
+  tries++;
+  if(index===current.answer){
+    button.classList.add("right");setFb("对。","good");finish(true);lock();
+  }else{
+    button.classList.add("wrong");
+    if(tries>=MAX_TRIES){
+      setFb("这是您的最后一次机会。","bad");reveal();finish(false);lock();
+    }else{
+      setFb("不是这一条。还剩 "+(MAX_TRIES-tries)+" 次机会。","bad");
+    }
+  }
+}
+function lock(){var all=document.querySelectorAll("#board .row,#opts .opt");for(var i=0;i<all.length;i++){all[i].disabled=true;}var h=document.querySelector("h1");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}
+function reveal(){
+  var items=document.querySelectorAll(current.options?"#opts .opt":(current.witness?"#board .col:first-child .row":"#board .row"));
+  if(items[current.answer]&&!items[current.answer].classList.contains("right")){items[current.answer].classList.add("reveal");}
+}
+
+function render(){
+  var p=current;
+  $("num").textContent="#"+p.num+(practice?"（练习）":"");
+  $("story").textContent="";
+  var b=el("b",null,TYPES[p.type].name+"。");$("story").appendChild(b);$("story").appendChild(document.createTextNode(p.claim));
+  $("task").textContent=TYPES[p.type].task;
+  var board=$("board");board.textContent="";$("opts").textContent="";
+  $("after").className="after hidden";setFb("","");
+  if(p.type===4){
+    var wrap=el("div","two");
+    var left=el("div","col");left.appendChild(el("h3",null,"转录稿（独立记录）"));
+    p.witness.forEach(function(w,i){left.appendChild(witnessButton(w,i,pick));});
+    var right=el("div","col");right.appendChild(el("h3",null,"回执（已串成链）"));
+    p.rows.forEach(function(r,i){var b2=rowButton(r,i,function(){},false);b2.disabled=true;b2.style.cursor="default";right.appendChild(b2);});
+    wrap.appendChild(left);wrap.appendChild(right);board.appendChild(wrap);
+  }else{
+    p.rows.forEach(function(r,i){
+      var rb=rowButton(r,i,pick,false);
+      if(p.options){rb.disabled=true;rb.style.cursor="default";}
+      board.appendChild(rb);
+    });
+    if(p.options){
+      var info=el("div");
+      var b1=el("span","badge ok","链条校验：每一处链接都对得上");
+      var b2=el("span","badge","日志显示 "+p.shownCount+" 个操作");
+      var b3=el("span","badge","独立记录显示 "+p.witnessCount+" 个操作");
+      info.appendChild(b1);info.appendChild(b2);info.appendChild(b3);board.appendChild(info);
+      p.options.forEach(function(t,i){
+        var o=el("button","opt",t);o.type="button";o.addEventListener("click",function(){pick(i,o);});$("opts").appendChild(o);
+      });
+    }
+  }
+}
+
+function start(num){
+  current=generate(num);tries=0;done=false;render();
+}
+var s=parseInt(store.get("ml_streak")||"0",10),last=store.get("ml_last");
+if(s>0&&last&&parseInt(last,10)>=todayNum-1){$("streak").textContent="连续 "+s+" 天";}
+start(todayNum);
+})();
+</script>
+</body>
+</html>

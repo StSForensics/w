@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://stsforensics.github.io/w/free-tools-beta/zh-cn/evidence-check.html">
+<meta property="og:title" content="AI 记录检查：您能证明您的 AI 系统的记录是完整的吗？">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 记录检查：您能证明您的 AI 系统的记录是完整的吗？</title>
+<meta name="description" content="免费的 3 分钟自查。十二个问题，看看您的 AI 系统所做之事的记录在被人质疑时能否站得住脚。在您的浏览器中运行，不向任何地方发送任何内容。">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 14px 56px}
+h1{font-size:1.5rem;margin:.3em 0}
+h2{font-size:1.1rem;margin:1.2em 0 .4em}
+.mute{color:var(--mute);font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.q .area{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.q p{margin:.3em 0 .6em;font-weight:600}
+.ans{display:flex;gap:6px;flex-wrap:wrap}
+.ans label{border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;background:var(--bg)}
+.ans input{position:absolute;opacity:0}
+.ans input:checked+span{font-weight:700}
+.ans label:has(input:checked){border-color:var(--accent);background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.ans label:has(input:checked){color:#0c1512}}
+.ans label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+button.btn,a.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block;margin:6px 6px 0 0}
+button.btn.ghost,a.btn.ghost{background:transparent;color:var(--accent)}
+@media (prefers-color-scheme:dark){button.btn,a.btn{color:#0c1512}button.btn.ghost,a.btn.ghost{color:var(--accent)}}
+button:disabled{opacity:.5;cursor:not-allowed}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.area-row{margin:10px 0}
+.area-row b{display:flex;justify-content:space-between;font-weight:600}
+.gap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:10px 12px;margin:8px 0}
+.gap small{display:block;color:var(--mute)}
+.hidden{display:none}
+.band{font-size:1.25rem;font-weight:700;margin:.2em 0}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem}
+footer{margin-top:28px;color:var(--mute);font-size:.85rem}
+@media print{button,a.btn,#form,.noprint{display:none!important}body{background:#fff;color:#000}}
+.langbar{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);margin:0 0 14px}.langbar a{color:var(--accent)}
+.terms li{margin:.4em 0}.terms{padding-left:1.2em}
+</style>
+</head>
+<body>
+<noscript><p style="padding:12px;border:1px solid #888">此工具需要 JavaScript 才能显示问题。无论是否运行，都不会向任何地方发送任何内容。</p></noscript>
+<main>
+<div class="langbar" role="note">其他语言版本：<a href="../evidence-check.html" hreflang="en" lang="en">English</a> · <a href="../fr/evidence-check.html" hreflang="fr" lang="fr">Français</a> · <a href="../de/evidence-check.html" hreflang="de" lang="de">Deutsch</a> · <a href="../es/evidence-check.html" hreflang="es" lang="es">Español</a> · <a href="../ja/evidence-check.html" hreflang="ja" lang="ja">日本語</a> · <a href="../zh-hk/evidence-check.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="../zh-tw/evidence-check.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a>。这些是机器翻译，尚未经母语人士核对；以英文页面为准。</div>
+<h1>AI 记录检查</h1>
+<p class="mute">十二个问题，约三分钟。它要问的是：如果有人质疑您的 AI 系统做过的事，您能否证明记录是完整的，并且没有被改动？您的回答只留在本页中，不会被发送或存储。</p>
+
+<form id="form" autocomplete="off"></form>
+<button class="btn" id="go" type="button" disabled>查看我的结果</button>
+<span class="mute" id="left"></span>
+
+<section id="result" class="hidden" aria-live="polite">
+  <h2>您的结果</h2>
+  <div class="band" id="band"></div>
+  <p class="mute" id="bandnote"></p>
+  <div id="areas"></div>
+  <h2>您最大的三个缺口，每个都附有一个免费的第一步</h2>
+  <div id="gaps"></div>
+  <h2>复制或打印</h2>
+  <pre id="summary"></pre>
+  <button class="btn ghost" id="copy" type="button">复制摘要</button>
+  <button class="btn ghost" id="print" type="button">打印</button>
+
+  <h2>下一步</h2>
+  <p>这项检查是自评，无法看到您的系统。如果您希望有人帮您从另一个角度审视某一个系统，我们正在准备一份简短的书面诊断，目前尚未开售。告诉我们您有兴趣，开放时我们会写信通知您。</p>
+  <a class="btn" id="mail" href="#">通过邮件登记意向</a>
+  <span class="mute" id="mailtxt"></span>
+  <a class="btn ghost" href="missing-log.html">玩今天的谜题</a>
+</section>
+
+<footer>
+  <p><b>这不是什么。</b>它不是法律意见、合规测试或审计。高分不代表您符合任何法律或标准，低分也不代表您违反了任何法律或标准。它询问的是记录，而不是您产品的安全性。</p>
+  <p><b>为什么问这些问题。</b>欧盟《产品责任指令》（2024/2853）适用于 2026 年 12 月 8 日之后投放市场或投入使用的产品，该指令对产品的定义包括软件。《官方公报》最初写的是 12 月 9 日，2026 年 5 月 7 日的更正文件对此作了更正；2026 年 12 月 9 日是成员国必须完成转化的日期。这是欧盟法律，并不自动成为英国法律。第 9 条要求成员国允许提出了合理主张的索赔人请求国内法院命令被告披露其持有的相关证据，范围限于必要且相称的内容，并保护商业秘密。根据第 10(2) 条，如果被告未能披露此类证据，则推定产品存在缺陷，被告可以反驳这一推定（第 10(5) 条）。第 2(2) 条排除了在商业活动之外开发或提供的免费开源软件。第 2、9、10 和 22 条已对照 EUR-Lex 上的合并文本核对（2024 年 11 月 18 日版本，已适用 2026 年 5 月 7 日的更正文件）。序言部分未予阅读，因此该指令如何具体对待 AI 系统不在本页涵盖范围内。这是信息，不构成法律意见。</p>
+  <p>StS Forensics 制作的免费工具。制作于 2026 年 12 月 11 日。条款与隐私：<a href="./#terms">见主页</a>。欢迎反馈。版本 0.2.0-zh-cn（机器翻译草稿），2026 年 12 月 11 日。本页翻译自英文版，以英文版为准。</p>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var CONTACT_EMAIL="hello@sts-forensics.com";;
+
+var Q=[
+ {a:"采集",t:"您的 AI 系统代表他人采取的每一个操作，而不只是它的回答，是否都会自动留痕、产生一条记录？",
+  step:"列出系统能够执行的操作（发送、修改、批准、支付、删除）。对每一项，找到记录写在哪里。任何没有记录的操作，就是您要修的第一个缺口。"},
+ {a:"采集",t:"每条记录是否注明了当时使用的是哪个模型及版本、哪些指令或政策，以及哪个工具或数据？",
+  step:"取一条真实的记录，看看一个外人能否从中看出当时运行的是哪个模型版本、哪些指令。今后把缺少的字段补上。"},
+ {a:"完整性",t:"您能否证明没有遗漏任何操作，例如把您的日志与独立记录（如服务商账单、平台审计日志或转录稿）进行比对？",
+  step:"挑一次过去的会话。数一数您的日志和一份独立记录中各有多少个操作。写下任何差异。这一次比对就是全部要点。"},
+ {a:"完整性",t:"如果日志组件出故障或被关闭，您能发现吗？这个缺口本身有记录吗？",
+  step:"在测试环境中把日志关闭一分钟，看看谁或什么会注意到。如果没有任何反应，就加一条必须按固定间隔出现的心跳记录。"},
+ {a:"防篡改",t:"记录是否受到保护，使得修改或删除其中一条会被发现，例如仅可追加的存储、哈希链或带签名的时间戳？",
+  step:"问问现在谁能修改或删除一条记录，以及这样做会不会留下痕迹。如果不会，就为日志所在位置启用一次写入或带版本的存储。"},
+ {a:"防篡改",t:"日志的写入权限是否与运行智能体的人员分开？",
+  step:"列出谁能更改日志、谁在运行智能体。两份名单有重叠的地方，把日志写入权限转给其他人或其他系统。"},
+ {a:"独立性",t:"外部人员能否在不依赖您的说法或您自己软件的情况下核查您的记录？",
+  step:"把核查步骤写在一页纸上，让有能力的外部人员可以用公开的工具重复这些步骤。如果做不到，这就是缺口。"},
+ {a:"独立性",t:"记录的副本，或其最新的指纹，是否保存在您自己的系统之外？",
+  step:"每天一次，把最新的日志指纹（哈希）发送到一个您无法编辑的地方，例如第三方的邮箱或可信时间戳服务。"},
+ {a:"留存",t:"这些记录是否有书面的留存期限，并且是考虑到索赔可能在多长时间内提出而确定的？",
+  step:"写下关于您某个 AI 操作的索赔最长可能在多久之后出现，然后把留存期限设成与之相符。适用于您的具体期限，请向您自己的顾问咨询。"},
+ {a:"留存",t:"您能否在几天之内，以非工程人员也能读懂的形式，提供某一起具体事件的记录？",
+  step:"选一起过去的事件，计时看看整理出一份可读的说明需要多久。结果会告诉您该简化什么。"},
+ {a:"披露",t:"您是否清楚法院、监管机构或保险公司可能索要哪些记录，以及您的组织里由谁来处理这类要求？",
+  step:"指定一个人。写下他们会最先调取的五类记录。把这两项都放到共享的地方。"},
+ {a:"披露",t:"您是否针对某一起过去的事件做过披露要求的演练？",
+  step:"把一起旧事件当作对方提出的要求：收集、检查是否完整、交出。记下每一个卡住的地方。"}
+];
+var OPT=[["是",2],["部分是",1],["否",0],["不确定",0]];
+var AREAS=["采集","完整性","防篡改","独立性","留存","披露"];
+var form=document.getElementById("form"),go=document.getElementById("go"),left=document.getElementById("left");
+
+Q.forEach(function(q,i){
+  var d=document.createElement("fieldset");d.className="q";d.style.margin="10px 0";
+  var lg=document.createElement("legend");lg.className="area";lg.style.padding="0";lg.textContent="第 "+(i+1)+" 题，共 12 题，"+q.a;d.appendChild(lg);
+  var p=document.createElement("p");p.id="q"+i;p.textContent=q.t;d.appendChild(p);
+  var row=document.createElement("div");row.className="ans";row.setAttribute("role","radiogroup");row.setAttribute("aria-labelledby","q"+i);
+  OPT.forEach(function(o){
+    var l=document.createElement("label");var r=document.createElement("input");r.type="radio";r.name="q"+i;r.value=o[1];r.dataset.label=o[0];
+    var s=document.createElement("span");s.textContent=o[0];l.appendChild(r);l.appendChild(s);row.appendChild(l);
+    r.addEventListener("change",update);
+  });
+  d.appendChild(row);form.appendChild(d);
+});
+function answered(){var n=0;for(var i=0;i<Q.length;i++){if(form.querySelector('input[name="q'+i+'"]:checked'))n++;}return n;}
+function update(){var n=answered();go.disabled=n<Q.length;left.textContent=n<Q.length?"还剩 "+(Q.length-n)+" 题":"";}
+
+function compute(){
+  var res=[],byArea={};
+  AREAS.forEach(function(a){byArea[a]={sum:0,max:0};});
+  Q.forEach(function(q,i){
+    var c=form.querySelector('input[name="q'+i+'"]:checked');var v=parseInt(c.value,10);
+    res.push({q:q,v:v,label:c.dataset.label});
+    byArea[q.a].sum+=v;byArea[q.a].max+=2;
+  });
+  var total=res.reduce(function(s,r){return s+r.v;},0);
+  return {res:res,byArea:byArea,pct:Math.round(total/(Q.length*2)*100)};
+}
+function band(p){
+  if(p<35)return ["薄弱","大部分记录在受到质疑时很难站得住脚。请从下面选一个缺口，本周内补上。"];
+  if(p<70)return ["参差不齐","您已有一定基础。下面的缺口，正是被质疑时会被抓住的地方。"];
+  return ["纸面上稳固","您的回答描述了一个很扎实的状况。这是自评，所以请用一起真实事件来检验您自己清单中的一项说法。"];
+}
+function show(){
+  var r=compute(),b=band(r.pct);
+  document.getElementById("band").textContent=b[0]+"（自评，"+r.pct+" 分，满分 100）";
+  document.getElementById("bandnote").textContent=b[1];
+  var areas=document.getElementById("areas");areas.textContent="";
+  AREAS.forEach(function(a){
+    var s=r.byArea[a],pc=Math.round(s.sum/s.max*100);
+    var w=document.createElement("div");w.className="area-row";
+    var h=document.createElement("b");var n=document.createElement("span");n.textContent=a;var v=document.createElement("span");v.textContent=pc+"%";h.appendChild(n);h.appendChild(v);
+    var bar=document.createElement("div");bar.className="bar";var i=document.createElement("i");i.style.width=pc+"%";bar.appendChild(i);
+    w.appendChild(h);w.appendChild(bar);areas.appendChild(w);
+  });
+  var order=r.res.map(function(x,i){return {i:i,v:x.v,l:x.label,q:x.q};}).filter(function(x){return x.v<2;});
+  order.sort(function(a,b){return (a.v-b.v)||(a.i-b.i);});
+  // "不确定" counts as a gap even though it scores like No; show it first among ties
+  order.sort(function(a,b){return (a.v-b.v)||((b.l==="不确定")-(a.l==="不确定"))||(a.i-b.i);});
+  var top=order.slice(0,3),gaps=document.getElementById("gaps");gaps.textContent="";
+  if(!top.length){var none=document.createElement("p");none.textContent="您对每个问题都回答了“是”。请检验一下：选一起过去的事件，试着证明记录是完整的。";gaps.appendChild(none);}
+  top.forEach(function(x){
+    var g=document.createElement("div");g.className="gap";
+    var t=document.createElement("b");t.textContent=x.q.a+"："+x.l;g.appendChild(t);
+    var q=document.createElement("div");q.textContent=x.q.t;g.appendChild(q);
+    var s=document.createElement("small");s.textContent="免费的第一步："+x.q.step;g.appendChild(s);
+    gaps.appendChild(g);
+  });
+  var lines=["AI 记录检查，自评，"+new Date().toISOString().slice(0,10),"结果："+b[0]+"（"+r.pct+" 分，满分 100）",""];
+  AREAS.forEach(function(a){var s=r.byArea[a];lines.push(a+"："+Math.round(s.sum/s.max*100)+"%");});
+  lines.push("");lines.push("最大的缺口：");
+  top.forEach(function(x){lines.push("- "+x.q.a+"（"+x.l+"）："+x.q.step);});
+  lines.push("");lines.push("自评。不构成法律意见，也不是审计。来自 StS Forensics。");
+  var text=lines.join("\n");document.getElementById("summary").textContent=text;
+  document.getElementById("mailtxt").textContent="或写信至 "+CONTACT_EMAIL;
+  document.getElementById("mail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("AI 记录检查诊断，登记意向");
+  var sec=document.getElementById("result");sec.className="";sec.setAttribute("tabindex","-1");sec.scrollIntoView({behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});sec.focus({preventScroll:true});
+  document.getElementById("copy").onclick=function(){var b2=this;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){b2.textContent="已复制";});}else{window.prompt("请复制这段文字：",text);}};
+  document.getElementById("print").onclick=function(){window.print();};
+}
+go.addEventListener("click",show);
+update();
+})();
+</script>
+</body>
+</html>
