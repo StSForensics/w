@@ -157,8 +157,8 @@
 <p class="story"><em>The regulator asks what the rules required. For this story only, assume Harlow&#x27;s door controller counts as high-risk under the AI Act. In real life that depends on intended purpose and product category and has to be checked. The rules say record and keep. They do not say who can check the record is whole.</em></p>
 <p class="idea">Today's idea: Scope</p>
 <p><strong>Do now:</strong> Check whether your guidance says who, besides the producer, can check a record.</p>
-<p><strong>The fact:</strong> EU AI Act Article 12 requires high-risk systems to technically allow automatic recording of relevant events over their lifetime. Articles 19 and 26(6) cover keeping automatically generated logs under a provider&#x27;s or deployer&#x27;s control, generally for at least six months unless other law says otherwise. Recording capability and retention are separate duties. Our own analysis, not legal advice: we have not found in these provisions a general requirement that an outsider can verify a log for alteration or omission. Other and sector rules, such as financial services, may apply. <a href="../eu-ai-act-article-12-record-keeping/">EU AI Act Article 12 (StS Forensics page)</a>.</p>
-<p><strong>Your turn:</strong> Does your guidance answer that? Forward this to a colleague who would know. <a href="mailto:?subject=Advent%20calendar%20day%206%3A%20Does%20your%20guidance%20say%20who%20can%20verify%20a%20log%2C%20other%20than%20the%20company%20that%20wrote%20it%3F&body=Does%20your%20guidance%20say%20who%20can%20verify%20a%20log%2C%20other%20than%20the%20company%20that%20wrote%20it%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d15">Forward this day by email</a></p>
+<p><strong>The fact:</strong> EU AI Act Article 12 requires high-risk systems to technically allow automatic recording of relevant events over their lifetime. Articles 19 and 26(6) cover keeping automatically generated logs under a provider&#x27;s or deployer&#x27;s control, generally for at least six months unless other law says otherwise. Recording capability and retention are separate duties. Our own analysis, not legal advice: we have not found in these provisions a general requirement that an outsider can verify a log for alteration or omission. Other and sector rules, such as financial services, may apply. A worked example from outside the EU: in November 2026 the Hong Kong Monetary Authority (HKMA) published a discussion paper on agentic AI governance in banking. It is not binding, creates no new obligations, and invites comments until 1 February 2027. It says action logs should be sufficient to show what a deployment did, when, on whose instruction, with which data and tools, and with what human approval. It says they should be retained, accessible, available to the HKMA on request and &quot;sufficiently reliable&quot; for audit and reconstruction, and it mentions tamper-evident logs. By our own text search of the full paper, it does not say how to test that such a log is complete, or who other than the bank can do the testing. That is a question about the paper, not a criticism of it. <a href="../eu-ai-act-article-12-record-keeping/">EU AI Act Article 12 (StS Forensics page)</a>. <a href="https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20261102e3a1.pdf" rel="noopener">HKMA discussion paper (PDF)</a>.</p>
+<p><strong>Your turn:</strong> Does your guidance answer that? If you are a bank, supplier or adviser with a view on the HKMA paper, its comment route is on the paper&#x27;s own page. Forward this to a colleague who would know. <a href="mailto:?subject=Advent%20calendar%20day%206%3A%20Does%20your%20guidance%20say%20who%20can%20verify%20a%20log%2C%20other%20than%20the%20company%20that%20wrote%20it%3F&body=Does%20your%20guidance%20say%20who%20can%20verify%20a%20log%2C%20other%20than%20the%20company%20that%20wrote%20it%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d15">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> Recording a record and being able to check it are two different jobs.</p>
 <p><strong>Where to read more:</strong> <a href="../eu-ai-act-article-12-record-keeping/">EU AI Act Article 12: what it requires and what it leaves open</a></p>
 <p class="jsonly nav"><button type="button" data-go="-1">Previous day</button> <button type="button" data-go="1">Next day</button></p>
@@ -231,7 +231,7 @@
 <p class="story"><em>The auditor&#x27;s note on the door says what was checked and, in one plain line, what could not be seen.</em></p>
 <p class="idea">Today's idea: Scope</p>
 <p><strong>Do now:</strong> Check whether your reports say what stayed unobservable.</p>
-<p><strong>The fact:</strong> A report can separate three things: what was tested and failed, what was not tested, and what could not be observed. Saying so is good assurance practice, not a legal duty. A useful result names the gap instead of giving a bare pass. <a href="../check-ai-log-complete/">StS Forensics page</a>.</p>
+<p><strong>The fact:</strong> A report can separate three things: what was tested and failed, what was not tested, and what could not be observed. Saying so is good assurance practice, not a legal duty. A useful result names the gap instead of giving a bare pass. Rules that let a regulator ask for a firm&#x27;s own logs, as the HKMA discussion paper proposes, leave open how an assurer shows nothing is missing from them. <a href="../check-ai-log-complete/">StS Forensics page</a>.</p>
 <p><strong>Your turn:</strong> Does your last report do that? Forward this to a colleague. <a href="mailto:?subject=Advent%20calendar%20day%2012%3A%20Does%20your%20report%20say%20what%20you%20could%20not%20see%2C%20as%20well%20as%20what%20you%20checked%3F&body=Does%20your%20report%20say%20what%20you%20could%20not%20see%2C%20as%20well%20as%20what%20you%20checked%3F%0A%0AMy%20thought%3A%20%0A%0Ahttps%3A//stsforensics.github.io/w/advent-2026/%23d21">Forward this day by email</a></p>
 <p><strong>Lesson for yourself:</strong> A named gap is more useful than a bare pass.</p>
 <p><strong>Where to read more:</strong> <a href="../check-ai-log-complete/">How can an outsider check that an AI log is complete?</a></p>
@@ -324,72 +324,6 @@ var todayDoor=doors.filter(function(b){return today==='2026-12-'+pad(+b.dataset.
 if(todayDoor){todayDoor.classList.add('today');var sm=todayDoor.querySelector('.sm');sm.textContent='Today'}
 if(start)show(start,false);else if(!todayDoor&&today<'2026-12-10')msg.textContent='The first door opens on Thursday 10 December 2026.';
 document.querySelectorAll('[data-back]').forEach(function(x){x.addEventListener('click',function(){dayview.hidden=true;landing.hidden=false;doors.forEach(function(b){b.classList.remove('current')});try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}window.scrollTo(0,0)})});
-})();
-</script>
-<script>
-(function(){
-var q=new URLSearchParams(location.search),prev=q.get('preview')==='all',sim=q.get('today');
-var today=sim||new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'});
-function pad(d){return d<10?'0'+d:''+d}
-function unlocked(d){return prev||today>='2026-12-'+pad(d)}
-var doors=[].slice.call(document.querySelectorAll('.door')),days=[].slice.call(document.querySelectorAll('section.day'));
-var msg=document.getElementById('doormsg'),lessons=document.getElementById('lessons');
-document.documentElement.classList.add('js');
-if(prev||sim)document.getElementById('previewnote').hidden=false;
-function label(d){var b=doors.filter(function(x){return +x.dataset.day===d})[0];return b?b.dataset.label:''}
-function show(d,scroll){
- if(!unlocked(d)){msg.textContent='Door '+d+' opens on '+label(d)+'.';return}
- days.forEach(function(s){s.hidden=s.id!=='d'+d});
- doors.forEach(function(b){b.classList.toggle('current',+b.dataset.day===d)});
- msg.textContent='';
- try{history.replaceState(null,'',location.pathname+location.search+'#d'+d)}catch(e){}
- if(scroll){document.getElementById('d'+d).scrollIntoView({behavior:'smooth',block:'start'})}
-}
-days.forEach(function(s){s.hidden=true});
-if(lessons)lessons.hidden=!unlocked(25);
-doors.forEach(function(b){var d=+b.dataset.day;
- if(!unlocked(d)){b.classList.add('locked');b.setAttribute('aria-disabled','true');b.title='Opens on '+b.dataset.label}
- b.addEventListener('click',function(){show(d,true)});});
-days.forEach(function(s){var d=+s.id.slice(1);
- s.querySelectorAll('[data-go]').forEach(function(btn){btn.addEventListener('click',function(){
-  var n=d+(+btn.dataset.go);if(n>=10&&n<=25)show(n,true);});});});
-var h=location.hash.match(/^#d(\d+)$/),start=null;
-if(h&&unlocked(+h[1])&&document.getElementById('d'+h[1]))start=+h[1];
-else{for(var d=25;d>=10;d--){if(unlocked(d)){start=d;break}}}
-if(start)show(start,false);else msg.textContent='The first door opens on Thursday 10 December 2026.';
-})();
-</script>
-<script>
-(function(){
-var q=new URLSearchParams(location.search),prev=q.get('preview')==='all',sim=q.get('today');
-var today=sim||new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'});
-function pad(d){return d<10?'0'+d:''+d}
-function unlocked(d){return prev||today>='2026-12-'+pad(d)}
-var doors=[].slice.call(document.querySelectorAll('.door')),days=[].slice.call(document.querySelectorAll('section.day'));
-var msg=document.getElementById('doormsg'),lessons=document.getElementById('lessons');
-document.documentElement.classList.add('js');
-if(prev||sim)document.getElementById('previewnote').hidden=false;
-function label(d){var b=doors.filter(function(x){return +x.dataset.day===d})[0];return b?b.dataset.label:''}
-function show(d,scroll){
- if(!unlocked(d)){msg.textContent='Door '+d+' opens on '+label(d)+'.';return}
- days.forEach(function(s){s.hidden=s.id!=='d'+d});
- doors.forEach(function(b){b.classList.toggle('current',+b.dataset.day===d)});
- msg.textContent='';
- try{history.replaceState(null,'',location.pathname+location.search+'#d'+d)}catch(e){}
- if(scroll){document.getElementById('d'+d).scrollIntoView({behavior:'smooth',block:'start'})}
-}
-days.forEach(function(s){s.hidden=true});
-if(lessons)lessons.hidden=!unlocked(25);
-doors.forEach(function(b){var d=+b.dataset.day;
- if(!unlocked(d)){b.classList.add('locked');b.setAttribute('aria-disabled','true');b.title='Opens on '+b.dataset.label}
- b.addEventListener('click',function(){show(d,true)});});
-days.forEach(function(s){var d=+s.id.slice(1);
- s.querySelectorAll('[data-go]').forEach(function(btn){btn.addEventListener('click',function(){
-  var n=d+(+btn.dataset.go);if(n>=10&&n<=25)show(n,true);});});});
-var h=location.hash.match(/^#d(\d+)$/),start=null;
-if(h&&unlocked(+h[1])&&document.getElementById('d'+h[1]))start=+h[1];
-else{for(var d=25;d>=10;d--){if(unlocked(d)){start=d;break}}}
-if(start)show(start,false);else msg.textContent='The first door opens on Thursday 10 December 2026.';
 })();
 </script>
 
