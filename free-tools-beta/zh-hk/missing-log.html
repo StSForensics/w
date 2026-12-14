@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://stsforensics.github.io/w/free-tools-beta/zh-hk/missing-log.html">
-<meta property="og:title" content="缺失的日誌：一個關於 人工智能紀錄的每日謎題">
+<meta property="og:title" content="缺失的日誌：一個關於人工智能紀錄的每日謎題">
 <meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>缺失的日誌：一個關於 人工智能紀錄的每日謎題</title>
-<meta name="description" content="免費的每日謎題。一個 人工智能代理的日誌看似沒有問題，真的如此嗎？找出斷裂處、說謊的時鐘或缺失的結尾。無需註冊，沒有追蹤。">
+<title>缺失的日誌：一個關於人工智能紀錄的每日謎題</title>
+<meta name="description" content="免費的每日謎題。一個人工智能代理的日誌看似沒有問題，真的如此嗎？找出斷裂處、說謊的時鐘或缺失的結尾。無需註冊，沒有追蹤。">
 <style>
 :root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
@@ -55,14 +55,14 @@ footer{margin-top:28px;color:var(--mute);font-size:.85rem}
 </style>
 </head>
 <body>
-<noscript><p style="padding:12px;border:1px solid #888">這個工具需要 JavaScript 才能運行。無論如何，都不會向任何地方傳送資料。</p></noscript>
+<noscript><p style="padding:12px;border:1px solid #888">這個工具需要 JavaScript 才能運行。無論如何，你的答案都不會傳送到任何地方。</p></noscript>
 <main>
 <div class="langbar" role="note">其他語言版本：<a href="../missing-log.html" hreflang="en" lang="en">English</a> · <a href="../fr/missing-log.html" hreflang="fr" lang="fr">Français</a> · <a href="../de/missing-log.html" hreflang="de" lang="de">Deutsch</a> · <a href="../es/missing-log.html" hreflang="es" lang="es">Español</a> · <a href="../ja/missing-log.html" hreflang="ja" lang="ja">日本語</a> · <a href="../zh-tw/missing-log.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="../zh-cn/missing-log.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>。這些是機器翻譯，尚未經母語人士核對；如有歧異，以英文頁面為準。</div>
 <header>
   <h1>缺失的日誌</h1>
   <div class="meta"><span id="num"></span> <span id="streak"></span></div>
 </header>
-<p class="meta">一個 人工智能代理留下了一份日誌，有人正依賴它。你的任務：判斷這份日誌對於這項說法是否可信。</p>
+<p class="meta">一個人工智能代理留下了一份日誌，有人正依賴它。你的任務：判斷這份日誌對於這項說法是否可信。</p>
 
 <section class="story" id="story" aria-live="polite"></section>
 <div class="task" id="task"></div>
@@ -73,7 +73,7 @@ footer{margin-top:28px;color:var(--mute);font-size:.85rem}
 
 <footer>
   <p>StS Forensics 的免費遊戲。這裏的每間公司、每個人和每份日誌都是虛構的。遊戲中的哈希只是玩具式的校驗值，用來讓你看到環節之間的連結；真正的日誌使用恰當的密碼學。你在這裏的任何操作都不會傳送到任何地方。你的連勝紀錄只保存在你自己的瀏覽器內。</p>
-  <p>在顯示獨立紀錄的謎題中，該紀錄由遊戲自行產生，作為教學用途。這是一個關於紀錄的遊戲，並非法律意見。條款及私隱：<a href="./#terms">請見主頁</a>。</p><p>版本 0.2.0-zh-hk（機器翻譯草稿），2026年12月11日。本文為英文版的翻譯，如有歧異，以英文版為準。</p>
+  <p>在顯示獨立紀錄的謎題中，該紀錄由遊戲自行產生，作為教學用途。這是一個關於紀錄的遊戲，並非法律意見。條款及私隱：<a href="./#terms">請見主頁</a>。</p><p>版本 0.2.1-zh-hk（機器翻譯草稿），2026年12月11日。本文為英文版的翻譯，如有歧異，以英文版為準。</p>
 </footer>
 </main>
 
@@ -240,7 +240,7 @@ function finish(solved){
   acts.appendChild(sb);
   var pb=el("button","btn ghost","再玩一次");pb.type="button";pb.addEventListener("click",function(){practice=true;start(Math.floor(Math.random()*5000)+todayNum+1);});
   acts.appendChild(pb);
-  var ln=el("a","btn ghost","你自己的 人工智能紀錄齊全嗎？做做這個3分鐘的檢查");ln.href="evidence-check.html";
+  var ln=el("a","btn ghost","你自己的人工智能紀錄齊全嗎？做做這個3分鐘的檢查");ln.href="evidence-check.html";
   acts.appendChild(ln);
   after.appendChild(acts);
   if(!practice){

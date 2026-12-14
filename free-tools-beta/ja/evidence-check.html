@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Record Check(AI記録チェック): AIシステムの記録に漏れがないことを示せますか?</title>
-<meta name="description" content="無料の3分間セルフチェックです。AIシステムが行ったことの記録が、誰かに異議を唱えられたときに通用するかどうかを、12の質問で確かめます。ブラウザ上で動作し、何もどこにも送信されません。">
+<meta name="description" content="無料の3分間セルフチェックです。AIシステムが行ったことの記録が、誰かに異議を唱えられたときに通用するかどうかを、12の質問で確かめます。ブラウザ上で動作し、回答はどこにも送信されません。">
 <style>
 :root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
 @media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
@@ -49,22 +49,22 @@ footer{margin-top:28px;color:var(--mute);font-size:.85rem}
 </style>
 </head>
 <body>
-<noscript><p style="padding:12px;border:1px solid #888">このツールで質問を表示するには JavaScript が必要です。いずれにせよ、何もどこにも送信されません。</p></noscript>
+<noscript><p style="padding:12px;border:1px solid #888">このツールで質問を表示するには JavaScript が必要です。いずれにせよ、回答はどこにも送信されません。</p></noscript>
 <main>
 <div class="langbar" role="note">他の言語でも読めます: <a href="../evidence-check.html" hreflang="en" lang="en">English</a> · <a href="../fr/evidence-check.html" hreflang="fr" lang="fr">Français</a> · <a href="../de/evidence-check.html" hreflang="de" lang="de">Deutsch</a> · <a href="../es/evidence-check.html" hreflang="es" lang="es">Español</a> · <a href="../zh-hk/evidence-check.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="../zh-tw/evidence-check.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="../zh-cn/evidence-check.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>。これらは機械翻訳で、ネイティブの方による確認はまだ行われていません。内容に違いがある場合は英語版が優先されます。</div>
 <h1>AI Record Check(AI記録チェック)</h1>
-<p class="mute">12の質問、所要時間は約3分です。問いはこうです。誰かがAIシステムの行ったことに異議を唱えたとき、その記録に漏れがなく、変更もされていないことを示せますか。回答はこのページの中にとどまります。何も送信も保存もされません。</p>
+<p class="mute">12の質問、所要時間は約3分です。問いはこうです。誰かがAIシステムの行ったことに異議を唱えたとき、その記録に漏れがなく、変更もされていないことを示せますか。回答はこのページの中にとどまります。このページが回答を送信したり保存したりすることはありません。</p>
 
 <form id="form" autocomplete="off"></form>
 <button class="btn" id="go" type="button" disabled>結果を表示する</button>
-<span class="mute" id="left"></span>
+<span class="mute" id="left" aria-live="polite"></span>
 
 <section id="result" class="hidden" aria-live="polite">
   <h2>診断結果</h2>
   <div class="band" id="band"></div>
   <p class="mute" id="bandnote"></p>
   <div id="areas"></div>
-  <h2>最も大きな不足点3つと、それぞれの無料の最初の一歩</h2>
+  <h2>どこから始めるか: 領域ごとに 1 つ、最大 3 つの不足点と、それぞれの無料の最初の一歩</h2>
   <div id="gaps"></div>
   <h2>コピーまたは印刷</h2>
   <pre id="summary"></pre>
@@ -72,16 +72,16 @@ footer{margin-top:28px;color:var(--mute);font-size:.85rem}
   <button class="btn ghost" id="print" type="button">印刷</button>
 
   <h2>次のステップ</h2>
-  <p>このチェックは自己評価です。お使いのシステムの中身を見ることはできません。1つのシステムについて第三者の目で見てほしい場合のために、短い書面の診断を準備中ですが、まだ販売していません。ご関心をお寄せいただければ、開始時にご連絡します。</p>
-  <a class="btn" id="mail" href="#">メールで関心を登録する</a>
+  <p>このチェックは自己評価であり、StS Forensics による確認を受けていません。お使いのシステムの中身を見ることはできません。このツールについてのご質問、訂正のご指摘、ご異論をお待ちしています。</p>
+  <a class="btn" id="mail" href="#">メールで連絡する</a>
   <span class="mute" id="mailtxt"></span>
   <a class="btn ghost" href="missing-log.html">今日のパズルを遊ぶ</a>
 </section>
 
 <footer>
   <p><b>これは何ではないか。</b>法的助言でも、コンプライアンス試験でも、監査でもありません。高得点でも、何らかの法律や基準を満たしているとは限らず、低得点でも、それらに違反しているとは限りません。問うのは記録についてであり、製品の安全性についてではありません。</p>
-  <p><b>これらの質問の理由。</b>EU 製造物責任指令(2024/2853)は、ソフトウェアを含むと定義される製品のうち、2026年12月8日より後に市場に出された、または使用に供されたものに適用されます。官報には当初12月9日と記載されていましたが、2026年5月7日の訂正文書(corrigendum)で修正されました。2026年12月9日は、加盟国が国内法化しなければならない期限です。これは EU 法であり、自動的に英国法になるわけではありません。第9条は、もっともらしい請求を示した請求者が、国内裁判所に対し、被告が保有する関連証拠の開示を命じるよう求められるようにすることを加盟国に義務づけています。開示は必要かつ比例的な範囲に限られ、営業秘密は保護されます。第10条(2)により、被告がそのような証拠の開示を怠った場合は欠陥があるものと推定され、被告はその推定を覆すことができます(第10条(5))。第2条(2)は、商業活動の過程の外で開発または提供された、無償のオープンソースソフトウェアを対象から除いています。第2条、第9条、第10条、第22条は、EUR-Lex の統合版(2024年11月18日版、2026年5月7日の訂正文書を反映)と照合しました。前文(recitals)は読んでいないため、この指令がAIシステムを具体的にどう扱うかは、ここでは扱っていません。これは情報であり、法的助言ではありません。</p>
-  <p>StS Forensics による無料のゲームです。2026年12月11日作成。ベータ版。利用規約とプライバシー: <a href="./#terms">メインページ</a>をご覧ください。ご意見をお待ちしています。</p><p class="mute">バージョン0.2.0-ja(機械翻訳の下訳)、2026年12月11日。英語版の翻訳であり、英語版が優先されます。</p>
+  <p><b>これらの質問の理由。</b>EU 製造物責任指令(2024/2853)は、ソフトウェアを含むと定義される製品のうち、2026年12月8日より後に市場に出された、または使用に供されたものに適用されます。官報には当初12月9日と記載されていましたが、2026年5月7日の訂正文書(corrigendum)で修正されました。2026年12月9日は、加盟国が国内法化しなければならない期限です。これは EU 法であり、自動的に英国法になるわけではありません。第9条は、もっともらしい請求を示した請求者が、国内裁判所に対し、被告が保有する関連証拠の開示を命じるよう求められるようにすることを加盟国に義務づけています。開示は必要かつ比例的な範囲に限られ、営業秘密は保護されます。第10条(2)により、被告がそのような証拠の開示を怠った場合は欠陥があるものと推定され、被告はその推定を覆すことができます(第10条(5))。第10条(4)はさらに、開示があってもなお請求者が、とりわけ技術的または科学的な複雑さのために過度の困難に直面し、かつ欠陥または因果関係がありそうだと示した場合に、裁判所が欠陥または因果関係を推定することを求めています。この指令が対象とするのは、自然人が被った損害、たとえば人身傷害、専ら業務目的で使われない財産の損害、業務目的で使われないデータの喪失または破損です(第1条、第5条、第6条)。そのため、AIの事業者間での利用の一部は対象外となる可能性があります。第2条(2)は、商業活動の過程の外で開発または提供された、無償のオープンソースソフトウェアを対象から除いています。第2条、第9条、第10条、第22条は、EUR-Lex の統合版(2024年11月18日版、2026年5月7日の訂正文書を反映)と照合しました。前文(recitals)は読んでいないため、この指令がAIシステムを具体的にどう扱うかは、ここでは扱っていません。これは情報であり、法的助言ではありません。</p>
+  <p>StS Forensics Ltd(会社番号 17054694、ロンドン)による無料のツールです。2026年12月11日作成。ベータ版。利用規約とプライバシー: <a href="./#terms">メインページ</a>をご覧ください。ご意見をお待ちしています。</p><p class="mute">バージョン0.2.1-ja(機械翻訳の下訳)、2026年12月11日。英語版の翻訳であり、英語版が優先されます。</p>
 </footer>
 </main>
 
@@ -100,7 +100,7 @@ var Q=[
  {a:"網羅性",t:"ログ記録の仕組みが故障したり、オフにされたりした場合、それに気づけますか。また、その空白自体が記録されますか?",
   step:"テスト環境でログ記録を1分間オフにして、誰または何が気づくか確かめてください。何も気づかないなら、一定の間隔で必ず現れるハートビート記録を追加します。"},
  {a:"改ざん検知",t:"記録は、編集や削除があれば気づけるように守られていますか。たとえば追記専用のストレージ、ハッシュチェーン、署名付きタイムスタンプなどです。",
-  step:"現時点で誰が記録を編集または削除できるか、そしてそれが分かるかを確認してください。分からないなら、ログの保存場所で書き込み一度きり、またはバージョン管理付きのストレージを有効にします。"},
+  step:"現時点で誰が記録を編集または削除できるか、そしてそれが分かるかを確認してください。分からないなら、ログの保存場所で書き込み一度きり、またはオブジェクトロック付きのストレージを有効にします。バージョン管理付きのストレージだけでは十分ではありません。管理者がバージョンを削除できるのが通常だからです。"},
  {a:"改ざん検知",t:"ログへの書き込み権限は、エージェントを運用する人とは分けられていますか?",
   step:"ログを変更できる人と、エージェントを運用する人を書き出します。重なっているところでは、ログの書き込み権限を別の人または別の仕組みに移してください。"},
  {a:"独立性",t:"外部の第三者が、あなたの言葉やあなたのソフトウェアに頼らずに、記録を確認できますか?",
@@ -108,7 +108,7 @@ var Q=[
  {a:"独立性",t:"記録のコピー、またはその最新のフィンガープリントは、自社のシステムの外に保管されていますか?",
   step:"1日1回、最新のログのフィンガープリント(ハッシュ)を、自分では編集できない場所、たとえば第三者のメールボックスやタイムスタンプサービスに送ってください。"},
  {a:"保存期間",t:"これらの記録について、請求が起こされうる期間を考慮して決めた、文書化された保存期間はありますか?",
-  step:"AIの操作についての請求が、どれくらいの期間にわたって起こりうるかを書き出し、それに合わせて保存期間を設定します。ご自身に適用される期間は、ご自身の顧問にお尋ねください。"},
+  step:"AIの操作についての請求が、どれくらいの期間にわたって起こりうるかを書き出し、それに合わせて保存期間を設定します。記録に個人データが含まれる場合は、期間を決める際にデータ最小化のルール(たとえば英国 GDPR)を確認してください。ご自身に適用される期間は、ご自身の顧問にお尋ねください。"},
  {a:"保存期間",t:"特定の1件の出来事について、記録を数日以内に、エンジニアでない人が読める形で用意できますか?",
   step:"過去の出来事を1件選び、読める形の説明を用意するのにかかる時間を計ってください。その結果が、何を簡素にすべきかを教えてくれます。"},
  {a:"開示",t:"裁判所、規制当局、保険会社がどの記録を求めうるか、そして組織内で誰がその要求に対応するかを把握していますか?",
@@ -146,13 +146,13 @@ function compute(){
   var total=res.reduce(function(s,r){return s+r.v;},0);
   return {res:res,byArea:byArea,pct:Math.round(total/(Q.length*2)*100)};
 }
-function band(p){
+function band(p,capped){
   if(p<35)return ["要改善","異議を唱えられた場合、記録の大部分は守りにくいでしょう。下の不足点を1つ選び、今週中に埋めてください。"];
-  if(p<70)return ["部分的に整備","土台はあります。下の不足点が、異議を唱えられたときに突かれる箇所です。"];
+  if(p<70||capped)return ["部分的に整備",capped&&p>=70?"「部分的に整備」止まりです。合計点は高いものの、このチェック全体の問いは網羅性であり、その各項目すべてに「はい」と答えたわけではありません。記録は、改ざんされていなくても、網羅されていないことがあります。":"土台はあります。下の不足点が、異議を唱えられたときに突かれる箇所です。"];
   return ["書面上は十分","回答からは、強い状態にあることがうかがえます。ただし自己評価ですので、ご自身のリストから主張を1つ選び、実際の出来事で試してください。"];
 }
 function show(){
-  var r=compute(),b=band(r.pct);
+  var r=compute(),cs=r.byArea["網羅性"],b=band(r.pct,cs.sum<cs.max);
   document.getElementById("band").textContent=b[0]+"(自己評価、100点中 "+r.pct+" 点)";
   document.getElementById("bandnote").textContent=b[1];
   var areas=document.getElementById("areas");areas.textContent="";
@@ -163,11 +163,16 @@ function show(){
     var bar=document.createElement("div");bar.className="bar";var i=document.createElement("i");i.style.width=pc+"%";bar.appendChild(i);
     w.appendChild(h);w.appendChild(bar);areas.appendChild(w);
   });
-  var order=r.res.map(function(x,i){return {i:i,v:x.v,l:x.label,q:x.q};}).filter(function(x){return x.v<2;});
-  order.sort(function(a,b){return (a.v-b.v)||(a.i-b.i);});
-  // "Not sure" counts as a gap even though it scores like No; show it first among ties
-  order.sort(function(a,b){return (a.v-b.v)||((b.l==="わからない")-(a.l==="わからない"))||(a.i-b.i);});
-  var top=order.slice(0,3),gaps=document.getElementById("gaps");gaps.textContent="";
+  var best={};
+  r.res.forEach(function(x,i){
+    if(x.v>=2)return;
+    var cur=best[x.q.a],cand={i:i,v:x.v,l:x.label,q:x.q};
+    // 領域ごとに最も弱い回答を残す。同点なら「わからない」を「いいえ」より優先
+    if(!cur||cand.v<cur.v||(cand.v===cur.v&&cand.l==="わからない"&&cur.l!=="わからない"))best[x.q.a]=cand;
+  });
+  var order=AREAS.filter(function(a){return best[a];}).map(function(a){var s2=r.byArea[a];return {a:a,pc:s2.sum/s2.max,g:best[a]};});
+  order.sort(function(x,y){return (x.pc-y.pc)||(AREAS.indexOf(x.a)-AREAS.indexOf(y.a));});
+  var top=order.slice(0,3).map(function(o){return o.g;}),gaps=document.getElementById("gaps");gaps.textContent="";
   if(!top.length){var none=document.createElement("p");none.textContent="すべて「はい」と答えました。試してみましょう。過去の出来事を1件選び、記録に漏れがないことを実際に証明してみてください。";gaps.appendChild(none);}
   top.forEach(function(x){
     var g=document.createElement("div");g.className="gap";
@@ -176,16 +181,17 @@ function show(){
     var s=document.createElement("small");s.textContent="無料の最初の一歩: "+x.q.step;g.appendChild(s);
     gaps.appendChild(g);
   });
-  var lines=["AI Record Check(AI記録チェック)、自己評価、"+new Date().toISOString().slice(0,10),"結果: "+b[0]+"(100点中 "+r.pct+" 点)",""];
-  AREAS.forEach(function(a){var s=r.byArea[a];lines.push(a+": "+Math.round(s.sum/s.max*100)+"%");});
-  lines.push("");lines.push("最も大きな不足点:");
-  top.forEach(function(x){lines.push("- "+x.q.a+"("+x.l+"): "+x.q.step);});
-  lines.push("");lines.push("自己評価です。法的助言でも監査でもありません。StS Forensics より。");
+  var lines=["AI Record Check(AI記録チェック)v0.2.1、回答者による自己評価、"+new Date().toISOString().slice(0,10),"StS Forensics による確認は受けていません。証明書、格付け、監査、法的助言のいずれでもありません。","評価帯: "+b[0],""];
+  AREAS.forEach(function(a){var s2=r.byArea[a];lines.push(a+": "+Math.round(s2.sum/s2.max*100)+"%");});
+  lines.push("");
+  if(top.length){lines.push("どこから始めるか:");top.forEach(function(x){lines.push("- "+x.q.a+"("+x.l+"): "+x.q.step);});}
+  else{lines.push("不足点の報告はありません。主張を 1 つ選び、実際の出来事で試してください。");}
+  lines.push("");lines.push("出典: https://stsforensics.github.io/w/free-tools-beta/evidence-check.html");
   var text=lines.join("\n");document.getElementById("summary").textContent=text;
   document.getElementById("mailtxt").textContent="または次のアドレスへご連絡ください: "+CONTACT_EMAIL;
-  document.getElementById("mail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("AI Record Check diagnostic, register interest");
+  document.getElementById("mail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("AI Record Check: ご質問または訂正");
   var sec=document.getElementById("result");sec.className="";sec.setAttribute("tabindex","-1");sec.scrollIntoView({behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});sec.focus({preventScroll:true});
-  document.getElementById("copy").onclick=function(){var b2=this;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){b2.textContent="コピーしました";});}else{window.prompt("こちらをコピーしてください:",text);}};
+  document.getElementById("copy").onclick=function(){var b2=this;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){b2.textContent="コピーしました";setTimeout(function(){b2.textContent="要約をコピー";},2500);});}else{window.prompt("こちらをコピーしてください:",text);}};
   document.getElementById("print").onclick=function(){window.print();};
 }
 go.addEventListener("click",show);

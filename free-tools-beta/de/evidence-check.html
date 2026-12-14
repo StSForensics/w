@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KI-Aufzeichnungs-Check: könnten Sie belegen, dass die Aufzeichnung Ihres KI-Systems vollständig ist?</title>
-<meta name="description" content="Ein kostenloser Drei-Minuten-Selbsttest. Zwölf Fragen dazu, ob die Aufzeichnung dessen, was Ihr KI-System getan hat, einer Anfechtung standhalten würde. Läuft in Ihrem Browser. Es wird nichts irgendwohin gesendet.">
+<meta name="description" content="Ein kostenloser Drei-Minuten-Selbsttest. Zwölf Fragen dazu, ob die Aufzeichnung dessen, was Ihr KI-System getan hat, einer Anfechtung standhalten würde. Läuft in Ihrem Browser. Ihre Antworten werden nirgendwohin gesendet.">
 <style>
 :root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
 @media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
@@ -49,22 +49,22 @@ footer{margin-top:28px;color:var(--mute);font-size:.85rem}
 </style>
 </head>
 <body>
-<noscript><p style="padding:12px;border:1px solid #888">Dieses Werkzeug benötigt JavaScript, um seine Fragen anzuzeigen. Es wird in keinem Fall etwas irgendwohin gesendet.</p></noscript>
+<noscript><p style="padding:12px;border:1px solid #888">Dieses Werkzeug benötigt JavaScript, um seine Fragen anzuzeigen. Ihre Antworten werden auch sonst nirgendwohin gesendet.</p></noscript>
 <main>
 <div class="langbar" role="note">Auch verfügbar in: <a href="../evidence-check.html" hreflang="en" lang="en">English</a> · <a href="../fr/evidence-check.html" hreflang="fr" lang="fr">Français</a> · <a href="../es/evidence-check.html" hreflang="es" lang="es">Español</a> · <a href="../ja/evidence-check.html" hreflang="ja" lang="ja">日本語</a> · <a href="../zh-hk/evidence-check.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="../zh-tw/evidence-check.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="../zh-cn/evidence-check.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>. Dies sind maschinelle Übersetzungen, die noch nicht von Muttersprachlern geprüft wurden; im Zweifel gilt die englische Fassung.</div>
 <h1>KI-Aufzeichnungs-Check</h1>
-<p class="mute">Zwölf Fragen, etwa drei Minuten. Die Leitfrage: Wenn jemand anficht, was Ihr KI-System getan hat, könnten Sie belegen, dass die Aufzeichnung vollständig ist und nicht verändert wurde? Die Antworten bleiben auf dieser Seite. Es wird nichts gesendet oder gespeichert.</p>
+<p class="mute">Zwölf Fragen, etwa drei Minuten. Die Leitfrage: Wenn jemand anficht, was Ihr KI-System getan hat, könnten Sie belegen, dass die Aufzeichnung vollständig ist und nicht verändert wurde? Ihre Antworten bleiben auf dieser Seite. Diese Seite sendet oder speichert sie nicht.</p>
 
 <form id="form" autocomplete="off"></form>
 <button class="btn" id="go" type="button" disabled>Mein Ergebnis anzeigen</button>
-<span class="mute" id="left"></span>
+<span class="mute" id="left" aria-live="polite"></span>
 
 <section id="result" class="hidden" aria-live="polite">
   <h2>Ihr Ergebnis</h2>
   <div class="band" id="band"></div>
   <p class="mute" id="bandnote"></p>
   <div id="areas"></div>
-  <h2>Ihre drei größten Lücken, jeweils mit einem kostenlosen ersten Schritt</h2>
+  <h2>Wo Sie anfangen sollten: bis zu drei Lücken, eine pro Bereich, jeweils mit einem kostenlosen ersten Schritt</h2>
   <div id="gaps"></div>
   <h2>Kopieren oder drucken</h2>
   <pre id="summary"></pre>
@@ -72,16 +72,16 @@ footer{margin-top:28px;color:var(--mute);font-size:.85rem}
   <button class="btn ghost" id="print" type="button">Drucken</button>
 
   <h2>Wie geht es weiter</h2>
-  <p>Dieser Check beruht auf Selbsteinschätzung. Er kann Ihre Systeme nicht einsehen. Wenn Sie eine zweite Meinung zu einem System möchten: Eine kurze schriftliche Diagnose ist in Vorbereitung und noch nicht im Verkauf. Sagen Sie uns, dass Sie interessiert sind, und wir schreiben Ihnen, sobald sie verfügbar ist.</p>
-  <a class="btn" id="mail" href="#">Interesse per E-Mail anmelden</a>
+  <p>Dieser Check beruht auf Selbsteinschätzung und wurde nicht von StS Forensics geprüft. Er kann Ihre Systeme nicht einsehen. Fragen, Korrekturen und Widerspruch zum Werkzeug sind willkommen.</p>
+  <a class="btn" id="mail" href="#">Schreiben Sie uns</a>
   <span class="mute" id="mailtxt"></span>
   <a class="btn ghost" href="missing-log.html">Das heutige Rätsel spielen</a>
 </section>
 
 <footer>
   <p><b>Was dies nicht ist.</b> Es ist keine Rechtsberatung, kein Compliance-Test und keine Prüfung. Ein hoher Wert bedeutet nicht, dass Sie ein Gesetz oder einen Standard erfüllen, und ein niedriger Wert bedeutet nicht, dass Sie gegen eines verstoßen. Der Check fragt nach Aufzeichnungen, nicht nach der Sicherheit Ihres Produkts.</p>
-  <p><b>Warum diese Fragen.</b> Die EU-Produkthaftungsrichtlinie (2024/2853) gilt für Produkte, zu denen nach ihrer Definition auch Software gehört, die nach dem 8. Dezember 2026 in Verkehr gebracht oder in Betrieb genommen werden. Das Amtsblatt nannte zunächst den 9. Dezember, und eine Berichtigung vom 7. Mai 2026 hat dies korrigiert; der 9. Dezember 2026 ist der Termin, bis zu dem die Mitgliedstaaten sie umsetzen müssen. Es ist EU-Recht, nicht automatisch britisches Recht. Artikel 9 verpflichtet die Mitgliedstaaten, einem Kläger, der einen plausiblen Anspruch darlegt, zu ermöglichen, ein nationales Gericht zu ersuchen, dem Beklagten die Offenlegung relevanter Beweismittel aufzugeben, die er in seinem Besitz hat, begrenzt auf das Notwendige und Verhältnismäßige und unter Schutz von Geschäftsgeheimnissen. Nach Artikel 10(2) wird die Fehlerhaftigkeit vermutet, wenn der Beklagte solche Beweismittel nicht offenlegt, und der Beklagte kann diese Vermutung widerlegen (Artikel 10(5)). Artikel 2(2) nimmt freie und quelloffene Software aus, die außerhalb einer Geschäftstätigkeit entwickelt oder bereitgestellt wird. Die Artikel 2, 9, 10 und 22 wurden anhand der konsolidierten Fassung auf EUR-Lex geprüft (Fassung vom 18. November 2024, Berichtigung vom 7. Mai 2026 berücksichtigt). Die Erwägungsgründe wurden nicht gelesen, sodass hier nicht abgedeckt ist, wie die Richtlinie KI-Systeme im Besonderen behandelt. Dies ist eine Information, keine Rechtsberatung.</p>
-  <p>Ein kostenloses Spiel von StS Forensics. Version 0.2.0-de (maschinelle Entwurfsübersetzung), 11. Dezember 2026. Übersetzung der englischen Fassung, die maßgeblich ist. Nutzungsbedingungen und Datenschutz: <a href="./#terms">auf der Hauptseite</a>. Rückmeldungen sind willkommen.</p>
+  <p><b>Warum diese Fragen.</b> Die EU-Produkthaftungsrichtlinie (2024/2853) gilt für Produkte, zu denen nach ihrer Definition auch Software gehört, die nach dem 8. Dezember 2026 in Verkehr gebracht oder in Betrieb genommen werden. Das Amtsblatt nannte zunächst den 9. Dezember, und eine Berichtigung vom 7. Mai 2026 hat dies korrigiert; der 9. Dezember 2026 ist der Termin, bis zu dem die Mitgliedstaaten sie umsetzen müssen. Es ist EU-Recht, nicht automatisch britisches Recht. Artikel 9 verpflichtet die Mitgliedstaaten, einem Kläger, der einen plausiblen Anspruch darlegt, zu ermöglichen, ein nationales Gericht zu ersuchen, dem Beklagten die Offenlegung relevanter Beweismittel aufzugeben, die er in seinem Besitz hat, begrenzt auf das Notwendige und Verhältnismäßige und unter Schutz von Geschäftsgeheimnissen. Nach Artikel 10(2) wird die Fehlerhaftigkeit vermutet, wenn der Beklagte solche Beweismittel nicht offenlegt, und der Beklagte kann diese Vermutung widerlegen (Artikel 10(5)). Nach Artikel 10(4) muss ein Gericht außerdem die Fehlerhaftigkeit oder den ursächlichen Zusammenhang vermuten, wenn der Kläger trotz Offenlegung übermäßige Schwierigkeiten hat, insbesondere wegen technischer oder wissenschaftlicher Komplexität, und er darlegt, dass dies wahrscheinlich ist. Die Richtlinie erfasst Schäden, die natürliche Personen erleiden, etwa Personenschäden, Schäden an Sachen, die nicht ausschließlich beruflich genutzt werden, und den Verlust oder die Verfälschung von Daten, die nicht beruflich genutzt werden (Artikel 1, 5 und 6), sodass manche Einsätze von KI zwischen Unternehmen außerhalb ihres Anwendungsbereichs liegen können. Artikel 2(2) nimmt freie und quelloffene Software aus, die außerhalb einer Geschäftstätigkeit entwickelt oder bereitgestellt wird. Die Artikel 2, 9, 10 und 22 wurden anhand der konsolidierten Fassung auf EUR-Lex geprüft (Fassung vom 18. November 2024, Berichtigung vom 7. Mai 2026 berücksichtigt). Die Erwägungsgründe wurden nicht gelesen, sodass hier nicht abgedeckt ist, wie die Richtlinie KI-Systeme im Besonderen behandelt. Dies ist eine Information, keine Rechtsberatung.</p>
+  <p>Ein kostenloses Werkzeug von StS Forensics Ltd (Unternehmen 17054694), London. Version 0.2.1-de (maschinelle Entwurfsübersetzung), 11. Dezember 2026. Übersetzung der englischen Fassung, die maßgeblich ist. Nutzungsbedingungen und Datenschutz: <a href="./#terms">auf der Hauptseite</a>. Rückmeldungen sind willkommen.</p>
 </footer>
 </main>
 
@@ -100,7 +100,7 @@ var Q=[
  {a:"Vollständigkeit",t:"Merken Sie es, wenn die Protokollierungskomponente ausfällt oder abgeschaltet wird, und wird die Lücke selbst aufgezeichnet?",
   step:"Schalten Sie die Protokollierung in einer Testumgebung für eine Minute ab und sehen Sie, wer oder was es bemerkt. Wenn nichts es bemerkt, fügen Sie einen Herzschlag-Eintrag hinzu, der in festen Abständen erscheinen muss."},
  {a:"Integrität",t:"Sind die Aufzeichnungen so geschützt, dass das Bearbeiten oder Löschen einer Aufzeichnung auffallen würde, zum Beispiel durch Speicherung nur zum Anhängen, eine Hashkette oder signierte Zeitstempel?",
-  step:"Fragen Sie, wer heute eine Aufzeichnung bearbeiten oder löschen kann und ob es sichtbar würde. Wenn nicht, aktivieren Sie einmal beschreibbaren oder versionierten Speicher für den Ablageort des Protokolls."},
+  step:"Fragen Sie, wer heute eine Aufzeichnung bearbeiten oder löschen kann und ob es sichtbar würde. Wenn nicht, aktivieren Sie einmal beschreibbaren oder Object-Lock-Speicher für den Ablageort des Protokolls. Versionierter Speicher allein genügt nicht, weil Administratoren Versionen meist löschen können."},
  {a:"Integrität",t:"Ist der Schreibzugriff auf die Protokolle von den Personen getrennt, die den Agenten betreiben?",
   step:"Listen Sie auf, wer die Protokolle ändern kann und wer den Agenten betreibt. Wo sich die Listen überschneiden, übertragen Sie den Schreibzugriff auf die Protokolle an jemand anderen oder etwas anderes."},
  {a:"Unabhängigkeit",t:"Könnte eine außenstehende Partei Ihre Aufzeichnungen prüfen, ohne sich auf Ihr Wort oder Ihre eigene Software zu verlassen?",
@@ -108,7 +108,7 @@ var Q=[
  {a:"Unabhängigkeit",t:"Wird eine Kopie der Aufzeichnung oder ihres neuesten Fingerabdrucks außerhalb Ihrer eigenen Systeme aufbewahrt?",
   step:"Senden Sie einmal täglich den neuesten Fingerabdruck des Protokolls (einen Hashwert) an einen Ort, den Sie nicht bearbeiten können, etwa das Postfach eines Dritten oder einen Zeitstempeldienst."},
  {a:"Aufbewahrung",t:"Gibt es für diese Aufzeichnungen eine schriftlich festgelegte Aufbewahrungsfrist, die im Hinblick darauf gewählt wurde, wie lange ein Anspruch geltend gemacht werden könnte?",
-  step:"Schreiben Sie auf, wie lange nach einer Ihrer KI-Handlungen noch ein Anspruch entstehen könnte, und legen Sie die Aufbewahrungsfrist entsprechend fest. Fragen Sie Ihre eigenen Berater nach der Frist, die für Sie gilt."},
+  step:"Schreiben Sie auf, wie lange nach einer Ihrer KI-Handlungen noch ein Anspruch entstehen könnte, und legen Sie die Aufbewahrungsfrist entsprechend fest. Enthalten die Aufzeichnungen personenbezogene Daten, prüfen Sie bei der Festlegung die Regeln zur Datenminimierung (zum Beispiel die UK GDPR). Fragen Sie Ihre eigenen Berater nach der Frist, die für Sie gilt."},
  {a:"Aufbewahrung",t:"Könnten Sie die Aufzeichnungen zu einem bestimmten Vorfall innerhalb weniger Tage in einer Form vorlegen, die auch Nicht-Techniker lesen können?",
   step:"Wählen Sie einen vergangenen Vorfall und messen Sie, wie lange es dauert, eine lesbare Darstellung davon zu erstellen. Die Antwort zeigt Ihnen, was Sie vereinfachen sollten."},
  {a:"Offenlegung",t:"Wissen Sie, welche Aufzeichnungen ein Gericht, eine Aufsichtsbehörde oder ein Versicherer anfordern könnte, und wer in Ihrer Organisation die Anfrage bearbeiten würde?",
@@ -146,13 +146,13 @@ function compute(){
   var total=res.reduce(function(s,r){return s+r.v;},0);
   return {res:res,byArea:byArea,pct:Math.round(total/(Q.length*2)*100)};
 }
-function band(p){
+function band(p,capped){
   if(p<35)return ["Dünn","Der Großteil der Aufzeichnung wäre bei einer Anfechtung schwer zu verteidigen. Wählen Sie eine der Lücken unten und schließen Sie sie diese Woche."];
-  if(p<70)return ["Lückenhaft","Sie haben eine Grundlage. An den Lücken unten würde eine Anfechtung Sie treffen."];
+  if(p<70||capped)return ["Lückenhaft",capped&&p>=70?"Auf „Lückenhaft“ begrenzt. Ihre Gesamtpunktzahl ist hoch, aber die Vollständigkeit ist die Frage, um die es in diesem ganzen Check geht, und Sie haben nicht jeden Teil davon mit Ja beantwortet. Eine Aufzeichnung kann unverändert und trotzdem unvollständig sein.":"Sie haben eine Grundlage. An den Lücken unten würde eine Anfechtung Sie treffen."];
   return ["Auf dem Papier solide","Ihre Antworten beschreiben eine starke Position. Es ist eine Selbsteinschätzung, prüfen Sie daher eine Behauptung aus Ihrer eigenen Liste an einem echten Vorfall."];
 }
 function show(){
-  var r=compute(),b=band(r.pct);
+  var r=compute(),cs=r.byArea["Vollständigkeit"],b=band(r.pct,cs.sum<cs.max);
   document.getElementById("band").textContent=b[0]+" ("+r.pct+" von 100, selbst eingeschätzt)";
   document.getElementById("bandnote").textContent=b[1];
   var areas=document.getElementById("areas");areas.textContent="";
@@ -163,11 +163,16 @@ function show(){
     var bar=document.createElement("div");bar.className="bar";var i=document.createElement("i");i.style.width=pc+"%";bar.appendChild(i);
     w.appendChild(h);w.appendChild(bar);areas.appendChild(w);
   });
-  var order=r.res.map(function(x,i){return {i:i,v:x.v,l:x.label,q:x.q};}).filter(function(x){return x.v<2;});
-  order.sort(function(a,b){return (a.v-b.v)||(a.i-b.i);});
-  // "Nicht sicher" counts as a gap even though it scores like No; show it first among ties
-  order.sort(function(a,b){return (a.v-b.v)||((b.l==="Nicht sicher")-(a.l==="Nicht sicher"))||(a.i-b.i);});
-  var top=order.slice(0,3),gaps=document.getElementById("gaps");gaps.textContent="";
+  var best={};
+  r.res.forEach(function(x,i){
+    if(x.v>=2)return;
+    var cur=best[x.q.a],cand={i:i,v:x.v,l:x.label,q:x.q};
+    // within an area keep the weakest answer; "Nicht sicher" outranks "Nein" on a tie
+    if(!cur||cand.v<cur.v||(cand.v===cur.v&&cand.l==="Nicht sicher"&&cur.l!=="Nicht sicher"))best[x.q.a]=cand;
+  });
+  var order=AREAS.filter(function(a){return best[a];}).map(function(a){var s2=r.byArea[a];return {a:a,pc:s2.sum/s2.max,g:best[a]};});
+  order.sort(function(x,y){return (x.pc-y.pc)||(AREAS.indexOf(x.a)-AREAS.indexOf(y.a));});
+  var top=order.slice(0,3).map(function(o){return o.g;}),gaps=document.getElementById("gaps");gaps.textContent="";
   if(!top.length){var none=document.createElement("p");none.textContent="Sie haben überall mit Ja geantwortet. Testen Sie es: Wählen Sie einen vergangenen Vorfall und versuchen Sie zu belegen, dass die Aufzeichnung vollständig ist.";gaps.appendChild(none);}
   top.forEach(function(x){
     var g=document.createElement("div");g.className="gap";
@@ -176,16 +181,17 @@ function show(){
     var s=document.createElement("small");s.textContent="Kostenloser erster Schritt: "+x.q.step;g.appendChild(s);
     gaps.appendChild(g);
   });
-  var lines=["KI-Aufzeichnungs-Check, selbst eingeschätzt, "+new Date().toISOString().slice(0,10),"Ergebnis: "+b[0]+" ("+r.pct+" von 100)",""];
-  AREAS.forEach(function(a){var s=r.byArea[a];lines.push(a+": "+Math.round(s.sum/s.max*100)+"%");});
-  lines.push("");lines.push("Größte Lücken:");
-  top.forEach(function(x){lines.push("- "+x.q.a+" ("+x.l+"): "+x.q.step);});
-  lines.push("");lines.push("Selbst eingeschätzt. Keine Rechtsberatung, keine Prüfung. Von StS Forensics.");
+  var lines=["KI-Aufzeichnungs-Check v0.2.1, selbst eingeschätzt von der antwortenden Person, "+new Date().toISOString().slice(0,10),"Nicht von StS Forensics geprüft. Kein Zertifikat, keine Bewertung, keine Prüfung und keine Rechtsberatung.","Stufe: "+b[0],""];
+  AREAS.forEach(function(a){var s2=r.byArea[a];lines.push(a+": "+Math.round(s2.sum/s2.max*100)+"%");});
+  lines.push("");
+  if(top.length){lines.push("Wo Sie anfangen sollten:");top.forEach(function(x){lines.push("- "+x.q.a+" ("+x.l+"): "+x.q.step);});}
+  else{lines.push("Keine Lücken gemeldet. Prüfen Sie eine Behauptung an einem echten Vorfall.");}
+  lines.push("");lines.push("Quelle: https://stsforensics.github.io/w/free-tools-beta/evidence-check.html");
   var text=lines.join("\n");document.getElementById("summary").textContent=text;
   document.getElementById("mailtxt").textContent="oder schreiben Sie an "+CONTACT_EMAIL;
-  document.getElementById("mail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("KI-Aufzeichnungs-Check Diagnose, Interesse anmelden");
+  document.getElementById("mail").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("KI-Aufzeichnungs-Check: Frage oder Korrektur");
   var sec=document.getElementById("result");sec.className="";sec.setAttribute("tabindex","-1");sec.scrollIntoView({behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});sec.focus({preventScroll:true});
-  document.getElementById("copy").onclick=function(){var b2=this;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){b2.textContent="Kopiert";});}else{window.prompt("Bitte kopieren:",text);}};
+  document.getElementById("copy").onclick=function(){var b2=this;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){b2.textContent="Kopiert";setTimeout(function(){b2.textContent="Zusammenfassung kopieren";},2500);});}else{window.prompt("Bitte kopieren:",text);}};
   document.getElementById("print").onclick=function(){window.print();};
 }
 go.addEventListener("click",show);

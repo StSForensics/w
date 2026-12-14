@@ -9,7 +9,6 @@
 <meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Missing Log: a daily puzzle about AI records</title>
-<meta name="claude:search" content="A free daily puzzle in the style of Wordle. You read a short log of what an AI agent did and decide where it was altered, whether the clock lies, or whether the end is missing. Three tries, a shareable result, light and dark themes, phone friendly.">
 <meta name="description" content="A free daily puzzle. An AI agent's log looks fine. Is it? Spot the break, the lying clock or the missing end. No sign-up, no tracking.">
 <style>
 :root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -53,7 +52,7 @@ footer{margin-top:28px;color:var(--mute);font-size:.85rem}
 .hidden{display:none}
 .langbar{font-size:.85rem;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card);margin:0 0 14px}.langbar a{color:var(--accent)}
 .terms li{margin:.4em 0}.terms{padding-left:1.2em}
-</style>
+.linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;min-height:44px}</style>
 </head>
 <body>
 <noscript><p style="padding:12px;border:1px solid #888">This tool needs JavaScript to run. Nothing is sent anywhere either way.</p></noscript>
@@ -74,7 +73,7 @@ footer{margin-top:28px;color:var(--mute);font-size:.85rem}
 
 <footer>
   <p>A free game by StS Forensics. Every company, person and log here is invented. The hash in the game is a toy checksum so you can see links; real logs use proper cryptography. Nothing you do here is sent anywhere. Your streak is kept in your own browser only.</p>
-  <p>In puzzles that show an independent record, the game generates that record itself, as a teaching device. This is a game about records, not legal advice. Terms and privacy: <a href="./#terms">on the main page</a>. Version 0.2.0.</p>
+  <p>In puzzles that show an independent record, the game generates that record itself, as a teaching device. This is a game about records, not legal advice. Terms and privacy: <a href="./#terms">on the main page</a>. Version 0.2.2. StS Forensics Ltd, registered in England and Wales, company number 17054694, registered office 182-184 Office 17026, High Street North, London, England, E6 2JA. <button type="button" id="resetstreak" class="linkbtn">Reset my streak</button></p>
 </footer>
 </main>
 
@@ -313,6 +312,7 @@ var s=parseInt(store.get("ml_streak")||"0",10),last=store.get("ml_last");
 if(s>0&&last&&parseInt(last,10)>=todayNum-1){$("streak").textContent="Streak "+s;}
 start(todayNum);
 })();
+document.getElementById("resetstreak").onclick=function(){try{localStorage.removeItem("ml_last");localStorage.removeItem("ml_streak");}catch(e){}this.textContent="Streak cleared";};
 </script>
 </body>
 </html>

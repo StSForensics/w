@@ -9,8 +9,7 @@
 <meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The 14-Day Dry Run: a disclosure drill for your AI system's records</title>
-<meta name="claude:search" content="A free solo tabletop drill. Ten timed injects over 14 days after a claim about an AI system's action. For each, say whether you could hand the item over today. Ends with a hand-over list and a gap list you can copy. Runs in the browser, nothing is sent.">
-<meta name="description" content="A free 10 minute drill. A claim lands about something your AI system did. Ten requests arrive over 14 days. Could you answer each one from your records? Nothing is sent anywhere.">
+<meta name="description" content="A free 10 minute drill. A claim lands about something your AI system did. Ten requests arrive over 14 days. Could you answer each one from your records? Your answers are not sent anywhere.">
 <style>
 :root{--bg:#f7f6f2;--card:#fff;--ink:#1b1f23;--mute:#5b6570;--line:#d9d6cc;--accent:#0b5d57;--bad:#a8321f;--good:#1f7a3a;--warn:#8a5a00}
 @media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#eceae4;--mute:#a3acb5;--line:#343b42;--accent:#59c2b8;--bad:#ff8e78;--good:#7fd69a;--warn:#e8b95c}}
@@ -40,7 +39,7 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 </style>
 </head>
 <body>
-<noscript><p style="padding:12px;border:1px solid #888">This tool needs JavaScript to run. Nothing is sent anywhere either way.</p></noscript>
+<noscript><p style="padding:12px;border:1px solid #888">This tool needs JavaScript to run. Your answers are not sent anywhere either way.</p></noscript>
 <main>
 <div class="langbar" role="note">Also available in: <a href="fr/dry-run.html" hreflang="fr" lang="fr">Français</a> · <a href="de/dry-run.html" hreflang="de" lang="de">Deutsch</a> · <a href="es/dry-run.html" hreflang="es" lang="es">Español</a> · <a href="ja/dry-run.html" hreflang="ja" lang="ja">日本語</a> · <a href="zh-hk/dry-run.html" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a> · <a href="zh-tw/dry-run.html" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="zh-cn/dry-run.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>. These are machine translations not yet checked by native speakers; this English page prevails.</div>
 <p class="mute"><a href="index.html">All tools</a></p>
@@ -75,8 +74,8 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
   <pre id="sum" class="hidden"></pre>
   <p class="mute">Want a second pair of eyes on one gap? Write to <b>hello@sts-forensics.com</b>. Send only a sanitised gap list, never confidential detail about a real incident and nothing that would reveal a security weakness or your architecture. It is a free read, no obligation. StS Forensics.</p>
 </div>
-<p class="mute" style="margin-top:28px">The drill is built around the idea that a record is only useful in a dispute if it is complete, unaltered and tied to the action, and that you can show all three. The Product Liability Directive (EU) 2024/2853 is one reason this is being asked more often: it applies to products, which it defines to include software, placed on the market or put into service after 8 December 2026 (the Official Journal first said 9 December and a corrigendum of 7 May 2026 corrected it; 9 December 2026 is the member state transposition date). It is EU law, not automatically UK law. Article 9 deals with court-ordered disclosure of relevant evidence, limited to what is necessary and proportionate, and Article 10(2) presumes defectiveness where a defendant fails to disclose such evidence, a presumption the defendant can rebut. Those articles were checked against the consolidated text on EUR-Lex (corrigendum of 7 May 2026 applied); the recitals were not read. This is information, not legal advice.</p>
-<p class="mute">A free tool by StS Forensics. Version 0.2.0, beta, 11 Dec 2026. Terms and privacy: <a href="./#terms">on the main page</a>.</p>
+<p class="mute" style="margin-top:28px">The drill is built around the idea that a record is only useful in a dispute if it is complete, unaltered and tied to the action, and that you can show all three. The Product Liability Directive (EU) 2024/2853 is one reason this is being asked more often: it applies to products, which it defines to include software, placed on the market or put into service after 8 December 2026 (the Official Journal first said 9 December and a corrigendum of 7 May 2026 corrected it; 9 December 2026 is the member state transposition date). It is EU law, so it does not apply in Great Britain as it stands, but Northern Ireland applies it under the Windsor Framework. Article 9 deals with court-ordered disclosure of relevant evidence, limited to what is necessary and proportionate, and Article 10(2)(a) presumes defectiveness where a defendant fails to disclose such evidence, a presumption the defendant can rebut. Those articles were checked against the consolidated text on EUR-Lex (corrigendum of 7 May 2026 applied); recitals 13 and 48 (which name AI systems) were checked in the Council's text, the other recitals were not read in full. The Directive does not itself require anyone to keep records. This is a thinking drill: it does not authorise anyone to extract or hand over real records, so use invented or redacted examples, keep legal privilege and confidentiality in mind, and get legal and privacy sign-off before using real incident data. This is information, not legal advice.</p>
+<p class="mute">A free tool by StS Forensics Ltd, registered in England and Wales, company number 17054694, registered office 182-184 Office 17026, High Street North, London, England, E6 2JA. Version 0.2.2, beta, 11 Dec 2026. Terms and privacy: <a href="./#terms">on the main page</a>.</p>
 </main>
 <script>
 (function(){
@@ -84,7 +83,7 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 var INJ=[
 {day:"Day 0",from:"Your CEO",ask:"Which exact version of the model, prompt and settings was running when this happened?",why:"Without a version stamp on each action you may only be able to say what is running today."},
 {day:"Day 1",from:"Your insurer",ask:"Show the log of what the system actually did for this one customer on that date, in order.",why:"A log that mixes customers, or is summarised, is hard to hand over."},
-{day:"Day 2",from:"Your lawyer",ask:"Prove nobody has edited that log since the date.",why:"A hash chain or an outside timestamp can show that records were not edited after writing. A plain database, on its own, usually cannot. Neither shows that nothing is missing."},
+{day:"Day 2",from:"Your lawyer",ask:"Prove nobody has edited that log since the date.",why:"A hash chain whose latest value is also held outside your control, or an outside timestamp, can show that records were not edited after writing. A hash chain you keep only yourself can be rebuilt by whoever edits it, and a plain database, on its own, usually cannot show anything. None of these shows that nothing is missing."},
 {day:"Day 3",from:"Your lawyer",ask:"Prove the log has every action from that day and nothing was left out.",why:"Completeness is the hard one. Editing can be detected; a missing record usually cannot, unless a second source is kept."},
 {day:"Day 4",from:"The claimant's side",ask:"Give us the inputs the system saw and the outputs it produced, not your summary of them.",why:"Raw inputs and outputs may hold personal data, so you need to know where they are and who may open them."},
 {day:"Day 6",from:"Your CTO",ask:"Who or what approved or overrode the decision, and where is that recorded?",why:"A human-review step that leaves no record cannot be shown to have happened."},
@@ -112,7 +111,7 @@ document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){s
 function finish(){
  $("play").classList.add("hidden");$("end").classList.remove("hidden");$("end").focus();
  var tot=sc.reduce(function(a,b){return a+b},0),yes=sc.filter(function(v){return v===2}).length;
- $("verdict").textContent=yes+" of "+INJ.length+" ready to hand over today. "+(yes>=8?"Few gaps by your own account.":yes>=5?"Patchy: the gaps are fixable.":"Exposed: start with the first three fixes.");
+ $("verdict").textContent=yes+" of "+INJ.length+" ready to hand over today. "+(sc[2]<2||sc[3]<2?"Exposed on the two hardest questions (unaltered and complete): start there.":yes>=8?"Few gaps by your own account.":yes>=5?"Patchy: the gaps are fixable.":"Exposed: start with the first three fixes.");
  var rows=$("rows");rows.textContent="";
  sc.forEach(function(v,k){var r=document.createElement("div");r.className="row";var b=document.createElement("b");b.textContent=INJ[k].day;var t=document.createElement("span");t.className=v===2?"ok":v===1?"part":"no";t.textContent=(v===2?"Ready: ":v===1?"Partly: ":"Missing: ")+INJ[k].ask;r.appendChild(b);r.appendChild(t);rows.appendChild(r);});
  var order=sc.map(function(v,k){return{v:v,k:k}}).filter(function(x){return x.v<2}).sort(function(a,b){return a.v-b.v||a.k-b.k}).slice(0,3);
@@ -121,7 +120,7 @@ function finish(){
  order.forEach(function(x){var p=document.createElement("div");p.className="card";p.textContent=INJ[x.k].day+": "+FIX[x.k];fx.appendChild(p);});
  var lines=["14-Day Dry Run"+(sysname?" for "+sysname:""),yes+" of "+INJ.length+" ready today",""];
  sc.forEach(function(v,k){lines.push(INJ[k].day+" | "+(v===2?"ready":v===1?"partly":"missing")+" | "+INJ[k].ask);});
- lines.push("","Self-assessed. Not legal advice.");$("sum").textContent=lines.join("\n");
+ lines.push("","Self-assessed by the person who answered. Not checked by StS Forensics. Not a certificate, rating, audit, assurance or legal advice.");$("sum").textContent=lines.join("\n");
  $("prog").style.width="100%";
 }
 $("copy").onclick=function(){var pre=$("sum");pre.classList.remove("hidden");var t=pre.textContent;
