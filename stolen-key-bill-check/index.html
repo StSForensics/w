@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Stolen Key Bill Check (beta) | StS Forensics</title>
+<style>
+  :root { --ink:#1b1f24; --muted:#5b6470; --line:#d9dee4; --bg:#fbfbfa; --card:#ffffff; --accent:#1f4e79; --warn:#8a4b00; --bad:#9b1c1c; --ok:#1d6b3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 920px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 1.7rem; margin: 0 0 6px; }
+  h2 { font-size: 1.2rem; margin: 30px 0 8px; }
+  p.lede { color: var(--muted); margin-top: 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:14px 0; }
+  label { display:block; font-weight:600; margin: 10px 0 4px; }
+  .hint { font-weight:400; color:var(--muted); font-size:.92rem; }
+  textarea, input, select { width:100%; font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding:8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  textarea { min-height: 120px; }
+  .row { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  button { font: inherit; padding: 9px 14px; border-radius: 6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; margin: 6px 6px 0 0; }
+  button.secondary { background:#fff; color:var(--accent); }
+  table { border-collapse: collapse; width:100%; font-size:.92rem; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  .flag-outside { color:var(--bad); font-weight:600; }
+  .flag-gap { color:var(--warn); font-weight:600; }
+  .flag-surge { color:var(--accent); font-weight:600; }
+  .flag-ownhigher { color:var(--muted); font-weight:600; }
+  .totals { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:10px; }
+  .totals div { border:1px solid var(--line); border-radius:8px; padding:10px; background:#fff; }
+  .totals b { display:block; font-size:1.3rem; }
+  pre { white-space: pre-wrap; word-break: break-word; background:#f3f4f6; padding:12px; border-radius:8px; font-size:.85rem; }
+  .error { color:var(--bad); font-weight:600; }
+  .small { font-size:.88rem; color:var(--muted); }
+  details { margin: 8px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Stolen Key Bill Check</h1>
+<p class="lede">Beta 0.1.1, 19 Dec 2026. For anyone whose AI provider key was stolen or whose own agent ran away with the bill. Compare what your provider counted with what your own log shows, minute by minute, and get a dated claim sheet.</p>
+
+<div class="card">
+<p><b>Everything stays in your browser.</b> Nothing you paste or load is sent anywhere. This page sets no cookies, uses no analytics and loads nothing from other websites. Use counts only. Never paste prompts, outputs or keys.</p>
+<p class="small">Want to see it work first? Load a made-up example:
+<button class="secondary" type="button" data-sample="spike">Outside spike</button>
+<button class="secondary" type="button" data-sample="loop">Own agent loop</button>
+<button class="secondary" type="button" data-sample="clean">Everything matches</button></p>
+</div>
+
+<h2>First, before anything else</h2>
+<div class="card small">
+<ol>
+<li>Tell your cyber insurer or broker now. Late notice can put cover at risk.</li>
+<li>Rotate or revoke the key directly with the provider. Reporting it to a hosting platform does not revoke it.</li>
+<li>File the provider's fraud or refund claim and keep the case ID.</li>
+<li>Ask in writing whether disputed charges must be paid while the claim is reviewed, and pause any automatic top-up.</li>
+<li>Keep the original exports unchanged. The sheet records their SHA-256 so anyone can check they were not altered later.</li>
+</ol>
+<p>Out of scope: if someone took over your billing or provider account, you may have no log of your own to compare, and this page cannot help. Steps adapted from the Cloud Security Alliance research note "Who Pays for Stolen Inference?" (11 Nov 2026).</p>
+</div>
+
+<h2>1. What your provider counted</h2>
+<div class="card">
+<label for="prov">Provider usage export <span class="hint">CSV with one row per time bucket: <code>timestamp,count</code>. Timestamps in ISO 8601 (UTC) or Unix seconds. An OpenAI organisation usage export (JSON) also works, but that reader has not been tested on real exports yet.</span></label>
+<textarea id="prov" spellcheck="false" placeholder="timestamp,count&#10;2026-10-21T00:00:00Z,5&#10;2026-10-21T00:01:00Z,4"></textarea>
+<input id="provFile" type="file" accept=".csv,.json,.txt" aria-label="Load provider export from a file">
+<div class="row">
+  <div><label for="keyId">API key ID <span class="hint">optional. Needs an export grouped by API key, otherwise the page stops</span></label><input id="keyId" placeholder="key_..."></div>
+  <div><label for="unit">What the counts measure</label>
+    <select id="unit"><option value="requests">Requests</option><option value="tokens">Tokens</option></select></div>
+</div>
+<details><summary class="small">Where do I get this?</summary>
+<p class="small">OpenAI: the organisation usage API returns per-key request counts in 1-minute, 1-hour or 1-day buckets (admin key needed). Anthropic: the usage report can be filtered by API key in 1-minute, 1-hour or 1-day buckets (organisation accounts only; it reports tokens, so choose Tokens and export to CSV yourself). Other providers: use whatever per-time usage export they offer. Both sides must measure the same thing.</p></details>
+</div>
+
+<h2>2. What your own log shows</h2>
+<div class="card">
+<label for="ownUnit">What your log counts</label>
+<select id="ownUnit"><option value="requests">Requests (one row is one request, or a count of requests)</option><option value="tokens">Tokens</option></select>
+<label for="own">Your own log <span class="hint">CSV, either one row per request (<code>timestamp</code>) or one row per bucket (<code>timestamp,count</code>). Take it from your gateway, proxy or app log for the same key.</span></label>
+<textarea id="own" spellcheck="false" placeholder="timestamp&#10;2026-10-21T00:00:07Z&#10;2026-10-21T00:00:14Z"></textarea>
+<input id="ownFile" type="file" accept=".csv,.txt" aria-label="Load your own log from a file">
+</div>
+
+<h2>3. Your declared boundary</h2>
+<div class="card">
+<p class="small">The sheet only speaks for what you declare here. Be precise: what the key could reach, and what your own log does and does not capture.</p>
+<div class="row">
+  <div><label for="bKey">Key or account covered <span class="hint">a label only, never the key itself</span></label><input id="bKey" placeholder="e.g. production key ending 4f2a"></div>
+  <div><label for="bLog">Your log source</label><input id="bLog" placeholder="e.g. API gateway access log"></div>
+</div>
+<label for="bGaps">Known limits of your log <span class="hint">e.g. "does not capture calls made outside the gateway"</span></label>
+<input id="bGaps">
+<label for="bCase">Provider case ID, if you have one</label>
+<input id="bCase" placeholder="e.g. as shown in the provider's reply">
+<label for="bRef">Second reference you could show, if any <span class="hint">e.g. invoices to your own customers, network egress counts</span></label>
+<input id="bRef">
+<div class="row">
+  <div><label for="width">Bucket width</label>
+    <select id="width"><option value="1">1 minute</option><option value="5" selected>5 minutes</option><option value="60">1 hour</option><option value="1440">1 day</option></select></div>
+  <div><label for="absTol">Ignore differences up to (count)</label><input id="absTol" type="number" min="0" step="1" value="1"></div>
+  <div><label for="pctTol">or up to (% of the larger count)</label><input id="pctTol" type="number" min="0" step="0.5" value="2"></div>
+  <div><label for="surge">Surge factor <span class="hint">times your typical rate</span></label><input id="surge" type="number" min="2" step="1" value="5"></div>
+</div>
+<label><input id="offset" type="checkbox" checked style="width:auto"> Allow for clock offset between the two logs <span class="hint">a difference is not flagged if the three buckets around it agree within tolerance. Turn off to see every bucket on its own.</span></label>
+<button type="button" id="run">Compare the counts</button>
+<p id="err" class="error" role="alert"></p>
+</div>
+
+<section id="results" hidden>
+<h2>4. Result</h2>
+<div class="card">
+  <div class="totals" id="totals"></div>
+  <p id="headline"></p>
+  <p id="notes" class="small"></p><p class="small">The flags are signals for review, not findings about who used the key. Read them with the boundary you declared. All declared details come from the claimant and are not verified by this page.</p>
+  <table><thead><tr><th>From (UTC)</th><th>Length</th><th>Signal</th><th>Provider</th><th>Your log</th><th>Difference</th></tr></thead><tbody id="wins"></tbody></table>
+  <details><summary class="small">What the signals mean</summary>
+  <ul class="small">
+    <li><span class="flag-outside">Provider far higher</span>: the provider counted use while your log showed none, or far above your typical rate while yours did not. Possible explanations include use outside your log, a gap in your log and a clock offset. This page cannot tell which.</li>
+    <li><span class="flag-gap">Provider higher</span>: the provider counted more than your log, but not far above your typical rate. Possible explanations include use that did not pass through your log, missing log entries and a clock offset.</li>
+    <li><span class="flag-surge">Both far above typical</span>: the two counts agree and both are far above your typical rate. The page cannot tell why. Check your own systems and your key use first.</li>
+    <li><span class="flag-ownhigher">Own log higher</span>: your log shows more than the provider counted. Check clock settings, bucket width and what each side counts first.</li>
+  </ul></details>
+</div>
+<h2>5. Claim sheet</h2>
+<div class="card">
+  <pre id="sheet"></pre>
+  <button type="button" id="copy">Copy the sheet</button>
+  <button type="button" id="dl" class="secondary">Download as .txt</button>
+  <span id="copied" class="small" aria-live="polite"></span>
+</div>
+</section>
+
+<h2>Small print</h2>
+<div class="card small">
+<p>Provided "AS IS", WITHOUT WARRANTY OF ANY KIND. Not legal advice. Not a certificate, rating, audit or assurance, and not a finding about who used a key. No client, adviser or professional relationship is created. The example data is invented. Liability is limited to the extent the law allows. English law applies, and the courts of England and Wales have jurisdiction, subject to any mandatory rights where you live.</p>
+<p>Made by StS Forensics Ltd. This page is one file and you can view its source. Questions, or an insurer, platform or provider wanting to test it on real claims: <a href="mailto:hello@sts-forensics.com">hello@sts-forensics.com</a>.</p>
+</div>
+</main>
+
+<script>
+"use strict";
+var TOOL = "StS Forensics Stolen Key Bill Check, beta 0.1.1 (19 Dec 2026)";
+
+/* ---------- parsing ---------- */
+function parseTs(s) {
+  s = String(s).trim().replace(/^"|"$/g, "");
+  if (/^\d{9,11}$/.test(s)) return Number(s);
+  if (/^\d{12,14}$/.test(s)) return Math.floor(Number(s) / 1000);
+  var t = Date.parse(s);
+  if (isNaN(t)) return null;
+  if (!/[zZ]|[+-]\d\d:?\d\d$/.test(s)) return null; // require an explicit time zone
+  return Math.floor(t / 1000);
+}
+
+function parseCsv(text, label) {
+  var rows = [];
+  var lines = String(text).split(/\r?\n/);
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i].trim();
+    if (!line || line.charAt(0) === "#") continue;
+    var cells = line.split(",");
+    var ts = parseTs(cells[0]);
+    if (ts === null) {
+      if (rows.length === 0 && /[a-z]/i.test(cells[0])) continue; // header row
+      throw new Error(label + ": line " + (i + 1) + " has a timestamp this page cannot read. Use ISO 8601 with a time zone (for example 2026-10-21T00:00:00Z) or Unix seconds.");
+    }
+    var c = 1;
+    if (cells.length > 1 && cells[1].trim() !== "") {
+      c = Number(cells[1].trim());
+      if (!isFinite(c) || c < 0) throw new Error(label + ": line " + (i + 1) + " has a count that is not a number.");
+    }
+    rows.push([ts, c]);
+  }
+  if (!rows.length) throw new Error(label + ": no rows found.");
+  return rows;
+}
+
+var provNotes = [];
+function parseOpenAiJson(obj, unit, keyId) {
+  var pages = Array.isArray(obj) ? obj : [obj];
+  var rows = [], nullIds = 0, matched = 0;
+  pages.forEach(function (pg) { if (pg && pg.has_more === true) provNotes.push("The export says more pages exist (has_more is true). Only the pages you pasted are counted, so the provider total may be too low."); });
+  pages.forEach(function (pg) {
+    var buckets = (pg && Array.isArray(pg.data)) ? pg.data : [];
+    buckets.forEach(function (b) {
+      if (typeof b.start_time !== "number" || !Array.isArray(b.results)) return;
+      var sum = 0;
+      b.results.forEach(function (r) {
+        if (keyId) {
+          if (!r.api_key_id) { nullIds++; return; }
+          if (r.api_key_id !== keyId) return;
+          matched++;
+        }
+        if (unit === "tokens") sum += (Number(r.input_tokens) || 0) + (Number(r.output_tokens) || 0);
+        else sum += Number(r.num_model_requests) || 0;
+      });
+      rows.push([b.start_time, sum]);
+    });
+  });
+  if (!rows.length) throw new Error("Provider export: the JSON has no usage buckets this page recognises.");
+  if (keyId && nullIds > 0 && matched === 0) throw new Error("Provider export: you entered a key ID but this export has no key IDs on its rows. Export again grouped by API key, or clear the key ID box. Nothing was counted.");
+  if (keyId && matched === 0) throw new Error("Provider export: no rows carry the key ID you entered. Check the ID or clear the box.");
+  if (keyId && nullIds > 0) provNotes.push("Some rows had no key ID and were left out of the count.");
+  return rows;
+}
+
+function parseProvider(text, unit, keyId) {
+  var t = String(text).trim();
+  provNotes = [];
+  if (t.charAt(0) === "{" || t.charAt(0) === "[") {
+    var obj;
+    try { obj = JSON.parse(t); } catch (e) { throw new Error("Provider export: the JSON could not be read."); }
+    return parseOpenAiJson(obj, unit, keyId);
+  }
+  return parseCsv(t, "Provider export");
+}
+
+/* ---------- analysis (same rules as tests/reference implementation) ---------- */
+function bucketise(rows, widthMin) {
+  var w = widthMin * 60, m = new Map();
+  rows.forEach(function (r) { var k = Math.floor(r[0] / w) * w; m.set(k, (m.get(k) || 0) + r[1]); });
+  return m;
+}
+
+function median(a) {
+  if (!a.length) return 0;
+  var s = a.slice().sort(function (x, y) { return x - y; }), n = s.length;
+  return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+}
+
+function analyse(provRows, ownRows, opt) {
+  opt.offset = opt.offset === true;
+  var w = opt.widthMin * 60;
+  var P = bucketise(provRows, opt.widthMin), O = bucketise(ownRows, opt.widthMin);
+  var keys = Array.from(P.keys()).concat(Array.from(O.keys()));
+  var lo = Math.min.apply(null, keys), hi = Math.max.apply(null, keys);
+  var n = (hi - lo) / w + 1;
+  if (n > 200000) throw new Error("That is more than 200,000 buckets. Choose a wider bucket or a shorter period.");
+  var prov = [], own = [], ts = [];
+  for (var i = 0; i < n; i++) { var k = lo + i * w; ts.push(k); prov.push(P.get(k) || 0); own.push(O.get(k) || 0); }
+  var nz = own.filter(function (x) { return x > 0; });
+  var b = Math.max(1, nz.length ? median(nz) : 1);
+  var near = function (a, j) { var x = 0; for (var q = j - 1; q <= j + 1; q++) if (q >= 0 && q < n) x += a[q]; return x; };
+  var flags = prov.map(function (p, j) {
+    var o = own[j], d = p - o, t = Math.max(opt.absTol, opt.pctTol * Math.max(p, o));
+    if (opt.offset && Math.abs(d) > t) {
+      var pn = near(prov, j), on = near(own, j);
+      if (Math.abs(pn - on) <= Math.max(opt.absTol, opt.pctTol * Math.max(pn, on))) return "ok";
+    }
+    if (d > t && (o === 0 || p > opt.surge * b)) return "outside";
+    if (d > t) return "gap";
+    if (d < -t) return "ownhigher";
+    if (o > opt.surge * b) return "surge";
+    return "ok";
+  });
+  var wins = [];
+  flags.forEach(function (f, j) {
+    if (f === "ok") return;
+    var last = wins[wins.length - 1];
+    if (last && last.flag === f && last.end === j) { last.end = j + 1; last.p += prov[j]; last.o += own[j]; }
+    else wins.push({ flag: f, start: j, end: j + 1, p: prov[j], o: own[j] });
+  });
+  var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+  return {
+    ts: ts, widthMin: opt.widthMin, baseline: b,
+    provider_total: sum(prov), own_total: sum(own), net_difference: sum(prov) - sum(own),
+    windows: wins.map(function (x) {
+      return { flag: x.flag, start: iso(ts[x.start]), minutes: (x.end - x.start) * opt.widthMin, provider: x.p, own: x.o, difference: x.p - x.o };
+    })
+  };
+}
+
+function iso(sec) { return new Date(sec * 1000).toISOString().replace(".000Z", "Z"); }
+
+/* ---------- secret guard ---------- */
+var SECRET = /(\bsk-[A-Za-z0-9_-]{12,}|\bsk-ant-[A-Za-z0-9_-]{8,}|\bAIza[0-9A-Za-z_-]{20,}|\bghp_[A-Za-z0-9]{20,}|\bAKIA[0-9A-Z]{12,}|\bxox[abp]-[A-Za-z0-9-]{10,}|\bBearer\s+[A-Za-z0-9._-]{20,})/;
+function guardSecrets(ids) {
+  ids.forEach(function (id) {
+    var v = $(id).value;
+    var longTok = /(^|\s)[A-Za-z0-9_-]{32,}(\s|$)/.test(v) && ["bKey","bLog","bGaps","bRef","bCase"].indexOf(id) >= 0;
+    if (SECRET.test(v) || longTok) throw new Error("A box holds something that looks like a key or token. Remove it and use a label such as 'production key ending 4f2a'. Nothing was processed or kept.");
+  });
+}
+
+/* ---------- hashing ---------- */
+async function sha256(text) {
+  if (!(window.crypto && crypto.subtle)) return "not available in this browser";
+  var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+}
+
+/* ---------- samples (invented data, same as tests/vectors) ---------- */
+function makeSample(name) {
+  var T0 = Date.UTC(2026, 9, 21, 0, 0, 0) / 1000, N = 360, s = 7, own = [];
+  for (var i = 0; i < N; i++) { s = Number((1103515245n * BigInt(s) + 12345n) % 2147483648n); own.push(3 + s % 4); }
+  var prov = own.slice();
+  if (name === "spike") { for (i = 200; i < 260; i++) prov[i] += 400; own[100] -= 2; }
+  if (name === "loop") { for (i = 150; i < 190; i++) { own[i] = 300; prov[i] = 300; } }
+  var p = ["timestamp,count"], o = ["timestamp"];
+  for (i = 0; i < N; i++) {
+    p.push(iso(T0 + i * 60) + "," + prov[i]);
+    for (var j = 0; j < own[i]; j++) o.push(iso(T0 + i * 60 + (j * 7) % 60));
+  }
+  return { prov: p.join("\n"), own: o.join("\n") };
+}
+
+/* ---------- UI ---------- */
+var $ = function (id) { return document.getElementById(id); };
+var LABEL = { outside: "Provider far higher", gap: "Provider higher", surge: "Both far above typical", ownhigher: "Own log higher" };
+var lastSheet = "";
+
+function fmt(n) { return Number(n).toLocaleString("en-GB"); }
+
+function cell(tr, text, cls) { var td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; tr.appendChild(td); }
+
+async function run() {
+  $("err").textContent = "";
+  try {
+    var unit = $("unit").value;
+    var opt = {
+      widthMin: Number($("width").value),
+      absTol: Math.max(0, Number($("absTol").value) || 0),
+      pctTol: Math.max(0, Number($("pctTol").value) || 0) / 100,
+      surge: Math.max(2, Number($("surge").value) || 5)
+    };
+    guardSecrets(["prov","own","bKey","bLog","bGaps","bRef","bCase","keyId"]);
+    if (unit !== $("ownUnit").value) throw new Error("The provider side counts " + unit + " and your log counts " + $("ownUnit").value + ". Convert one side first so both measure the same thing.");
+    opt.offset = $("offset").checked;
+    var provText = $("prov").value, ownText = $("own").value;
+    if (!provText.trim() || !ownText.trim()) throw new Error("Paste or load both the provider export and your own log.");
+    var provRows = parseProvider(provText, unit, $("keyId").value.trim());
+    var ownRows = parseCsv(ownText, "Your own log");
+    var r = analyse(provRows, ownRows, opt);
+    render(r, unit);
+    $("notes").textContent = provNotes.join(" ");
+    lastSheet = await buildSheet(r, unit, opt, provText, ownText);
+    $("sheet").textContent = lastSheet;
+    $("results").hidden = false;
+    $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+    window.__lastResult = r;
+  } catch (e) {
+    $("err").textContent = e.message;
+    $("results").hidden = true;
+  }
+}
+
+function render(r, unit) {
+  var t = $("totals"); t.textContent = "";
+  [["Provider counted", r.provider_total], ["Your log shows", r.own_total], ["Difference", r.net_difference]].forEach(function (x) {
+    var d = document.createElement("div"); var b = document.createElement("b"); b.textContent = fmt(x[1]);
+    d.appendChild(b); d.appendChild(document.createTextNode(x[0] + " (" + unit + ")")); t.appendChild(d);
+  });
+  var out = r.windows.filter(function (w) { return w.flag === "outside"; }).reduce(function (a, w) { return a + w.difference; }, 0);
+  $("headline").textContent = r.windows.length
+    ? "Counts differ by " + fmt(r.net_difference) + " " + unit + " within the declared boundary. " + r.windows.length + " flagged window(s); " + fmt(out) + " " + unit + " fall in provider-far-higher windows."
+    : "Counts agree within your tolerance for the whole period. Nothing flagged.";
+  var tb = $("wins"); tb.textContent = "";
+  r.windows.forEach(function (w) {
+    var tr = document.createElement("tr");
+    cell(tr, w.start); cell(tr, w.minutes + " min"); cell(tr, LABEL[w.flag], "flag-" + w.flag);
+    cell(tr, fmt(w.provider)); cell(tr, fmt(w.own)); cell(tr, fmt(w.difference));
+    tb.appendChild(tr);
+  });
+}
+
+async function buildSheet(r, unit, opt, provText, ownText) {
+  var L = [];
+  var v = function (id) { return $(id).value.trim() || "(not stated)"; };
+  L.push("AI USAGE COUNT COMPARISON");
+  L.push("Made with: " + TOOL);
+  L.push("Generated: " + new Date().toISOString());
+  L.push("");
+  L.push("All details below are declared by the claimant and are not verified by this tool.");
+  L.push("Out of scope: takeover of a billing or provider account, where the owner has no log of their own to compare.");
+  L.push("");
+  L.push("Declared boundary");
+  L.push("Key or account: " + v("bKey"));
+  L.push("Own log source: " + v("bLog"));
+  L.push("Known limits of own log: " + v("bGaps"));
+  L.push("Provider case ID: " + v("bCase"));
+  L.push("Second reference available: " + v("bRef"));
+  L.push("Period compared (UTC): " + iso(r.ts[0]) + " to " + iso(r.ts[r.ts.length - 1] + r.widthMin * 60));
+  L.push("Unit: " + unit + "; bucket width: " + r.widthMin + " min; tolerance: " + opt.absTol + " or " + (opt.pctTol * 100) + "%; surge factor: " + opt.surge + "x typical rate (" + r.baseline + " per bucket); clock-offset allowance: " + (opt.offset ? "on (three-bucket check)" : "off"));
+  L.push("Both sides measure: " + unit + " (declared by the claimant)");
+  provNotes.forEach(function (n) { L.push("Note: " + n); });
+  L.push("");
+  L.push("Totals");
+  L.push("Provider counted: " + r.provider_total);
+  L.push("Own log shows: " + r.own_total);
+  L.push("Counts differ by " + r.net_difference + " " + unit + " within the declared boundary.");
+  L.push("");
+  L.push("Flagged windows (signals for review, not findings about who used the key)");
+  if (!r.windows.length) L.push("None.");
+  r.windows.forEach(function (w) {
+    L.push(w.start + " | " + w.minutes + " min | " + LABEL[w.flag] + " | provider " + w.provider + " | own " + w.own + " | difference " + w.difference);
+  });
+  L.push("");
+  L.push("Input fingerprints (SHA-256 of the exact text compared)");
+  L.push("Provider export: " + await sha256(provText));
+  L.push("Own log: " + await sha256(ownText));
+  L.push("");
+  L.push("This sheet compares two sets of counts. It is not legal advice, a certificate, an audit or assurance. It does not show who used the key, and a count difference can have many causes, including clock offset and gaps in either log.");
+  var body = L.join("\n");
+  return body + "\nSheet SHA-256 (of all lines above): " + await sha256(body) + "\n";
+}
+
+function loadFile(input, target) {
+  input.addEventListener("change", function () {
+    var f = input.files && input.files[0]; if (!f) return;
+    if (f.size > 50 * 1024 * 1024) { $("err").textContent = "That file is over 50 MB. Use a wider bucket export."; return; }
+    var rd = new FileReader();
+    rd.onload = function () { $(target).value = rd.result; };
+    rd.readAsText(f);
+  });
+}
+
+document.querySelectorAll("[data-sample]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var s = makeSample(b.getAttribute("data-sample"));
+    $("prov").value = s.prov; $("own").value = s.own; $("unit").value = "requests"; $("width").value = "1";
+    $("absTol").value = "1"; $("pctTol").value = "2"; $("surge").value = "5"; $("keyId").value = "";
+    $("ownUnit").value = "requests"; $("offset").checked = true; $("bCase").value = "";
+    $("bKey").value = "Example key (invented data)"; $("bLog").value = "Example gateway log";
+    $("bGaps").value = "Example only"; $("bRef").value = "";
+    run();
+  });
+});
+$("run").addEventListener("click", run);
+loadFile($("provFile"), "prov"); loadFile($("ownFile"), "own");
+$("copy").addEventListener("click", function () {
+  if (navigator.clipboard) navigator.clipboard.writeText(lastSheet).then(function () { $("copied").textContent = "Copied."; }, function () { $("copied").textContent = "Copy failed. Select the text instead."; });
+});
+$("dl").addEventListener("click", function () {
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lastSheet], { type: "text/plain" }));
+  a.download = "usage-count-comparison-" + new Date().toISOString().slice(0, 10) + ".txt";
+  document.body.appendChild(a); a.click(); a.remove();
+});
+</script>
+</body>
+</html>
