@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Made-up example: your log 1,618 calls, provider counted 25,620. Stolen Key Bill Check by StS Forensics.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://stsforensics.github.io/w/assets/og-bill-check.jpg">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/JqAZhv30uA+DZx/rLcYoam1GIIL3M03wcPQ6YYni4E='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wzfZmLAJcsdyO5vE8WHtVX2xAeSSV48TiUAVChwZNgI='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Stolen Key Bill Check (beta) | StS Forensics</title>
 <meta name="theme-color" content="#152941">
 <style>
@@ -75,12 +75,12 @@
 </header>
 <div class="hero"><div>
 <h1>Stolen Key Bill Check</h1>
-<p class="lede">Beta 0.1.5, 23 Dec 2026. For anyone whose AI provider key was stolen or whose own agent ran away with the bill. Compare what your provider counted with what your own log shows, time window by time window, and get a dated comparison sheet.</p>
+<p class="lede">Beta 0.1.6, 23 Dec 2026. For anyone whose AI provider key was stolen or whose own agent ran away with the bill. Compare what your provider counted with what your own log shows, time window by time window, and get a dated comparison sheet.</p>
 </div></div>
 <main>
 
 <div class="card">
-<p><b>What you paste stays in your browser.</b> This page does not send it anywhere. The host that serves the page may still see ordinary visit details such as your IP address. This page sets no cookies, uses no analytics and loads nothing from other websites. Use counts only. Never paste prompts, outputs or keys.</p>
+<p><b>What you paste stays in your browser.</b> This page does not send it anywhere, though it cannot protect it from browser extensions or other software on your device. The host that serves the page may still see ordinary visit details such as your IP address. This page sets no cookies, uses no analytics and loads nothing from other websites. Use counts only. Never paste prompts, outputs or keys.</p>
 <p class="small">Want to see it work first? Load a made-up example:
 <button class="secondary" type="button" data-sample="spike">Outside spike</button>
 <button class="secondary" type="button" data-sample="loop">Own agent loop</button>
@@ -88,7 +88,7 @@
 </div>
 
 <div class="card small">
-<p><b>No stolen key?</b> The same comparison works as a first completeness check: does your own log account for what the provider counted? You run it yourself, so it is not independent. A difference does not show that any record was left out, and matching counts do not show that the log is complete. If someone outside your team needs to run it, write to <a href="mailto:hello@sts-forensics.com?subject=Independent%20count%20comparison">hello@sts-forensics.com</a>.</p>
+<p><b>No stolen key?</b> The same comparison works as a first reconciliation check: does your own log account for what the provider counted? You run it yourself, so it is not independent. A difference does not show that any record was left out, and matching counts do not show that the log is complete. If someone outside your team needs to run it, write to <a href="mailto:hello@sts-forensics.com?subject=Independent%20count%20comparison">hello@sts-forensics.com</a>.</p>
 </div>
 
 <h2>First, before anything else</h2>
@@ -122,7 +122,7 @@
 <div class="card">
 <label for="ownUnit">What your log counts</label>
 <select id="ownUnit"><option value="requests">Requests (one row is one request, or a count of requests)</option><option value="tokens">Tokens</option></select>
-<label for="own">Your own log <span class="hint">CSV, either one row per request (<code>timestamp</code>) or one row per bucket (<code>timestamp,count</code>). A wider gateway log works if its header names the time column; other columns are ignored. Take it from your gateway, proxy or app log for the same key.</span></label>
+<label for="own">Your own log <span class="hint">CSV, either one row per request (<code>timestamp</code>) or one row per bucket (<code>timestamp,count</code>). A wider gateway log works if its header names the time column; other columns are ignored. Take it from your gateway, proxy or app log for the same key. Check whether your log counts every request or only successful ones; if the provider counts differently, that alone can cause a difference.</span></label>
 <textarea id="own" spellcheck="false" placeholder="timestamp&#10;2026-10-21T00:00:07Z&#10;2026-10-21T00:00:14Z"></textarea>
 <input id="ownFile" type="file" accept=".csv,.txt" aria-label="Load your own log from a file">
 </div>
@@ -188,7 +188,7 @@
 
 <script>
 "use strict";
-var TOOL = "StS Forensics Stolen Key Bill Check, beta 0.1.5 (23 Dec 2026)";
+var TOOL = "StS Forensics Stolen Key Bill Check, beta 0.1.6 (23 Dec 2026)";
 
 /* ---------- parsing ---------- */
 function parseTs(s) {
