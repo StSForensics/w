@@ -31,7 +31,7 @@ Open index.html in a browser, or run `python3 -m http.server` in this folder. Th
 
 ## Comments on O4M Record Tests 2026
 
-Open until 1 December 2026. Email comments@sts-forensics.com with the subject "O4M Record Tests", or open an issue on the o4m-record-tests repository. Comments and replies are published in a comment log.
+Open until 15 January 2027 (reopened, erratum E-013). Email comments@sts-forensics.com with the subject "O4M Record Tests", or open an issue on the o4m-record-tests repository. Comments and replies are published in a comment log.
 
 Work enquiries: work@o4m.ai
 

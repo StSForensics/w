@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://stsforensics.github.io/w/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://stsforensics.github.io/w/what-is-o4m/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://stsforensics.github.io/w/check-ai-log-complete/</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://stsforensics.github.io/w/record-tests-2026/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://stsforensics.github.io/w/unaltered-vs-complete-ai-logs/</loc>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://stsforensics.github.io/w/comment-on-o4m-record-tests/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://stsforensics.github.io/w/work-with-sts-forensics/</loc>
@@ -47,5 +47,9 @@
   <url>
     <loc>https://stsforensics.github.io/w/question-map/</loc>
     <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://stsforensics.github.io/w/stolen-key-bill-check/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>
