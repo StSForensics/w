@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Made-up example: your log 1,618 calls, provider counted 25,620. Stolen Key Bill Check by StS Forensics.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://stsforensics.github.io/w/assets/og-bill-check.jpg">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1q3Sf6JrCR+vwSMLiXMuRZxfTLVyv+0zkUmuSvtWUSU='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Stolen Key Bill Check (beta) | StS Forensics</title>
 <style>
   :root { --ink:#1b1f24; --muted:#5b6470; --line:#d9dee4; --bg:#fbfbfa; --card:#ffffff; --accent:#1f4e79; --warn:#8a4b00; --bad:#9b1c1c; --ok:#1d6b3a; }
@@ -54,7 +54,7 @@
 <body>
 <main>
 <h1>Stolen Key Bill Check</h1>
-<p class="lede">Beta 0.1.3, 23 Dec 2026. For anyone whose AI provider key was stolen or whose own agent ran away with the bill. Compare what your provider counted with what your own log shows, time window by time window, and get a dated comparison sheet.</p>
+<p class="lede">Beta 0.1.4, 23 Dec 2026. For anyone whose AI provider key was stolen or whose own agent ran away with the bill. Compare what your provider counted with what your own log shows, time window by time window, and get a dated comparison sheet.</p>
 
 <div class="card">
 <p><b>What you paste stays in your browser.</b> This page does not send it anywhere. The host that serves the page may still see ordinary visit details such as your IP address. This page sets no cookies, uses no analytics and loads nothing from other websites. Use counts only. Never paste prompts, outputs or keys.</p>
@@ -82,7 +82,7 @@
 
 <h2>1. What your provider counted</h2>
 <div class="card">
-<label for="prov">Provider usage export <span class="hint">CSV with one row per time bucket: <code>timestamp,count</code>. Timestamps in ISO 8601 (UTC) or Unix seconds. An OpenAI organisation usage export (JSON) also works, but that reader has not been tested on real exports yet.</span></label>
+<label for="prov">Provider usage export <span class="hint">CSV with one row per time bucket: <code>timestamp,count</code>. Extra columns are fine if a header row names the time and count columns. Timestamps in ISO 8601 (UTC) or Unix seconds. An OpenAI organisation usage export (JSON) also works, but that reader has not been tested on real exports yet.</span></label>
 <textarea id="prov" spellcheck="false" placeholder="timestamp,count&#10;2026-10-21T00:00:00Z,5&#10;2026-10-21T00:01:00Z,4"></textarea>
 <input id="provFile" type="file" accept=".csv,.json,.txt" aria-label="Load provider export from a file">
 <div class="row">
@@ -99,7 +99,7 @@
 <div class="card">
 <label for="ownUnit">What your log counts</label>
 <select id="ownUnit"><option value="requests">Requests (one row is one request, or a count of requests)</option><option value="tokens">Tokens</option></select>
-<label for="own">Your own log <span class="hint">CSV, either one row per request (<code>timestamp</code>) or one row per bucket (<code>timestamp,count</code>). Take it from your gateway, proxy or app log for the same key.</span></label>
+<label for="own">Your own log <span class="hint">CSV, either one row per request (<code>timestamp</code>) or one row per bucket (<code>timestamp,count</code>). A wider gateway log works if its header names the time column; other columns are ignored. Take it from your gateway, proxy or app log for the same key.</span></label>
 <textarea id="own" spellcheck="false" placeholder="timestamp&#10;2026-10-21T00:00:07Z&#10;2026-10-21T00:00:14Z"></textarea>
 <input id="ownFile" type="file" accept=".csv,.txt" aria-label="Load your own log from a file">
 </div>
@@ -164,7 +164,7 @@
 
 <script>
 "use strict";
-var TOOL = "StS Forensics Stolen Key Bill Check, beta 0.1.3 (23 Dec 2026)";
+var TOOL = "StS Forensics Stolen Key Bill Check, beta 0.1.4 (23 Dec 2026)";
 
 /* ---------- parsing ---------- */
 function parseTs(s) {
@@ -177,27 +177,82 @@ function parseTs(s) {
   return Math.floor(t / 1000);
 }
 
-function parseCsv(text, label, needCount) {
-  var rows = [];
-  var lines = String(text).split(/\r?\n/);
+function splitCsv(line) {
+  var out = [], cur = "", q = false;
+  for (var i = 0; i < line.length; i++) {
+    var ch = line.charAt(i);
+    if (q) { if (ch === '"') { if (line.charAt(i + 1) === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"' && cur.trim() === "") { q = true; cur = ""; }
+    else if (ch === ",") { out.push(cur); cur = ""; }
+    else cur += ch;
+  }
+  if (q) return null;
+  out.push(cur);
+  return out.map(function (x) { return x.trim(); });
+}
+
+var TIME_NAMES = ["timestamp", "start_time", "starting_at", "datetime", "time", "ts", "date"];
+var COUNT_NAMES = { requests: ["count", "requests", "request_count", "num_requests", "num_model_requests"], tokens: ["count", "tokens", "total_tokens"] };
+var KEY_NAMES = ["api_key_id", "key_id"];
+
+/* A header row that names a time column lets the page pick its columns and ignore the rest. */
+function readHeader(cells, label, needCount, unit) {
+  var names = cells.map(function (x) { return x.toLowerCase().replace(/[\s-]+/g, "_"); });
+  var t = -1;
+  TIME_NAMES.some(function (n) { t = names.indexOf(n); return t >= 0; });
+  if (t < 0) return null;
+  var counts = [];
+  names.forEach(function (n, i) { if (COUNT_NAMES[unit].indexOf(n) >= 0) counts.push(i); });
+  if (counts.length > 1) throw new Error(label + ": more than one count column (" + counts.map(function (i) { return cells[i]; }).join(", ") + "). Keep one.");
+  var c = counts.length ? counts[0] : -1, key = -1;
+  KEY_NAMES.some(function (n) { key = names.indexOf(n); return key >= 0; });
+  var ignored = cells.filter(function (x, i) { return i !== t && i !== c && i !== key; });
+  if (c < 0) {
+    var unsure = ignored.filter(function (x) { var n = x.toLowerCase().replace(/[\s-]+/g, "_"); return !/token|_(id|status|code)$/.test(n) && /(^|_)(count|counts|calls|hits|qty|quantity|requests)($|_)/.test(n); });
+    if (unsure.length || needCount || unit === "tokens") throw new Error(label + ": no count column this page knows. Name it " + COUNT_NAMES[unit].join(" or ") + ".");
+  }
+  return { time: t, count: c, key: key, width: cells.length, ignored: ignored };
+}
+
+function parseCsv(text, label, needCount, unit, keyId, notes) {
+  var rows = [], head = null, keys = new Set(), blankKey = 0;
+  var lines = String(text).replace(/^\uFEFF/, "").split(/\r?\n/);
   for (var i = 0; i < lines.length; i++) {
     var line = lines[i].trim();
     if (!line || line.charAt(0) === "#") continue;
-    var cells = line.split(",");
-    var ts = parseTs(cells[0]);
-    if (ts === null) {
-      if (rows.length === 0 && /[a-z]/i.test(cells[0])) continue; // header row
-      throw new Error(label + ": line " + (i + 1) + " has a timestamp this page cannot read. Use ISO 8601 with a time zone (for example 2026-10-21T00:00:00Z) or Unix seconds.");
-    }
     var at = label + ": line " + (i + 1);
-    if (cells.slice(2).some(function (x) { return x.trim() !== ""; })) throw new Error(at + " has more than two columns. Keep only timestamp,count and write numbers without commas (1200, not 1,200).");
-    var raw = cells.length > 1 ? cells[1].trim().replace(/^"|"$/g, "") : "";
-    if (raw === "" && needCount) throw new Error(at + " has no count.");
+    var cells = splitCsv(line);
+    if (!cells) throw new Error(at + " has an unfinished quoted field.");
+    if (!head && !rows.length && parseTs(cells[0]) === null) {
+      head = readHeader(cells, label, needCount, unit);
+      if (head) continue;
+      if (/[a-z]/i.test(cells[0])) continue;
+    }
+    var rawTs, raw, key = "";
+    if (head) {
+      if (cells.length !== head.width) throw new Error(at + " has " + cells.length + " columns but the header has " + head.width + ".");
+      rawTs = cells[head.time]; raw = head.count < 0 ? "" : cells[head.count];
+      if (head.key >= 0) key = cells[head.key];
+      if (head.count >= 0 && raw === "") throw new Error(at + " has no count.");
+    } else {
+      if (cells.slice(2).some(function (x) { return x !== ""; })) throw new Error(at + " has more than two columns. Add a header row that names them (timestamp, count), and write numbers without commas (1200, not 1,200).");
+      rawTs = cells[0]; raw = cells.length > 1 ? cells[1] : "";
+      if (raw === "" && needCount) throw new Error(at + " has no count.");
+    }
+    var ts = parseTs(rawTs);
+    if (ts === null) throw new Error(at + " has a timestamp this page cannot read. Use ISO 8601 with a time zone (for example 2026-10-21T00:00:00Z) or Unix seconds.");
     var c = raw === "" ? 1 : Number(raw);
     if (!/^\d*$/.test(raw) || !Number.isSafeInteger(c)) throw new Error(at + " has a count that is not a whole number.");
+    if (head && head.key >= 0) {
+      if (key) keys.add(key); else blankKey++;
+      if (keyId && key !== keyId) continue;
+    }
     rows.push([ts, c]);
   }
-  if (!rows.length) throw new Error(label + ": no rows found.");
+  if (!keyId && keys.size > 1) throw new Error(label + ": it holds " + keys.size + " different API key IDs. Enter the key ID you are checking. Nothing was counted.");
+  if (!rows.length) throw new Error(label + (keys.size && keyId ? ": no rows carry the key ID you entered." : ": no rows found."));
+  if (notes && keyId && blankKey) notes.push(label + ": " + blankKey + " row(s) had no key ID and were left out.");
+  if (notes && head && head.ignored.length) notes.push(label + ": " + (head.count < 0 ? "each row counted as one request; " : "") + "columns ignored: " + head.ignored.join(", ").slice(0, 200) + ".");
   return rows;
 }
 
@@ -245,7 +300,7 @@ function parseProvider(text, unit, keyId) {
     try { obj = JSON.parse(t); } catch (e) { throw new Error("Provider export: the JSON could not be read."); }
     return parseOpenAiJson(obj, unit, keyId);
   }
-  return parseCsv(t, "Provider export", true);
+  return parseCsv(t, "Provider export", true, unit, keyId, provNotes);
 }
 
 /* ---------- analysis (same rules as tests/reference implementation) ---------- */
@@ -278,7 +333,8 @@ function analyse(provRows, ownRows, opt) {
   var prov = [], own = [], ts = [];
   for (var i = 0; i < n; i++) { var k = lo + i * w; ts.push(k); prov.push(P.get(k) || 0); own.push(O.get(k) || 0); }
   var nz = own.filter(function (x) { return x > 0; });
-  var b = opt.usual > 0 ? opt.usual : Math.max(1, lowerQuartile(nz));
+  var b = opt.usual > 0 ? opt.usual : Math.max(1, nz.length ? median(nz) : 1);
+  var quiet = Math.max(1, lowerQuartile(nz));
   var shifted = 0;
   var seenP = provRows.map(function (x) { return x[0]; });
   var pFirst = Math.floor(seenP.reduce(function (x, y) { return Math.min(x, y); }) / w) * w;
@@ -302,6 +358,8 @@ function analyse(provRows, ownRows, opt) {
     if (o > opt.surge * b) return "surge";
     return "ok";
   });
+  var busy = 0;
+  if (!(opt.usual > 0)) flags.forEach(function (f, j) { if (f === "ok" && own[j] > opt.surge * quiet) busy++; });
   var wins = [];
   flags.forEach(function (f, j) {
     if (f === "ok") return;
@@ -311,7 +369,7 @@ function analyse(provRows, ownRows, opt) {
   });
   var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
   return {
-    ts: ts, widthMin: opt.widthMin, baseline: b, usualGiven: opt.usual > 0, shifted: shifted, noProv: noProv, uncovered: uncovered,
+    ts: ts, widthMin: opt.widthMin, baseline: b, usualGiven: opt.usual > 0, busy: busy, quiet: quiet, shifted: shifted, noProv: noProv, uncovered: uncovered,
     beyond: Math.abs(sum(prov) - sum(own)) > Math.max(opt.absTol, opt.pctTol * Math.max(sum(prov), sum(own))),
     provider_total: sum(prov), own_total: sum(own), net_difference: sum(prov) - sum(own),
     windows: wins.map(function (x) {
@@ -338,7 +396,11 @@ function guardSecrets(ids) {
 /* ---------- hashing ---------- */
 async function sha256(text) {
   if (!(window.crypto && crypto.subtle)) return "not available in this browser";
-  var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return hex(new TextEncoder().encode(text));
+}
+async function hex(bytes) {
+  if (!(window.crypto && crypto.subtle)) return "not available in this browser";
+  var buf = await crypto.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(buf)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join("");
 }
 
@@ -383,7 +445,7 @@ async function run() {
     var provText = $("prov").value, ownText = $("own").value;
     if (!provText.trim() || !ownText.trim()) throw new Error("Paste or load both the provider export and your own log.");
     var provRows = parseProvider(provText, unit, $("keyId").value.trim());
-    var ownRows = parseCsv(ownText, "Your own log");
+    var ownRows = parseCsv(ownText, "Your own log", false, unit, $("keyId").value.trim(), provNotes);
     var r = analyse(provRows, ownRows, opt);
     render(r, unit);
     $("notes").textContent = provNotes.join(" ");
@@ -400,6 +462,7 @@ async function run() {
 
 function cautions(r, unit) {
   var c = [];
+  if (r.busy) c.push(fmt(r.busy) + " window(s) in your log are far above its quietest level (" + fmt(r.quiet) + " per window) but are not flagged, because the page cannot tell a normal busy time from a surge. Enter your usual count to check them.");
   if (r.shifted) c.push(fmt(r.shifted) + " window(s) differ on their own but agree with their neighbours; this may be a clock offset, or a real difference hidden by nearby traffic. Untick the clock offset box to see them.");
   if (r.uncovered) c.push("Your log has " + fmt(r.uncovered) + " " + unit + " before the first or after the last provider row. The export may not cover the whole period.");
   if (r.noProv) c.push(fmt(r.noProv) + " window(s) have no provider row and are counted as zero.");
@@ -447,7 +510,7 @@ async function buildSheet(r, unit, opt, provText, ownText) {
   L.push("Both sides measure: " + unit + " (declared by the claimant)");
   L.push("Run by: the claimant (not an independent check)");
   L.push("Freshness: " + (isProvisional(r, Date.now() / 1000) ? "PROVISIONAL, the period ended under 48 hours before this run and provider counts may still change" : "the period ended 48 hours or more before this run; provider counts can still be revised"));
-  L.push("Typical rate used for flags: " + r.baseline + " per window (" + (r.usualGiven ? "entered by the claimant" : "estimated from the lower quartile of the own log in this same period") + ")");
+  L.push("Typical rate used for flags: " + r.baseline + " per window (" + (r.usualGiven ? "entered by the claimant" : "the middle value of the own log in this same period") + ")");
   provNotes.concat(cautions(r, unit)).forEach(function (n) { L.push("Note: " + n); });
   L.push("");
   L.push("Totals");
@@ -464,19 +527,24 @@ async function buildSheet(r, unit, opt, provText, ownText) {
   L.push("Input fingerprints (SHA-256 of the text compared, after the browser read it; they do not show where it came from or that it is complete)");
   L.push("Provider export: " + await sha256(provText));
   L.push("Own log: " + await sha256(ownText));
+  [["prov", "Provider file"], ["own", "Own log file"]].forEach(function (x) {
+    var f = loaded[x[0]];
+    if (f && f.text === $(x[0]).value) L.push(x[1] + " as loaded (original bytes): " + f.hash);
+  });
   L.push("");
   L.push("This sheet compares two sets of counts. It is not legal advice, a certificate, an audit or assurance. It does not show who used the key, and a count difference can have many causes, including clock offset and gaps in either log.");
   var body = L.join("\n");
   return body + "\nSheet SHA-256 (of all lines above): " + await sha256(body) + "\n";
 }
 
+var loaded = {};
 function loadFile(input, target) {
-  input.addEventListener("change", function () {
-    var f = input.files && input.files[0]; if (!f) return;
+  input.addEventListener("change", async function () {
+    var f = input.files && input.files[0]; delete loaded[target]; if (!f) return;
     if (f.size > 50 * 1024 * 1024) { $("err").textContent = "That file is over 50 MB. Use a wider bucket export."; return; }
-    var rd = new FileReader();
-    rd.onload = function () { $(target).value = rd.result; };
-    rd.readAsText(f);
+    var buf = await f.arrayBuffer();
+    $(target).value = new TextDecoder().decode(buf);
+    loaded[target] = { text: $(target).value, hash: await hex(buf) };
   });
 }
 
