@@ -29,6 +29,13 @@ CASES = [
     ("ordinary log columns are fine", ONE, "Timestamp,request_path,total_tokens,account\n" + T(0) + ",/v1,900,a", {}, "Totals are equal"),
     ("unknown count column stops", ONE, "timestamp,calls\n" + T(0) + ",7", {}, "no count column"),
     ("headerless extra column stops", ONE, T(0) + ",200,/v1", {}, "more than two columns"),
+    ("majority surge limit is stated", SURGE, SURGE, {}, "will not be flagged"),
+    ("page without has_more stops", json.dumps({"data": [{"start_time": 1792540800, "results": [key(None, 1)]}]}), ONE, {}, "has_more field"),
+    ("repeated page stops", "[" + js([key(None, 5)], True) + "," + js([key(None, 5)]) + "]", ONE, {}, "appears twice"),
+    ("input tokens alone stop", js([{"input_tokens": 100}]), ONE, {"unit": "tokens"}, "no tokens field"),
+    ("camelCase count column is read", csv([(0, 25)]), csv([(0, 25)], "timestamp,requestCount"), {}, "Totals are equal"),
+    ("unattributed JSON rows stop", js([key("key_a", 5), key(None, 999)]), ONE, {}, "have no key ID"),
+    ("unattributed CSV rows stop", "timestamp,count,api_key_id\n" + T(0) + ",1,key_a\n" + T(0) + ",5,", ONE, {}, "have no key ID"),
     ("missing count stops", "timestamp\n" + T(0), ONE, {}, "no count"),
     ("fraction stops", csv([(0, 1.5)]), ONE, {}, "whole number"),
     ("wrong usage type stops", js([{"images": 4}]), ONE, {"unit": "tokens"}, "no tokens field"),
@@ -61,8 +68,19 @@ with sync_playwright() as p:
     page.fill("#own", ONE); page.wait_for_timeout(200); page.click("#run"); page.wait_for_timeout(300)
     want = hashlib.sha256(b"\xef\xbb\xbf" + ONE.replace("\n", "\r\n").encode()).hexdigest()
     if want not in page.inner_text("#sheet"): failed.append("original file fingerprint")
+    page.goto(PAGE.as_uri())
+    big = "timestamp,count\n" + "\n".join(f"{1790000000 + 60 * i},1" for i in range(150000))
+    page.evaluate("t => { prov.value = t; own.value = t }", big); page.select_option("#width", "1")
+    page.click("#run"); page.wait_for_selector("#sheet:not(:empty)", timeout=90000)
+    if "Totals are equal" not in text(): failed.append("150,000 rows: " + text()[:200])
+    page.goto(PAGE.as_uri()); page.fill("#prov", KEYS); page.fill("#own", ONE); page.fill("#keyId", "key_a"); page.select_option("#width", "1")
+    page.click("#run"); page.wait_for_timeout(300)
+    if "key ID ending ey_a" not in page.inner_text("#sheet"): failed.append("sheet does not record the key filter")
+    page.goto(PAGE.as_uri()); page.fill("#prov", csv([(0, 100), (1, 0)])); page.fill("#own", csv([(0, 0), (1, 100)])); page.select_option("#width", "1")
+    page.click("#run"); page.wait_for_timeout(300)
+    if "clock-offset allowance\n" not in page.inner_text("#sheet") or "provider 100 | own 0" not in page.inner_text("#sheet"): failed.append("shifted windows not listed")
     browser.close()
 if errors: failed.append(f"page errors: {errors[:2]}")
 if network: failed.append(f"network calls: {network[:2]}")
-print("FAIL:\n" + "\n".join(failed) if failed else f"PASS: {len(CASES) + 4} checks, no page errors, no network calls")
+print("FAIL:\n" + "\n".join(failed) if failed else f"PASS: {len(CASES) + 7} checks, no page errors, no network calls")
 sys.exit(1 if failed else 0)
