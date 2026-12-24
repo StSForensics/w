@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Made-up example: your log 1,618 calls, provider counted 25,620. Stolen Key Bill Check by StS Forensics.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://stsforensics.github.io/w/assets/og-bill-check.jpg">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wzfZmLAJcsdyO5vE8WHtVX2xAeSSV48TiUAVChwZNgI='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8qi2L5+7lfrnZceuQvJ9fcmSiHFSb7zNXnQGS4ZxDb0='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Stolen Key Bill Check (beta) | StS Forensics</title>
 <meta name="theme-color" content="#152941">
 <style>
@@ -75,7 +75,7 @@
 </header>
 <div class="hero"><div>
 <h1>Stolen Key Bill Check</h1>
-<p class="lede">Beta 0.1.6, 23 Dec 2026. For anyone whose AI provider key was stolen or whose own agent ran away with the bill. Compare what your provider counted with what your own log shows, time window by time window, and get a dated comparison sheet.</p>
+<p class="lede">Beta 0.1.7, 24 Dec 2026. For anyone whose AI provider key was stolen or whose own agent ran away with the bill. Compare what your provider counted with what your own log shows, time window by time window, and get a dated comparison sheet.</p>
 </div></div>
 <main>
 
@@ -188,7 +188,7 @@
 
 <script>
 "use strict";
-var TOOL = "StS Forensics Stolen Key Bill Check, beta 0.1.6 (23 Dec 2026)";
+var TOOL = "StS Forensics Stolen Key Bill Check, beta 0.1.7 (24 Dec 2026)";
 
 /* ---------- parsing ---------- */
 function parseTs(s) {
@@ -509,6 +509,16 @@ function cautions(r, unit) {
   return c;
 }
 
+/* A total can differ while no flagged window holds the difference, for example one extra call in many quiet windows. */
+function outsideFlags(r, unit, opt) {
+  var held = r.windows.reduce(function (a, w) { return a + w.difference; }, 0), rest = r.net_difference - held;
+  if (!r.beyond && Math.abs(rest) <= Math.max(1, opt || 0)) return "";
+  if (rest === 0) return "";
+  return "Flagged windows hold " + fmt(held) + " of the net difference of " + fmt(r.net_difference) + " " + unit + ". The other " + fmt(rest) + " is in windows that are not flagged, for example small differences spread across many of them.";
+}
+
+var ONCE = "Count each request once in your log. Some tools write several lines for one reply, which makes your own figure too high.";
+
 function render(r, unit) {
   var t = $("totals"); t.textContent = "";
   [["Provider counted", r.provider_total], ["Your log shows", r.own_total], ["Difference", r.net_difference]].forEach(function (x) {
@@ -517,7 +527,7 @@ function render(r, unit) {
   });
   var out = r.windows.filter(function (w) { return w.flag === "outside"; }).reduce(function (a, w) { return a + w.difference; }, 0);
   var head = (r.windows.length || r.beyond || r.net_difference !== 0)
-    ? "Counts differ by " + fmt(r.net_difference) + " " + unit + " within the declared boundary. " + (r.windows.length ? r.windows.length + " flagged window(s); " + fmt(out) + " " + unit + " fall in provider-far-higher windows." : "No single window is flagged.")
+    ? "Counts differ by " + fmt(r.net_difference) + " " + unit + " within the declared boundary. " + (outsideFlags(r, unit) ? outsideFlags(r, unit) + " " : "") + (r.windows.length ? r.windows.length + " flagged window(s); " + fmt(out) + " " + unit + " fall in provider-far-higher windows." : "No single window is flagged.")
     : "Totals are equal and no window is flagged. This does not show that either record is complete.";
   $("headline").textContent = (isProvisional(r, Date.now() / 1000) ? "Provisional (period ended under 48 hours ago, provider counts may still change). " : "") + head + cautions(r, unit).map(function (c) { return " " + c; }).join("");
   var tb = $("wins"); tb.textContent = "";
@@ -560,6 +570,8 @@ async function buildSheet(r, unit, opt, provText, ownText) {
   L.push("Provider counted: " + r.provider_total);
   L.push("Own log shows: " + r.own_total);
   L.push("Counts differ by " + r.net_difference + " " + unit + " within the declared boundary.");
+  if (outsideFlags(r, unit)) L.push(outsideFlags(r, unit));
+  if (r.net_difference < 0) L.push(ONCE);
   L.push("");
   L.push("Flagged windows (signals for review, not findings about who used the key)");
   if (!r.windows.length) L.push("None.");

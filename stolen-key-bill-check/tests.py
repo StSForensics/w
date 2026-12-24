@@ -37,6 +37,7 @@ CASES = [
     ("unattributed JSON rows stop", js([key("key_a", 5), key(None, 999)]), ONE, {}, "have no key ID"),
     ("unattributed CSV rows stop", "timestamp,count,api_key_id\n" + T(0) + ",1,key_a\n" + T(0) + ",5,", ONE, {}, "have no key ID"),
     ("missing count stops", "timestamp\n" + T(0), ONE, {}, "no count"),
+    ("slow drip is named outside the flags", csv([(m, 2 if m < 40 else 1) for m in range(0, 120, 1)]), csv([(m, 1) for m in range(120)]), {}, "other 40 is in windows that are not flagged"),
     ("fraction stops", csv([(0, 1.5)]), ONE, {}, "whole number"),
     ("wrong usage type stops", js([{"images": 4}]), ONE, {"unit": "tokens"}, "no tokens field"),
     ("tolerance is capped", csv([(0, 10000)]), ONE, {"pctTol": "100"}, "9,999"),
