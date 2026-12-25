@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:">
+<title>Sealed Before Midnight</title>
+<meta name="claude:search" content="A New Year time capsule and a five round audit game. Seal a story, photo or repo fingerprint in your browser, share a coloured grid, and check it a year later.">
+<style>
+:root{--n:#14263e;--n2:#1d3454;--g:#c8923f;--p:#f7f3ea;--i:#17202e;--m:#5d6879}
+*{box-sizing:border-box}body{margin:0;background:var(--p);color:var(--i);font:17px/1.55 system-ui,sans-serif}
+header{background:var(--n);color:#fff;padding:28px 18px 0}.w{max-width:660px;margin:auto}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.2;margin:.2em 0 .4em}h1{font-size:2.1rem}
+header p{color:#d9e0ea;margin:.3em 0 18px}nav{display:flex;gap:4px}
+nav button{flex:1;background:var(--n2);color:#fff;border:0;border-radius:10px 10px 0 0;padding:12px 6px;font:inherit;cursor:pointer}
+nav button[aria-selected=true]{background:var(--p);color:var(--i);font-weight:700}
+main{padding:18px}label{display:block;font-weight:600;margin:14px 0 4px}small{display:block;color:var(--m)}
+input[type=text],input[type=url],textarea{width:100%;font:inherit;padding:10px;border:1px solid #b9b3a4;border-radius:8px;background:#fff}
+.b{background:var(--g);color:#14100a;border:0;border-radius:8px;padding:12px 16px;font:700 1rem system-ui;cursor:pointer;margin:6px 6px 0 0;display:inline-block;text-decoration:none}
+.b.s{background:#fff;border:1px solid var(--n);font-weight:600}
+.card{background:#fff;border:1px solid #ddd5c3;border-radius:12px;padding:16px;margin:16px 0}
+code{word-break:break-all;font-size:.85rem}canvas{max-width:100%;border-radius:12px}
+.grid{font-size:1.4rem;line-height:1.15;white-space:pre}table{width:100%;border-collapse:collapse;font-size:.9rem}td{border-bottom:1px solid #e6dfd0;padding:6px 4px;vertical-align:top}
+[hidden]{display:none!important}footer{padding:10px 18px 30px;color:var(--m);font-size:.85rem}a{color:var(--n)}
+</style></head><body>
+<header><div class="w"><h1>Sealed Before Midnight</h1>
+<p>Seal a story, a photo or a repo tonight. Open it at midnight, next week or next year, and show it has not changed. Nothing is uploaded, and there is no account.</p>
+<nav role="tablist"><button role="tab" data-t="seal">Seal</button><button role="tab" data-t="check">Check</button><button role="tab" data-t="play">Play</button></nav></div></header>
+<main class="w">
+
+<section id="seal">
+<label for="story">One moment from 2026 worth keeping</label><textarea id="story" rows="3"></textarea>
+<label for="fix">One thing you want to help fix in 2027</label><input type="text" id="fix">
+<label for="know">How would a stranger know it got fixed?</label><input type="text" id="know">
+<label for="file">A photo or any file (optional)</label><input type="file" id="file"><small>Keep the original. A copy downloaded from a social app is usually a different file and will not match.</small>
+<label for="repo">A repo (optional): address</label><input type="url" id="repo" placeholder="https://github.com/you/project">
+<label for="commit">Its commit, from <code>git rev-parse HEAD</code></label><input type="text" id="commit">
+<label for="open">When will you open it?</label><select id="open" style="font:inherit;padding:10px;border-radius:8px;max-width:100%"><option value="2027-01-01">Tonight at midnight (1 January 2027)</option><option value="2027-01-08">In a week (8 January 2027)</option><option value="2027-02-06">Lunar New Year (6 February 2027)</option><option value="2027-12-31" selected>In a year (31 December 2027)</option></select><small>The date is a promise, not a lock. You can check a capsule any time.</small><button class="b" id="go">Seal it</button><p id="err" role="alert"></p>
+<div id="out" hidden>
+ <div class="card"><h2>Sealed. Now save your receipt.</h2>
+ <p>Without the receipt (and the original photo) you cannot prove anything later. Anyone who has the receipt can read your words.</p>
+ <button class="b" id="dl">Save receipt</button><button class="b s" id="ics">Add the opening date to my calendar</button><p><small>If nothing downloads (common inside chat and social apps), copy the receipt text below and email it to yourself.</small></p><textarea id="rt" rows="3" readonly aria-label="Receipt text"></textarea><button class="b s" id="cr">Copy receipt</button></div>
+ <div class="card"><h2>Share the seal, keep the secret</h2>
+ <label for="teaser">A teaser line for the card (optional)</label><input type="text" id="teaser" maxlength="60">
+ <label><input type="checkbox" id="showp"> Put my photo on the card</label>
+ <canvas id="cv" width="1080" height="1350" aria-label="Your share card"></canvas>
+ <button class="b" id="share">Share</button><button class="b s" id="png">Save card</button><button class="b s" id="copy">Copy text</button>
+ <p><small>Posting the text publicly gives it a date that someone other than you recorded. For a second, independent date, drop the receipt file on <a href="https://opentimestamps.org/" rel="noopener">opentimestamps.org</a> and keep the .ots file.</small></p>
+ <p>Fingerprint: <code id="fp"></code></p></div>
+</div>
+</section>
+
+<section id="check" hidden>
+<h2>Open a capsule</h2>
+<label for="rc">Your receipt file</label><input type="file" id="rc" accept=".json,application/json">
+<label for="rp">Or paste the receipt text</label><textarea id="rp" rows="3"></textarea><label for="rf">The original photo or file, if you sealed one</label><input type="file" id="rf">
+<button class="b" id="vf">Check it</button><div id="res" role="status"></div>
+<div class="card"><h3>What a match shows</h3><p>The words and file are the same as when this fingerprint was made.</p>
+<h3>What it does not show</h3><p>That the story is true. When it was sealed, unless someone else recorded the fingerprint then. Whether you made several capsules and are only showing the one that came out well.</p></div>
+</section>
+
+<section id="play" hidden>
+<h2>The Midnight Audit</h2>
+<p>An AI assistant ran a New Year's Eve party. The host says the log is fine. Five rounds, all invented. What can you really say?</p>
+<div id="q" class="card"></div>
+</section>
+</main>
+<footer class="w">A free public-benefit toy from Gareth Wong, FixTheWorld.4Good.Space and StS Forensics. It is not a legal timestamp, a certificate or advice. Your device clock sets the "made" time, so treat it as your own claim. No tracking. Code Apache-2.0, text CC BY 4.0.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const sha=async d=>hex(await crypto.subtle.digest('SHA-256',typeof d==='string'?new TextEncoder().encode(d):d));
+const canon=r=>JSON.stringify([r.v,r.open,r.made,r.salt,r.story,r.fix,r.know,r.file&&[r.file.name,r.file.size,r.file.sha256],r.repo&&[r.repo.url,r.repo.commit]]);
+let cap=null,img=null;
+function tab(t){for(const s of ['seal','check','play'])$(s).hidden=s!==t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+tab(['check','play'].includes(location.hash.slice(1))?location.hash.slice(1):'seal');
+function save(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const SQ=[['🟦','#4d7fc4'],['🟨','#e6b84c'],['🟩','#5aa878'],['🟪','#8d6cc0']];
+const cells=fp=>Array.from({length:25},(_,i)=>SQ[parseInt(fp.substr(i*2,2),16)%4]);
+const grid=fp=>cells(fp).map((c,i)=>c[0]+(i%5===4?'\n':'')).join('').trim();
+const when=()=>new Date(cap.record.open+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const here=()=>'https://stsforensics.github.io/w/midnight/';
+function text(){return "I sealed something for 2027.\n"+grid(cap.fingerprint)+"\nOpens "+when()+". #SealedBeforeMidnight\n"+($('teaser').value?$('teaser').value+"\n":"")+"Fingerprint: "+cap.fingerprint+"\n"+here()}
+$('go').onclick=async()=>{
+ const f=$('file').files[0],url=$('repo').value.trim(),commit=$('commit').value.trim().toLowerCase();
+ const r={v:1,made:new Date().toISOString(),salt:hex(crypto.getRandomValues(new Uint8Array(16))),open:$('open').value,story:$('story').value.trim(),fix:$('fix').value.trim(),know:$('know').value.trim(),file:null,repo:null};
+ $('err').textContent='';
+ if(!r.story&&!r.fix&&!f&&!url){$('err').textContent='Add a few words, a file or a repo first.';return}
+ if((url||commit)&&!(url&&/^([0-9a-f]{40}|[0-9a-f]{64})$/.test(commit))){$('err').textContent='For a repo, give its address and the full commit hash (40 or 64 characters).';return}
+ if(f)r.file={name:f.name,size:f.size,sha256:await sha(await f.arrayBuffer())};
+ if(url)r.repo={url,commit};
+ cap={app:'sealed-before-midnight',record:r,fingerprint:await sha(canon(r))};
+ img=null;if(f&&f.type.startsWith('image/')){try{img=await createImageBitmap(f)}catch(e){}}
+ $('fp').textContent=cap.fingerprint;$('rt').value=JSON.stringify(cap);$('out').hidden=false;draw();$('out').scrollIntoView({behavior:'smooth'})};
+function draw(){if(!cap)return;const c=$('cv').getContext('2d');c.fillStyle='#14263e';c.fillRect(0,0,1080,1350);c.textAlign='center';
+ c.fillStyle='#fff';c.font='700 74px Georgia';c.fillText('Sealed Before Midnight',540,140);
+ c.fillStyle='#c8923f';c.font='36px sans-serif';c.fillText('Opens '+when(),540,205);
+ if(img&&$('showp').checked){const s=Math.min(760/img.width,620/img.height),w=img.width*s,h=img.height*s;c.drawImage(img,540-w/2,260+(620-h)/2,w,h)}
+ else cells(cap.fingerprint).forEach((q,i)=>{c.fillStyle=q[1];c.fillRect(235+(i%5)*124,270+Math.floor(i/5)*124,112,112)});
+ c.fillStyle='#fff';c.font='italic 44px Georgia';c.fillText($('teaser').value,540,970,960);
+ c.fillStyle='#d9e0ea';c.font='30px monospace';c.fillText(cap.fingerprint.slice(0,32),540,1080);c.fillText(cap.fingerprint.slice(32),540,1125);
+ c.font='30px sans-serif';c.fillText('#SealedBeforeMidnight',540,1220);c.fillText('FixTheWorld.4Good.Space  ·  StS Forensics',540,1275)}
+$('teaser').oninput=draw;$('showp').onchange=draw;
+$('dl').onclick=()=>save('sealed-'+cap.fingerprint.slice(0,8)+'.json',new Blob([JSON.stringify(cap,null,2)],{type:'application/json'}));
+$('ics').onclick=()=>save('open-capsule.ics',new Blob(['BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//sealed-before-midnight\r\nBEGIN:VEVENT\r\nUID:'+cap.fingerprint.slice(0,24)+'@sbm\r\nDTSTAMP:'+cap.record.made.replace(/[-:]|\.\d+/g,'')+'\r\nDTSTART;VALUE=DATE:'+cap.record.open.replace(/-/g,'')+'\r\nSUMMARY:Open my Sealed Before Midnight capsule\r\nDESCRIPTION:Find your receipt and original file. '+here()+'\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n'],{type:'text/calendar'}));
+$('cr').onclick=e=>{$('rt').select();copy($('rt').value,e.target)};
+const blob=()=>new Promise(r=>$('cv').toBlob(r,'image/png'));
+$('png').onclick=async()=>save('sealed-card.png',await blob());
+async function copy(t,btn){try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}catch(e){prompt('Copy this text',t)}}
+$('copy').onclick=e=>copy(text(),e.target);
+$('share').onclick=async()=>{const file=new File([await blob()],'sealed-card.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],text:text()});else if(navigator.share)await navigator.share({text:text()});else await copy(text(),$('share'))}catch(e){}};
+$('vf').onclick=async()=>{const say=h=>$('res').innerHTML='<div class="card">'+h+'</div>';
+ try{const j=JSON.parse($('rp').value.trim()||await $('rc').files[0].text()),r=j.record,f=$('rf').files[0];
+  if(await sha(canon(r))!==j.fingerprint)return say('<h3>Does not match</h3><p>The receipt has been changed since it was sealed.</p>');
+  let note='';if(r.file){if(!f)note='The words match. Add the original file to check it too.';else if(await sha(await f.arrayBuffer())!==r.file.sha256)return say('<h3>Does not match</h3><p>That file is not the one that was sealed.</p>');else note='The file matches too.'}
+  say('<h3>Matches</h3><p>'+note+'</p><p>Now compare this with what was posted at the time:</p><code></code><p></p>');
+  $('res').querySelector('code').textContent=j.fingerprint;
+  $('res').querySelector('p:last-child').textContent=[r.story,r.fix&&'To fix: '+r.fix,r.know&&'How we would know: '+r.know,r.repo&&r.repo.url+' @ '+r.repo.commit,'Made (device clock): '+r.made].filter(Boolean).join(' | ');
+ }catch(e){say('<p>Choose a receipt file made by this page.</p>')}};
+const A=['Something was altered','Something is missing','Cannot tell from this','Checks out for the stated scope'];
+const R=[
+ {log:['1  21:00  playlist started','2  21:30  ordered 4 pizzas','3  22:00  lights dimmed'],note:'The receipt taken at 22:05 says line 2 read "ordered 2 pizzas". The seal no longer matches.',a:0,why:'A seal is good at this: any edit changes the fingerprint.'},
+ {log:['1  22:10  taxi booked','2  22:20  music turned up','4  22:40  neighbour messaged'],note:'The host promised every action is numbered.',a:1,why:'Line 3 is gone. Numbering shows a hole, if the numbers were fixed when the actions happened.'},
+ {log:['1  23:00  champagne ordered','2  23:15  front door unlocked'],note:'Numbers run cleanly and the seal matches. The shop\'s own receipt shows two champagne orders tonight.',a:1,why:'A perfectly sealed log can still leave things out. It took a record kept by someone else to notice.'},
+ {log:['1  23:30  photos shared with guests','2  23:45  countdown set'],note:'The seal matches. Nothing outside the assistant recorded what it did.',a:2,why:'Unaltered and complete are different questions. With no outside source, completeness stays unknown.'},
+ {log:['1  00:00  fireworks video played','2  00:05  three taxis booked'],note:'Scope stated in advance: taxi bookings only. The seal matches, and the taxi firm\'s own list shows exactly three.',a:3,why:'Checked for that scope and no further. It says nothing about the video.'}];
+let n=0,score=[];
+function ask(){const q=$('q');if(n===R.length){const s="The Midnight Audit "+score.filter(x=>x==='🟩').length+"/5\n"+score.join('')+"\n#SealedBeforeMidnight\n"+here()+"#play";
+  q.innerHTML='<h3>Your result</h3><p class="grid"></p><button class="b">Copy result</button><button class="b s">Play again</button><p>Want the longer version? Try <a href="https://stsforensics.github.io/ask-the-record/find-the-gap.html" rel="noopener">Find the Gap</a>.</p>';
+  q.querySelector('.grid').textContent=score.join('')+'  '+score.filter(x=>x==='🟩').length+'/5';const[c,a]=q.querySelectorAll('button');c.onclick=()=>copy(s,c);a.onclick=()=>{n=0;score=[];ask()};return}
+ const r=R[n];q.innerHTML='<h3>Round '+(n+1)+' of 5</h3><table></table><p><strong></strong></p><div></div><p role="status"></p>';
+ r.log.forEach(l=>q.querySelector('table').insertRow().insertCell().textContent=l);q.querySelector('strong').textContent=r.note;
+ A.forEach((t,i)=>{const b=document.createElement('button');b.className='b s';b.textContent=t;b.onclick=()=>{score.push(i===r.a?'🟩':'🟥');q.querySelectorAll('div button').forEach(x=>x.disabled=true);
+   const s=q.querySelector('[role=status]');s.textContent=(i===r.a?'Yes. ':'Not quite: '+A[r.a].toLowerCase()+'. ')+r.why;const nx=document.createElement('button');nx.className='b';nx.textContent=n===4?'See result':'Next';nx.onclick=()=>{n++;ask()};q.append(nx)};q.querySelector('div').append(b)})}
+ask();
+</script></body></html>
