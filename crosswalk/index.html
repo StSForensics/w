@@ -4,41 +4,64 @@
 <meta name="description" content="A draft crosswalk: 60 statements about AI records, from rules, guidance, drafts and consultations, set beside open tests.">
 <link rel="canonical" href="https://stsforensics.github.io/w/crosswalk/">
 <meta name="claude:search" content="Explorer that sets selected AI record rules and statements beside open tests: search by place, see what can be run today, what is only written and what is missing, save rows, and see open consultations. A compliance crosswalk and tracker.">
+<meta name="theme-color" content="#152941">
+<meta property="og:title" content="Can an outsider check your AI records?">
+<meta property="og:description" content="A draft crosswalk: 60 statements about AI records set beside open tests.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="StS Forensics">
+<meta property="og:url" content="https://stsforensics.github.io/w/crosswalk/">
+<meta property="og:image" content="https://stsforensics.github.io/w/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
 <style>
-:root{--bg:#f7f6f2;--card:#fff;--fg:#15171c;--mute:#565d6b;--line:#dedbd2;--acc:#0f4c75;--on:#fff;--run:#0b6b4f;--runb:#dcf1e8;--wri:#7a5200;--wrib:#fbedc9;--non:#8c2f39;--nonb:#f8dfe1}
-@media (prefers-color-scheme:dark){:root{--bg:#111216;--card:#1a1c22;--fg:#edebe5;--mute:#a6abb7;--line:#2f323b;--acc:#8cc6f0;--on:#10202c;--run:#7fdcb9;--runb:#12362c;--wri:#f2cd77;--wrib:#3a2e0e;--non:#f3a7ae;--nonb:#421a1f}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,sans-serif}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px;z-index:9}.w{max-width:820px;margin:auto;padding:0 14px}header{padding:18px 0 8px}h1{font-size:26px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}h2{font-size:18px;margin:22px 0 8px}
-a{color:var(--acc)}.m{color:var(--mute);font-size:14px}
-nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}nav .w{display:flex;gap:4px}
-nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:600 14px system-ui;padding:13px 2px;cursor:pointer}
-nav button[aria-selected=true]{color:var(--fg);border-color:var(--acc)}
+:root{--bg:#fff;--card:#fff;--fg:var(--ink);--mute:var(--ink-2);--acc:var(--ink);--on:#fff;--run:#0b5c43;--runb:#e3f1ea;--wri:var(--bronze);--wrib:#f8eedd;--non:#8c2f39;--nonb:#f8e3e5}
+*{box-sizing:border-box}body{color:var(--fg);background:var(--bg)}
+.w{max-width:820px;margin:auto;padding:0 14px}.pagehead{background:var(--ink);color:#fff;padding:28px 0}.pagehead h1{font-size:clamp(1.9rem,4.6vw,2.8rem);margin:0 0 10px}.pagehead p{color:#dbe4ee;margin:0}.pagehead .crumb{margin:0 0 8px;font-size:14px}.pagehead .crumb a{color:#f2c27a}main h2{font-size:1.4rem;margin:28px 0 8px}
+.m{color:var(--mute);font-size:14px}
+.tabs{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}.tabs .w{display:flex;gap:4px}
+.tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:600 14px var(--sans);padding:13px 2px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--fg);border-color:var(--gold)}
 button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-input[type=search]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:14px}
+input[type=search]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:3px;background:var(--card);margin-top:14px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer;font-size:14px}
 .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px;margin:10px 0}
 .pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
 .run{color:var(--run);background:var(--runb)}.wri{color:var(--wri);background:var(--wrib)}.non{color:var(--non);background:var(--nonb)}
-details summary{cursor:pointer;color:var(--acc);font-size:14px;padding:8px 0;min-height:40px}
+details summary{cursor:pointer;color:var(--bronze);font-size:14px;padding:8px 0;min-height:40px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 13px;min-height:42px;cursor:pointer;text-decoration:none;font-size:14px;display:inline-block}
-.btn.p{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.btn{border:1.5px solid var(--line);color:var(--ink);background:var(--card);border-radius:3px;padding:9px 13px;min-height:42px;cursor:pointer;text-decoration:none;font-size:14px;display:inline-block}
+.btn:hover{color:var(--ink);border-color:var(--ink)}.btn.p{background:var(--gold);border-color:var(--gold);color:var(--night);font-weight:600}.btn.p:hover{background:#d09442;color:var(--night)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.stat{border:0;border-radius:14px;padding:12px 8px;cursor:pointer;text-align:left}.stat b{display:block;font-size:30px;line-height:1.1}.stat span{font-size:13px}
+.stat{border:0;border-radius:4px;padding:12px 8px;cursor:pointer;text-align:left}.stat b{display:block;font-size:30px;line-height:1.1}.stat span{font-size:13px}
 .grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:4px;font-size:13px}.grid>*{padding:9px 6px;border-radius:8px}
 .grid button{border:0;cursor:pointer;font-weight:700;min-height:42px}.grid .z{background:none;color:var(--mute);border:1px dashed var(--line)}
 .tray{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0;display:none}
 .tray .w{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);padding:8px;font:13px ui-monospace,monospace}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);padding:8px;font:13px ui-monospace,monospace}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="w"><h1>Can an outsider check your AI records?</h1>
-<p class="m">Which properties of an AI record can be tested, and which cannot. Selected statements from rules, guidance, drafts and consultations, set beside open tests. Draft v1.7, rows last reviewed 26 December 2026. Not a census of AI law, legal advice, a rating or a certificate.</p></header>
-<nav><div class="w" role="tablist"><button role="tab" id="t-over" aria-controls="over" data-t="over">Overview</button><button role="tab" id="t-find" aria-controls="find" data-t="find">Find</button><button role="tab" id="t-calls" aria-controls="calls" data-t="calls">Open calls</button><button role="tab" id="t-try" aria-controls="try" data-t="try">Try it</button></div></nav>
+<header class="top">
+  <a class="brand" href="../" aria-label="StS Forensics, home">
+    <img src="../assets/logo.jpg" alt="StS Forensics" width="427" height="320">
+  </a>
+  <nav aria-label="Main">
+    <a href="../#try">Try it</a>
+    <a href="../#why">Why now</a>
+    <a href="../#work">The work</a>
+    <a href="../#contact">Work with us</a>
+  </nav>
+</header>
+<div class="pagehead"><div class="w"><p class="crumb"><a href="../">O4M</a> / Crosswalk</p><h1>Can an outsider check your AI records?</h1>
+<p class="m">Which properties of an AI record can be tested, and which cannot. Selected statements from rules, guidance, drafts and consultations, set beside open tests. Draft v1.7, rows last reviewed 26 December 2026. Not a census of AI law, legal advice, a rating or a certificate.</p></div></div>
+<nav class="tabs" aria-label="Sections"><div class="w" role="tablist"><button role="tab" id="t-over" aria-controls="over" data-t="over">Overview</button><button role="tab" id="t-find" aria-controls="find" data-t="find">Find</button><button role="tab" id="t-calls" aria-controls="calls" data-t="calls">Open calls</button><button role="tab" id="t-try" aria-controls="try" data-t="try">Try it</button></div></nav>
 <main class="w" id="main">
 <section id="over" role="tabpanel" aria-labelledby="t-over"></section>
 <section id="find" role="tabpanel" aria-labelledby="t-find" hidden><input type="search" id="q" placeholder="Search: retention, agent, HKMA, delete..." aria-label="Search rows">
@@ -50,8 +73,9 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <p class="m">Send the row number and the words you would change, or one sentence you have to meet. Say your role. Please send no records, confidential or commercially sensitive material, or personal data about others.</p>
 <p><a class="btn p" href="mailto:hello@sts-forensics.com?subject=Crosswalk%20row">hello@sts-forensics.com</a></p>
 <p class="m">Compiled by Gareth Wong, Invited Expert to ETSI TC SAI #11, February 2026.</p>
-<p class="m"><a href="../">StS Forensics</a> Ltd, England and Wales, company number 17054694. Quoted source text belongs to its publishers. See each source for its terms.</p><p class="m">Rows you save stay in this browser until you clear them.</p><details><summary>How we use what you send</summary><p class="m">StS Forensics Ltd is the controller. We use your name, organisation, address and message to answer you, on the basis of legitimate interests, and keep them for up to 12 months after the last message unless the law requires longer. You can ask to see, correct or delete them, or complain to us or to the Information Commissioner's Office.</p></details></div>
+<p class="m">Rows you save stay in this browser until you clear them.</p><details><summary>How we use what you send</summary><p class="m">StS Forensics Ltd is the controller. We use your name, organisation, address and message to answer you, on the basis of legitimate interests, and keep them for up to 12 months after the last message unless the law requires longer. You can ask to see, correct or delete them, or complain to us or to the Information Commissioner's Office.</p></details></div>
 </main>
+<footer class="foot" style="margin-top:32px"><div class="wrap"><p>StS Forensics Ltd. Registered in England and Wales, company number 17054694.</p><p>Quoted source text belongs to its publishers. See each source for its terms. Page last updated 29 December 2026.</p></div></footer>
 <div class="tray" id="tray"><div class="w"><b id="n"></b><button class="btn p" id="copy">Copy my list</button><button class="btn" id="clear">Clear</button><span class="m" id="msg" aria-live="polite"></span><textarea id="out" hidden aria-label="Your list"></textarea></div></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -61,7 +85,7 @@ const st=r=>r.coverage_today.split(':')[0];
 let D,place='',state='',saved=new Set();
 try{saved=new Set(JSON.parse(localStorage.getItem('cw-saved')||'[]'))}catch(e){}
 const safe=u=>/^https?:\/\//.test(u);
-function tab(t){for(const s of ['over','find','calls','try'])$(s).hidden=s!==t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))}
+function tab(t){for(const s of ['over','find','calls','try'])$(s).hidden=s!==t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))}
 function go(p,s){place=p;state=s;$('q').value='';chips();draw();tab('find');scrollTo(0,0)}
 function chips(){const mk=(id,all,keys,label,cur,set,fn)=>{$(id).replaceChildren(...[''].concat(keys).map(k=>h('button',{class:'chip','aria-pressed':String(cur===k),on:()=>{set(k);chips();draw()}},k?label(k)+' '+D.rows.filter(r=>fn(r)===k).length:all)))};
 mk('places','All places',[...new Set(D.rows.map(r=>r.jurisdiction))],k=>k,place,v=>place=v,r=>r.jurisdiction);
@@ -99,8 +123,8 @@ const B='https://stsforensics.github.io/';
 function tryit(){const T=[['1. Start here','Check that your AI log is complete','A short article with a method to follow.',B+'w/check-ai-log-complete/'],['2. Test','Open record tests and verifier','Published examples for the chain walk and the counter balance.','https://github.com/StSForensics/o4m-record-tests'],['3. Use it on a bill','Stolen Key Bill Check (beta)','Compare the provider count with your own log. Runs in your browser.',B+'w/stolen-key-bill-check/'],['4. Seal a file','VerZan Check','A free file fingerprint page.',B+'VerZan/'],['5. Learn','Ask the Record and Find the Gap','Two short games about what a record can show.',B+'ask-the-record/'],['6. Comment','Comment on the record tests','Open until 15 January 2027.',B+'w/comment-on-o4m-record-tests/']];
 const EX=[['1. Intact record','Five actions, numbered 1 to 5 and linked. The checks pass. That shows the supplied records agree with each other, not that there were only five actions.','wri','Passes, limited'],['2. Action 3 removed later','Entries 1, 2, 4 and 5 remain. The number gap and broken link show something is missing.','run','Detected'],['3. Action 3 never recorded','The operator logs four actions, numbers them 1 to 4 and counts them the same way. The checks pass. Only separate evidence, such as a count kept by someone else, could show the gap.','non','Passes, and is incomplete']];
 $('try').replaceChildren(h('h2',{},'Three records, one agent'),h('p',{class:'m'},'A made-up illustration, not output from the verifier.'),...EX.map(x=>h('article',{class:'card'},h('b',{},x[0]),' ',h('span',{class:'pill '+x[2]},x[3]),h('p',{},x[1]))),h('h2',{},'From reading to testing'),...T.map(t=>h('article',{class:'card'},h('div',{class:'m'},t[0]),h('b',{},t[1]),h('p',{},t[2]),h('a',{class:'btn',href:t[3],target:'_blank',rel:'noopener'},'Open'))))}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
-const TB=[...document.querySelectorAll('nav button')];TB.forEach((b,i)=>b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const n=TB[(i+d+TB.length)%TB.length];tab(n.dataset.t);n.focus()}));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+const TB=[...document.querySelectorAll('.tabs button')];TB.forEach((b,i)=>b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const n=TB[(i+d+TB.length)%TB.length];tab(n.dataset.t);n.focus()}));
 $('q').addEventListener('input',()=>draw());
 $('clear').onclick=()=>{saved.clear();tray();draw()};
 $('copy').onclick=()=>{const t=D.rows.filter(r=>saved.has(r.row_id)).map(r=>r.row_id+' | '+r.body+' '+r.section+' | '+r.public_text+' | '+S[st(r)][1]+' | '+r.source_url).join('\n');const show=()=>{$('out').hidden=false;$('out').value=t;$('out').select();$('msg').textContent='Select and copy the text below'};try{navigator.clipboard.writeText(t).then(()=>$('msg').textContent='Copied',show)}catch(e){show()}};
